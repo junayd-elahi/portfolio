@@ -2,7 +2,7 @@
    AGENTIC BUILD
    On every page load, three cursor "agents" assemble the hero:
    each one flies to a wireframe block, drags a selection box over it, and the
-   real content wipes in. The head script adds .is-building to <html>; this file
+   real content wipes in. A fourth traces the ECG line, and the pulse starts once it is drawn. The head script adds .is-building to <html>; this file
    plays the build and removes the class. Any scroll, key or tap finishes it.
    ========================================================= */
 (() => {
@@ -11,12 +11,14 @@
 
   const hero = document.querySelector('.hero');
   const targets = [...hero.querySelectorAll('[data-build]')];
+  const ecg = hero.querySelector('.ecg');
   const AGENTS = [
     { name: 'extract', colour: '#5eead4', from: [-0.08, 1.05] },
     { name: 'load', colour: '#f4d35e', from: [1.08, 0.2] },
     { name: 'transform', colour: '#b7a9e0', from: [1.08, 1.05] },
+    { name: 'monitor', colour: '#f87171', from: [-0.08, 0.6] }, // traces the ECG
   ];
-  const GLIDE = 380, DRAG = 300, WIPE = 520;
+  const GLIDE = 380, DRAG = 300, WIPE = 520, TRACE = 1700;
   const EASE = 'cubic-bezier(.22, 1, .36, 1)';
 
   const el = (cls, html = '') => {
@@ -54,6 +56,7 @@
     layer.appendChild(n);
     return { ...a, el: n, x, y };
   });
+  const workers = agents.slice(0, -1), monitor = agents.at(-1);
 
   const hud = el('build-hud',
     `<span class="build-hud__dots">${AGENTS.map(a => `<i style="background:${a.colour}"></i>`).join('')}</span>` +
@@ -72,6 +75,7 @@
     if (finished) return;
     finished = true;
     targets.forEach(t => t.classList.add('is-built'));
+    ecg.getAnimations().forEach(an => an.cancel());
     root.classList.remove('is-building');
     layer.remove();
     hud.remove();
@@ -122,11 +126,38 @@
     }
   };
 
-  const start = () => Promise.all(agents.map((a, i) =>
-    new Promise(r => setTimeout(r, i * 140)).then(() => run(a))
-  )).then(() => {
+  /* ---------- Monitor: trace the ECG line left to right ---------- */
+  const trace = async a => {
+    const path = ecg.querySelector('.ecg__base'), e = box(ecg), len = path.getTotalLength();
+    // Sample the line. Keyframe offsets follow x, so the agent and the reveal move together.
+    const pts = [];
+    for (let l = 0; l <= len; l += 6) {
+      const p = path.getPointAtLength(l);
+      if (p.x > e.w) break;
+      pts.push({ x: e.x + p.x, y: e.y + p.y, o: p.x / e.w });
+    }
+    pts[0].o = 0;
+    pts.at(-1).o = 1;
+
+    await move(a, pts[0].x, pts[0].y, GLIDE);
     if (finished) return;
-    state.textContent = 'shipped';
+    const end = pts.at(-1);
+    a.x = end.x; a.y = end.y;
+    a.el.style.transform = `translate(${end.x}px, ${end.y}px)`;
+    ecg.animate([{ clipPath: 'inset(-40% 100% -40% 0)' }, { clipPath: 'inset(-40% 0 -40% 0)' }],
+      { duration: TRACE, easing: 'linear', fill: 'forwards' });
+    await a.el.animate(pts.map(p => ({ transform: `translate(${p.x}px, ${p.y}px)`, offset: p.o })),
+      { duration: TRACE, easing: 'linear' }).finished;
+    if (finished) return;
+    ecg.classList.add('is-live');
+  };
+
+  const start = () => Promise.all([
+    ...workers.map((a, i) => new Promise(r => setTimeout(r, i * 140)).then(() => run(a))),
+    trace(monitor),
+  ]).then(() => {
+    if (finished) return;
+    state.textContent = '● live';
     hud.classList.add('is-done');
     agents.forEach(a => a.el.classList.add('is-leaving'));
     setTimeout(finish, 900);
