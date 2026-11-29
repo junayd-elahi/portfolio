@@ -18,11 +18,24 @@
     if (meta) meta.content = root.dataset.theme === 'light' ? '#f5f5f0' : '#07090c';
   };
   syncThemeColor();
-  $('#themeToggle')?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  const setTheme = next => {
     root.dataset.theme = next;
     syncThemeColor();
     try { localStorage.setItem('theme', next); } catch (e) {}
+  };
+  $('#themeToggle')?.addEventListener('click', e => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    if (!document.startViewTransition || reduceMotion) return setTheme(next);
+    // The new theme spreads out from the button in a circle.
+    const b = e.currentTarget.getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('is-theming');
+    const t = document.startViewTransition(() => setTheme(next));
+    t.ready.then(() => root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 600, easing: 'cubic-bezier(.22, 1, .36, 1)', pseudoElement: '::view-transition-new(root)' }));
+    t.finished.finally(() => root.classList.remove('is-theming'));
   });
 
   /* ---------- Mobile menu ---------- */

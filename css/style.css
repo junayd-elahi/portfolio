@@ -870,6 +870,12 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; }
 ::view-transition-old(root) { animation-duration: .25s; }
 ::view-transition-new(root) { animation-duration: .45s; }
 
+/* Theme switch: the new theme spreads out from the toggle in a circle (main.js) */
+:root.is-theming .nav { view-transition-name: none; }
+:root.is-theming *, :root.is-theming *::before, :root.is-theming *::after { transition: none !important; }
+:root.is-theming::view-transition-old(root),
+:root.is-theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* Filters: cards glide to their new places */
 :root.is-filtering::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease); }
 
@@ -886,6 +892,10 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; }
 .is-building [data-build]:not(.is-built),
 .is-building [data-build]:not(.is-built) * { animation-play-state: paused; }
 .is-building .scroll-cue { opacity: 0; }
+/* The monitor agent draws the ECG line; the pulse starts once it is drawn */
+.is-building .ecg { clip-path: inset(-40% 100% -40% 0); }
+.is-building .ecg:not(.is-live) .ecg__pulse { opacity: 0; }
+.ecg__pulse { transition: opacity .6s var(--ease); }
 
 .build { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .build__ghost {
