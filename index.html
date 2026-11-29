@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="css/colours.css" />
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
   // Coming back from a project page: its colour band morphs back into the card's cover.
-  addEventListener('pagereveal',function(e){var n=window.navigation,from=n&&n.activation&&n.activation.from;if(!e.viewTransition||!from)return;var p=new URL(from.url).pathname,a=[].slice.call(document.querySelectorAll('.card__link')).filter(function(l){return new URL(l.href).pathname===p;})[0];if(!a)return;var card=a.closest('.card'),m=card.querySelector('.card__media');card.classList.add('is-in');m.style.viewTransitionName='project-cover';e.viewTransition.finished.finally(function(){m.style.viewTransitionName='';});});</script>
+  addEventListener('pagereveal',function(e){var n=window.navigation,from=n&&n.activation&&n.activation.from;if(!e.viewTransition||!from)return;var p=new URL(from.url).pathname,a=[].slice.call(document.querySelectorAll('.card__link')).filter(function(l){return new URL(l.href).pathname===p;})[0];if(!a)return;var card=a.closest('.card'),m=card.querySelector('.card__media');card.classList.add('is-in');m.style.viewTransitionName='project-cover';e.viewTransition.finished.finally(function(){m.style.viewTransitionName='';});});
+  // Every load: hide the hero until js/build.js assembles it.
+  if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-building');</script>
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/projects/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav">
@@ -65,28 +66,28 @@
       </svg>
 
       <div class="container hero__inner">
-        <p class="eyebrow hero__eyebrow">
+        <p class="eyebrow hero__eyebrow" data-build>
           <span class="pulse-dot"></span>
           Open to Data Engineering, Data Science &amp; ML roles · London
         </p>
 
-        <h1 class="hero__title" data-split>Junayd Elahi</h1>
+        <h1 class="hero__title" data-split data-build>Junayd Elahi</h1>
 
-        <p class="hero__lede hero-rise" style="--d:.25s">
+        <p class="hero__lede hero-rise" style="--d:.25s" data-build>
           I build data pipelines and machine learning projects, mostly with healthcare data.
           I care about clean data, work other people can rerun, and being honest about what a model can and can't do.
         </p>
 
         <div class="hero__cta hero-rise" style="--d:.35s">
-          <a href="#work" class="btn btn--primary magnetic">
+          <a href="#work" class="btn btn--primary" data-build>
             See my work
             <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
-          <a href="assets/cv.pdf" target="_blank" rel="noopener" class="btn btn--ghost magnetic">Download CV</a>
-          <a href="https://github.com/junayd-elahi" target="_blank" rel="noopener" class="btn btn--icon magnetic" aria-label="GitHub">
+          <a href="assets/cv.pdf" target="_blank" rel="noopener" class="btn btn--ghost" data-build>Download CV</a>
+          <a href="https://github.com/junayd-elahi" target="_blank" rel="noopener" class="btn btn--icon" data-build aria-label="GitHub">
             <svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/in/junayd-elahi" target="_blank" rel="noopener" class="btn btn--icon magnetic" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/junayd-elahi" target="_blank" rel="noopener" class="btn btn--icon" data-build aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" class="fill"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
           </a>
         </div>
@@ -419,20 +420,74 @@
             <p class="eyebrow" data-reveal>05 — Toolkit</p>
             <h2 class="section__title" data-reveal>What I work with</h2>
           </div>
+          <p class="section__intro muted" data-reveal>Every tool joins to something real: a project, my job, a module or a course.</p>
         </div>
-        <div class="skills">
-          <div class="skills__group" data-reveal>
-            <h3><span class="skills__num">A</span>Data engineering</h3>
-            <ul><li>dbt · Snowflake · DuckDB</li><li>Airflow · Docker · Kubernetes</li><li>GitHub Actions · CI/CD · Git</li><li>AWS S3 · CloudFront · Cloudflare Workers</li></ul>
+        <div class="schema" data-reveal>
+          <p class="schema__query" aria-live="polite"><code class="schema__sql"><b>SELECT</b> * <b>FROM</b> <i>fct_evidence</i>;</code><span class="schema__res">→ 10 rows</span></p>
+          <div class="schema__col">
+            <div class="tbl" data-dim="dim_language" style="--c:var(--c-la)">
+              <div class="tbl__head"><span>dim_language</span><small>4 rows</small></div>
+              <button class="tbl__row" data-tool="Python"><span>Python</span><small>×7</small></button>
+              <button class="tbl__row" data-tool="SQL"><span>SQL</span><small>×3</small></button>
+              <button class="tbl__row" data-tool="Go"><span>Go</span><small>×2</small></button>
+              <button class="tbl__row" data-tool="R"><span>R</span><small>×1</small></button>
+            </div>
+            <div class="tbl" data-dim="dim_analysis" style="--c:var(--c-la)">
+              <div class="tbl__head"><span>dim_analysis</span><small>5 rows</small></div>
+              <button class="tbl__row" data-tool="Pandas"><span>Pandas</span><small>×3</small></button>
+              <button class="tbl__row" data-tool="NumPy"><span>NumPy</span><small>×2</small></button>
+              <button class="tbl__row" data-tool="Matplotlib"><span>Matplotlib</span><small>×4</small></button>
+              <button class="tbl__row" data-tool="Power BI"><span>Power BI</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Excel"><span>Excel</span><small>×1</small></button>
+            </div>
+            <div class="tbl" data-dim="dim_model" style="--c:var(--c-ml)">
+              <div class="tbl__head"><span>dim_model</span><small>6 rows</small></div>
+              <button class="tbl__row" data-tool="scikit-learn"><span>scikit-learn</span><small>×2</small></button>
+              <button class="tbl__row" data-tool="XGBoost"><span>XGBoost</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Random Forest"><span>Random Forest</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="PyTorch"><span>PyTorch</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Subject-wise CV"><span>Subject-wise CV</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Computer vision"><span>Computer vision</span><small>×2</small></button>
+            </div>
           </div>
-          <div class="skills__group" data-reveal style="--d:.08s">
-            <h3><span class="skills__num">B</span>Languages &amp; analysis</h3>
-            <ul><li>Python · SQL · Go · R</li><li>Pandas · NumPy · statsmodels</li><li>Matplotlib · Power BI · Excel</li><li>PostgreSQL</li></ul>
+          <div class="tbl tbl--fact">
+            <div class="tbl__head"><span>fct_evidence</span><small>10 rows</small></div>
+            <button class="tbl__row" data-proj="NHS antibiotic prescribing" data-tools="Python|SQL|DuckDB|Pandas|Matplotlib|Git"><span><span class="pk">#</span>NHS antibiotic prescribing</span><small>project</small></button>
+            <button class="tbl__row" data-proj="Healthcare ELT pipeline" data-tools="Python|SQL|dbt|Snowflake|Airflow|Docker|Pandas|GitHub Actions|CI/CD|Git"><span><span class="pk">#</span>Healthcare ELT pipeline</span><small>project</small></button>
+            <button class="tbl__row" data-proj="Parkinson&#x27;s keystroke model" data-tools="Python|Pandas|NumPy|Matplotlib|scikit-learn|XGBoost|Random Forest|Subject-wise CV|Git"><span><span class="pk">#</span>Parkinson&#x27;s keystroke model</span><small>project</small></button>
+            <button class="tbl__row" data-proj="Pneumonia CNN" data-tools="Python|PyTorch|scikit-learn|Matplotlib|Computer vision|Git"><span><span class="pk">#</span>Pneumonia CNN</span><small>project</small></button>
+            <button class="tbl__row" data-proj="Sensor streaming backend" data-tools="Go|PostgreSQL|Docker|Git"><span><span class="pk">#</span>Sensor streaming backend</span><small>project</small></button>
+            <button class="tbl__row" data-proj="Cell coverage estimation" data-tools="Python|NumPy|Matplotlib|Computer vision|Git"><span><span class="pk">#</span>Cell coverage estimation</span><small>project</small></button>
+            <button class="tbl__row" data-proj="Coldwell Banker automation" data-tools="Python|GitHub Actions|Cloudflare Workers|Excel"><span><span class="pk">#</span>Coldwell Banker automation</span><small>work</small></button>
+            <button class="tbl__row" data-proj="Kubernetes manifests" data-tools="Kubernetes|Git"><span><span class="pk">#</span>Kubernetes manifests</span><small>repo</small></button>
+            <button class="tbl__row" data-proj="Statistics with R · 86%" data-tools="R"><span><span class="pk">#</span>Statistics with R · 86%</span><small>module</small></button>
+            <button class="tbl__row" data-proj="Boot.dev courses" data-tools="Python|SQL|Go|Docker|Kubernetes|AWS S3|CloudFront|Power BI|Git"><span><span class="pk">#</span>Boot.dev courses</span><small>cert</small></button>
           </div>
-          <div class="skills__group" data-reveal style="--d:.16s">
-            <h3><span class="skills__num">C</span>Machine learning</h3>
-            <ul><li>scikit-learn · XGBoost · Random Forest</li><li>PyTorch · TensorFlow</li><li>Nested, subject-wise cross-validation</li><li>Computer vision (CNNs, segmentation)</li></ul>
+          <div class="schema__col">
+            <div class="tbl" data-dim="dim_storage" style="--c:var(--c-de)">
+              <div class="tbl__head"><span>dim_storage</span><small>3 rows</small></div>
+              <button class="tbl__row" data-tool="Snowflake"><span>Snowflake</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="DuckDB"><span>DuckDB</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="PostgreSQL"><span>PostgreSQL</span><small>×1</small></button>
+            </div>
+            <div class="tbl" data-dim="dim_pipeline" style="--c:var(--c-de)">
+              <div class="tbl__head"><span>dim_pipeline</span><small>7 rows</small></div>
+              <button class="tbl__row" data-tool="dbt"><span>dbt</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Airflow"><span>Airflow</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Docker"><span>Docker</span><small>×3</small></button>
+              <button class="tbl__row" data-tool="Kubernetes"><span>Kubernetes</span><small>×2</small></button>
+              <button class="tbl__row" data-tool="GitHub Actions"><span>GitHub Actions</span><small>×2</small></button>
+              <button class="tbl__row" data-tool="CI/CD"><span>CI/CD</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Git"><span>Git</span><small>×8</small></button>
+            </div>
+            <div class="tbl" data-dim="dim_cloud" style="--c:var(--c-de)">
+              <div class="tbl__head"><span>dim_cloud</span><small>3 rows</small></div>
+              <button class="tbl__row" data-tool="AWS S3"><span>AWS S3</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="CloudFront"><span>CloudFront</span><small>×1</small></button>
+              <button class="tbl__row" data-tool="Cloudflare Workers"><span>Cloudflare Workers</span><small>×1</small></button>
+            </div>
           </div>
+          <ul class="schema__key"><li style="--c:var(--c-la)">Languages &amp; analysis</li><li style="--c:var(--c-de)">Data engineering</li><li style="--c:var(--c-ml)">Machine learning</li><li class="schema__hint">Tap a tool or a row to run the join</li></ul>
         </div>
 
         <h3 class="subhead" data-reveal>Certifications</h3>
@@ -455,11 +510,12 @@
         <p class="muted contact__sub" data-reveal>I'm looking for Data Engineering, Data Science and Machine Learning roles in London. Healthcare is a bonus.</p>
 
         <div class="contact__row" data-reveal>
-          <button class="email-btn magnetic" id="copyEmail" data-email="Junaydelahi@outlook.com">
+          <button class="email-btn" id="copyEmail" data-email="Junaydelahi@outlook.com">
             <span class="email-btn__text">Junaydelahi@outlook.com</span>
             <span class="email-btn__hint">Click to copy</span>
           </button>
         </div>
+        <p class="contact__time" data-reveal hidden>It's <time id="londonTime"></time> in London right now.</p>
 
         <ul class="socials" data-reveal>
           <li><a href="https://www.linkedin.com/in/junayd-elahi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
@@ -480,6 +536,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/main.js" defer></script>
+  <script src="js/build.js" defer></script>
+  <script src="js/schema.js" defer></script>
   <script src="js/colours.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f90a17543a4844ba99978f94f0e0077e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
