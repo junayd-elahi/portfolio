@@ -7,7 +7,6 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   /* ---------- Year in footer ---------- */
   $$('#year').forEach(el => (el.textContent = new Date().getFullYear()));
@@ -52,24 +51,6 @@
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* ---------- Cursor glow ---------- */
-  const glow = $('.cursor-glow');
-  if (glow && finePointer && !reduceMotion) {
-    let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy, running = false;
-    // Only runs while the glow is catching up with the pointer, then stops.
-    const loop = () => {
-      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
-      glow.style.transform = `translate(${gx - 260}px, ${gy - 260}px)`;
-      if (Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5) requestAnimationFrame(loop);
-      else running = false;
-    };
-    addEventListener('pointermove', e => {
-      tx = e.clientX; ty = e.clientY;
-      document.body.classList.add('has-pointer');
-      if (!running) { running = true; requestAnimationFrame(loop); }
-    }, { passive: true });
-  }
 
   /* ---------- Hero title: split into animated words ---------- */
   $$('[data-split]').forEach(el => {
@@ -186,19 +167,6 @@
     });
   });
 
-  /* ---------- Magnetic buttons ---------- */
-  if (finePointer && !reduceMotion) {
-    $$('.magnetic').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.22;
-        const y = (e.clientY - r.top - r.height / 2) * 0.3;
-        el.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      el.addEventListener('pointerleave', () => (el.style.transform = ''));
-    });
-  }
-
   /* ---------- Project filters ---------- */
   const chips = $$('.chip[data-filter]');
   const cards = $$('.projects .card');
@@ -285,6 +253,15 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     spyTargets.forEach(t => so.observe(t));
+  }
+
+  /* ---------- Contact: current time in London ---------- */
+  const londonTime = $('#londonTime');
+  if (londonTime) {
+    const tick = () => (londonTime.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }));
+    tick();
+    setInterval(tick, 30000);
+    londonTime.closest('[hidden]').hidden = false;
   }
 
   /* ---------- Copy email ---------- */
