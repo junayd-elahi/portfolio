@@ -682,7 +682,7 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; }
 .article li::marker { color: var(--accent); }
 .article > section > *:last-child { margin-bottom: 0; }
 .figure { margin: var(--s-6) 0; }
-.figure img { width: 100%; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line); }
+.figure img { width: 100%; height: auto; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line); }
 .figure--pad img { padding: var(--s-3); }
 .figure .media-ph { aspect-ratio: 16 / 9; border-radius: var(--radius-sm); }
 .figure figcaption { margin-top: var(--s-3); font-family: var(--font-mono); font-size: var(--fs-label); line-height: 1.5; color: var(--muted); }
