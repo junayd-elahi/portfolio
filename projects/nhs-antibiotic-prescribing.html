@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NHS Antibiotic Prescribing Outlier Detection | Junayd Elahi</title>
-  <meta name="description" content="A Python and DuckDB pipeline over 24 months of NHSBSA data, finding GP practices that prescribe antibiotics far above the national rate." />
-  <meta property="og:title" content="NHS Antibiotic Prescribing Outlier Detection | Junayd Elahi" />
-  <meta property="og:description" content="A Python and DuckDB pipeline over 24 months of NHSBSA data, finding GP practices that prescribe antibiotics far above the national rate." />
+  <title>Antibiotic Prescribing by GP Practice (NHS Data) | Junayd Elahi</title>
+  <meta name="description" content="40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data." />
+  <meta property="og:title" content="Antibiotic Prescribing by GP Practice (NHS Data) | Junayd Elahi" />
+  <meta property="og:description" content="40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html" />
   <meta name="theme-color" content="#07090c" />
   <meta property="og:url" content="https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html" />
@@ -21,6 +21,49 @@
   <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../css/style.css" />
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "NHS Antibiotic Prescribing Outlier Detection",
+    "description": "40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data.",
+    "url": "https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html",
+    "mainEntityOfPage": "https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html",
+    "image": "https://junaydelahi.dev/assets/og/og-nhs.png",
+    "datePublished": "2026-11-18",
+    "dateModified": "2026-12-06",
+    "author": {
+      "@type": "Person",
+      "@id": "https://junaydelahi.dev/#person",
+      "name": "Junayd Elahi",
+      "url": "https://junaydelahi.dev/"
+    },
+    "about": [
+      "Antibiotic prescribing",
+      "NHS primary care",
+      "GP practices",
+      "Outlier detection"
+    ],
+    "isBasedOn": [
+      {
+        "@type": "Dataset",
+        "name": "English Prescribing Dataset (EPD)",
+        "creator": {
+          "@type": "Organization",
+          "name": "NHS Business Services Authority"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "Patients Registered at a GP Practice",
+        "creator": {
+          "@type": "Organization",
+          "name": "NHS England"
+        }
+      }
+    ]
+  }
+  </script>
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/projects/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -50,7 +93,7 @@
       <div class="container">
         <div class="p-band" style="--c:#1E4B38" aria-hidden="true"></div>
         <a href="../index.html#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Healthcare analytics · Personal project</p>
+        <p class="eyebrow" data-reveal>Healthcare analytics · By Junayd Elahi · Updated <time datetime="2026-12-06">Dec 2026</time></p>
         <h1 class="p-hero__title" data-split>NHS Antibiotic Prescribing Outlier Detection</h1>
         <p class="p-hero__lede" data-reveal style="--d:.3s">Which GP practices in England prescribe antibiotics well above the national rate, every month, for two years? A pipeline over 24 months of public NHSBSA prescribing data that tries to answer that fairly.</p>
         <div class="p-actions" data-reveal style="--d:.38s">
@@ -80,24 +123,36 @@
         </aside>
 
         <article class="article">
+          <section id="findings" data-reveal>
+            <h2><span class="num">00</span>Key findings</h2>
+            <ul>
+              <li>Between September 2024 and August 2026, <strong>40 GP practices in England</strong> prescribed antibiotics at more than 1.5 times the national rate, measured in items per 1,000 registered patients, in every one of the 24 months.</li>
+              <li>Antibiotic prescribing in England is strongly seasonal: about 44 items per 1,000 patients in December against about 30 in August.</li>
+              <li>Care-home practices reached about 8 times the national rate because their patients are frail and elderly, so a fair comparison has to leave them out.</li>
+              <li>About a fifth of NHS prescribing rows come from services with no registered patient list, such as out-of-hours services and walk-in centres, so a per-patient rate cannot be calculated for them.</li>
+              <li>A persistently high rate is a flag for review, not proof of overprescribing: the rates are not adjusted for patient age, deprivation or rurality.</li>
+            </ul>
+          </section>
           <section id="question" data-reveal>
-            <h2><span class="num">01</span>The question</h2>
+            <h2><span class="num">01</span>How do you compare GP practices fairly?</h2>
             <p>A raw prescription count mostly tells you which practices are big. Winter also pushes everyone up: nationally it runs at about 44 items per 1,000 patients in December against about 30 in August.</p>
             <p>So I wasn't after the practices that had one bad month. I wanted the ones that were <strong>persistently</strong> high once size and season were taken out.</p>
           </section>
           <section id="pipeline" data-reveal>
-            <h2><span class="num">02</span>The pipeline</h2>
+            <h2><span class="num">02</span>Where the data comes from</h2>
             <div class="pipeline"><span>NHSBSA monthly files</span> <i>&rarr;</i> <span>Python loader</span> <i>&rarr;</i> <span>DuckDB</span> <i>&rarr;</i> <span>SQL rates</span> <i>&rarr;</i> <span>Outlier query</span></div>
             <ul>
+              <li><strong>Prescribing:</strong> the NHSBSA English Prescribing Dataset (EPD), queried month by month through the NHSBSA Open Data Portal API. Antibiotics are BNF section 5.1, antibacterial drugs (codes starting <code>0501</code>).</li>
+              <li><strong>List sizes:</strong> NHS England's monthly Patients Registered at a GP Practice publication.</li>
               <li><strong>DuckDB</strong> as a local analytical database: free, embedded, no server.</li>
               <li><strong>Idempotent loads.</strong> Each month is deleted and reinserted, so re-running a backfill never duplicates rows.</li>
             </ul>
           </section>
           <section id="method" data-reveal>
-            <h2><span class="num">03</span>Method</h2>
+            <h2><span class="num">03</span>How are outlier practices identified?</h2>
             <ol>
               <li>Join prescribing to list size on practice code and month, giving items per 1,000 patients.</li>
-              <li>Compare each practice to the national average <strong>for the same month</strong>, because prescribing is strongly seasonal.</li>
+              <li>Compare each practice to the national average <strong>for the same month</strong> (the mean rate across all included practices), because prescribing is strongly seasonal.</li>
               <li>Flag a practice-month as high when its ratio is above 1.5.</li>
               <li>Call a practice an outlier only when it is high in all 24 months. That filters out one-off spikes.</li>
             </ol>
@@ -107,7 +162,7 @@
             </figure>
           </section>
           <section id="decisions" data-reveal>
-            <h2><span class="num">04</span>Design decisions</h2>
+            <h2><span class="num">04</span>Which choices changed the answer?</h2>
             <p>Each of these changed the answer, which is why they're written down.</p>
             <details class="decision">
               <summary>Practice code, not ICB, as the anchor</summary>
@@ -131,7 +186,7 @@
             </details>
           </section>
           <section id="data-quality" data-reveal>
-            <h2><span class="num">05</span>Data quality issues found</h2>
+            <h2><span class="num">05</span>What is wrong with the source data?</h2>
             <p>The source isn't consistent from month to month. Each of these surfaced during the backfill:</p>
             <ul>
               <li>The BNF code column was renamed from <code>BNF_CODE</code> to <code>BNF_PRESENTATION_CODE</code>.</li>
@@ -141,7 +196,7 @@
             </ul>
           </section>
           <section id="results" data-reveal>
-            <h2><span class="num">06</span>Results</h2>
+            <h2><span class="num">06</span>How many practices are persistent outliers?</h2>
             <div class="stats">
               <div class="stat"><strong>40</strong><span>GP practices above 1.5&times; the national rate</span></div>
               <div class="stat"><strong>24/24</strong><span>months above the threshold, for every one of them</span></div>
@@ -150,7 +205,8 @@
             <p>The persistent outliers also cluster geographically, which matters for how you read them (see below).</p>
           </section>
           <section id="limitations" data-reveal>
-            <h2><span class="num">07</span>Limitations</h2>
+            <h2><span class="num">07</span>Does a high rate mean overprescribing?</h2>
+            <p>Not on its own. A persistently high rate says a practice is worth a closer look, not that its prescribing is wrong:</p>
             <ul>
               <li><strong>No adjustment for population.</strong> Age, deprivation and rurality all affect infection rates. The geographic clustering suggests some outliers reflect their patients rather than their prescribing behaviour.</li>
               <li>Items are a count of prescriptions, not doses or courses.</li>
