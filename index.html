@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Junayd Elahi — Data Engineering &amp; Machine Learning</title>
-  <meta name="description" content="Junayd Elahi builds data pipelines and machine learning projects, with a particular interest in healthcare. London." />
+  <meta name="description" content="Junayd Elahi is a London data analyst building data pipelines and machine learning projects with NHS and healthcare data. Open to data engineering and ML roles." />
   <meta property="og:title" content="Junayd Elahi — Data Engineering &amp; Machine Learning" />
   <meta property="og:description" content="Data analyst in London building data pipelines and machine learning projects, mostly with NHS and healthcare data. Open to data engineering, data science and ML roles." />
   <meta property="og:type" content="website" />
@@ -26,6 +26,21 @@
   addEventListener('pagereveal',function(e){var n=window.navigation,from=n&&n.activation&&n.activation.from;if(!e.viewTransition||!from)return;var p=new URL(from.url).pathname,a=[].slice.call(document.querySelectorAll('.card__link')).filter(function(l){return new URL(l.href).pathname===p;})[0];if(!a)return;var card=a.closest('.card'),m=card.querySelector('.card__media');card.classList.add('is-in');m.style.viewTransitionName='project-cover';e.viewTransition.finished.finally(function(){m.style.viewTransitionName='';});});
   // Every load: hide the hero until js/build.js assembles it.
   if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-building');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Junayd Elahi",
+    "url": "https://junaydelahi.dev/",
+    "jobTitle": "Data Analyst",
+    "description": "Data analyst in London building data pipelines and machine learning projects, mostly with NHS and healthcare data.",
+    "worksFor": { "@type": "Organization", "name": "Coldwell Banker" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Greenwich" },
+    "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+    "knowsAbout": ["Data engineering", "Machine learning", "Healthcare data", "Python", "SQL", "dbt", "Snowflake", "Airflow", "PyTorch"],
+    "sameAs": ["https://www.linkedin.com/in/junayd-elahi", "https://github.com/junayd-elahi"]
+  }
+  </script>
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/projects/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -73,7 +88,7 @@
 
         <h1 class="hero__title" data-split data-build>Junayd Elahi</h1>
 
-        <p class="hero__lede hero-rise" style="--d:.25s" data-build>
+        <p class="hero__lede hero-rise" style="--d:.25s">
           I build data pipelines and machine learning projects, mostly with healthcare data.
           I care about clean data, work other people can rerun, and being honest about what a model can and can't do.
         </p>
