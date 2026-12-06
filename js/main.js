@@ -98,8 +98,10 @@
     const suffix = el.dataset.suffix || '';
     const fmt = v => v.toFixed(dec) + suffix;
     if (reduceMotion) { el.textContent = fmt(target); return; }
-    const start = performance.now(), dur = 1400;
+    const dur = 1400;
+    let start;
     const tick = now => {
+      start ??= now; // time from the first frame, on the same clock as later frames
       const p = Math.min((now - start) / dur, 1);
       el.textContent = fmt(target * (1 - Math.pow(1 - p, 4)));
       if (p < 1) requestAnimationFrame(tick);
