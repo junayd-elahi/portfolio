@@ -29,17 +29,45 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://junaydelahi.dev/#person",
-    "name": "Junayd Elahi",
+    "@type": "ProfilePage",
     "url": "https://junaydelahi.dev/",
-    "jobTitle": "Data Analyst",
-    "description": "Data analyst in London building data pipelines and machine learning projects, mostly with NHS and healthcare data.",
-    "worksFor": { "@type": "Organization", "name": "Coldwell Banker Southbank" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Greenwich" },
-    "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
-    "knowsAbout": ["Data engineering", "Machine learning", "Healthcare data", "Python", "SQL", "dbt", "Snowflake", "Airflow", "PyTorch"],
-    "sameAs": ["https://www.linkedin.com/in/junayd-elahi", "https://github.com/junayd-elahi"]
+    "dateModified": "2026-12-06",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://junaydelahi.dev/#person",
+      "name": "Junayd Elahi",
+      "url": "https://junaydelahi.dev/",
+      "jobTitle": "Data Analyst",
+      "description": "Data analyst in London building data pipelines and machine learning projects, mostly with NHS and healthcare data.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Coldwell Banker Southbank"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Greenwich"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "London",
+        "addressCountry": "GB"
+      },
+      "knowsAbout": [
+        "Data engineering",
+        "Machine learning",
+        "Healthcare data",
+        "Python",
+        "SQL",
+        "dbt",
+        "Snowflake",
+        "Airflow",
+        "PyTorch"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/junayd-elahi",
+        "https://github.com/junayd-elahi"
+      ]
+    }
   }
   </script>
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/projects/*"},"eagerness":"moderate"}]}</script>
@@ -87,7 +115,7 @@
           Open to Data Engineering, Data Science &amp; ML roles · London
         </p>
 
-        <h1 class="hero__title" data-split data-build>Junayd Elahi</h1>
+        <h1 class="hero__title hero-rise" style="--d:.1s" data-build>Junayd Elahi</h1>
 
         <p class="hero__lede hero-rise" style="--d:.25s">
           I build data pipelines and machine learning projects, mostly with healthcare data.
@@ -133,7 +161,7 @@
           </div>
           <div class="glance__item" data-reveal style="--d:.24s">
             <span class="label">Manual work automated</span>
-            <strong><span data-count="40" data-suffix="%">40%</span></strong>
+            <strong>40%</strong>
             <span class="muted">of the weekly workload at Coldwell Banker</span>
           </div>
         </div>
@@ -161,7 +189,6 @@
         <div class="projects">
           <!-- 1 — NHS (featured) -->
           <article class="card card--feature" data-tags="healthcare data" data-reveal>
-            <a href="projects/nhs-antibiotic-prescribing.html" class="card__link" aria-label="NHS Antibiotic Prescribing Outlier Detection: read the write-up"></a>
             <div class="card__media">
               <div class="cover cover--chart c-green">
                 <span class="cover__tag">NHSBSA · 24 months</span>
@@ -177,12 +204,12 @@
             <text x="180" y="30" font-size="19" style="fill:var(--f-fg);font-family:var(--sans);font-weight:600">Dec 2024: 2.8× the national rate</text></g>
             <g class="late" font-size="18" style="font-family:var(--sans);font-weight:700"><text x="870" y="174" style="fill:var(--f-acc)">Sutterton</text><text x="870" y="225" style="fill:var(--f-muted);font-weight:500">1.5× national</text><text x="870" y="258" style="fill:var(--f-fg);font-weight:500">National</text></g>
           </svg>
-                <div class="cover__stat"><strong data-count="40">40</strong><span>GP practices above 1.5× the national rate, every month</span></div>
+                <div class="cover__stat"><strong>40</strong><span>GP practices above 1.5× the national rate, every month</span></div>
               </div>
             </div>
             <div class="card__body">
               <div class="card__meta"><span>2026</span><span>·</span><span>Personal project</span><span>·</span><span>Healthcare analytics</span></div>
-              <h3 class="card__title">NHS Antibiotic Prescribing Outlier Detection</h3>
+              <h3 class="card__title"><a href="projects/nhs-antibiotic-prescribing.html" class="card__link">NHS Antibiotic Prescribing Outlier Detection</a></h3>
               <p class="card__summary">A Python and DuckDB pipeline over two years of public NHS prescribing data, finding GP practices that prescribe antibiotics far above the national rate. The rate is adjusted for seasonality, and the pipeline copes with the source changing format between releases.</p>
               <p class="card__outcome"><span class="label">Outcome</span> 40 practices stayed above 1.5× the national rate in all 24 months, after excluding care homes, tiny lists and non-GP prescribers.</p>
               <ul class="tags"><li>Python</li><li>DuckDB</li><li>SQL</li><li>Matplotlib</li></ul>
@@ -195,7 +222,6 @@
 
           <!-- 2 — Healthcare ELT -->
           <article class="card" data-tags="healthcare data" data-reveal style="--d:.08s">
-            <a href="projects/healthcare-elt.html" class="card__link" aria-label="Healthcare ELT Pipeline: read the write-up"></a>
             <div class="card__media">
               <div class="cover cover--grid c-cobalt">
                 <span class="cover__tag">Snowflake · dbt</span>
@@ -204,7 +230,7 @@
             </div>
             <div class="card__body">
               <div class="card__meta"><span>2026</span><span>·</span><span>Data engineering</span></div>
-              <h3 class="card__title">Healthcare ELT Pipeline</h3>
+              <h3 class="card__title"><a href="projects/healthcare-elt.html" class="card__link">Healthcare ELT Pipeline</a></h3>
               <p class="card__summary">~160K rows of synthetic patient data loaded into Snowflake and modelled with dbt into a star schema. Orchestrated with Airflow in Docker, with CI on every pull request.</p>
               <ul class="tags"><li>dbt</li><li>Snowflake</li><li>Airflow</li><li>Docker</li></ul>
               <div class="card__foot">
@@ -216,7 +242,6 @@
 
           <!-- 3 — Parkinson's -->
           <article class="card" data-tags="healthcare ml" data-reveal style="--d:.16s">
-            <a href="projects/parkinsons-keystroke.html" class="card__link" aria-label="Keystroke Dynamics for Parkinson's: read the write-up"></a>
             <div class="card__media">
               <div class="cover cover--bars c-ochre"><div class="pat pat--bars" aria-hidden="true"></div>
                 <span class="cover__tag">Final-year project</span>
@@ -225,7 +250,7 @@
             </div>
             <div class="card__body">
               <div class="card__meta"><span>2026</span><span>·</span><span>Dissertation</span></div>
-              <h3 class="card__title">Keystroke Dynamics to Detect Parkinson's</h3>
+              <h3 class="card__title"><a href="projects/parkinsons-keystroke.html" class="card__link">Keystroke Dynamics to Detect Parkinson's</a></h3>
               <p class="card__summary">Tests whether typing rhythm can separate Parkinson's patients from controls once data leakage is removed with subject-wise cross-validation.</p>
               <ul class="tags"><li>XGBoost</li><li>Random Forest</li><li>scikit-learn</li></ul>
               <div class="card__foot">
@@ -237,7 +262,6 @@
 
           <!-- 4 — Pneumonia -->
           <article class="card" data-tags="healthcare ml" data-reveal>
-            <a href="projects/pneumonia-cnn.html" class="card__link" aria-label="Pneumonia Detection from Chest X-Rays: read the write-up"></a>
             <div class="card__media">
               <div class="cover cover--rings c-slate"><div class="pat pat--rings" aria-hidden="true"><i></i><i></i><i></i></div>
                 <span class="cover__tag">PyTorch · CNN</span>
@@ -246,7 +270,7 @@
             </div>
             <div class="card__body">
               <div class="card__meta"><span>2026</span><span>·</span><span>Deep learning</span></div>
-              <h3 class="card__title">Pneumonia Detection from Chest X-Rays</h3>
+              <h3 class="card__title"><a href="projects/pneumonia-cnn.html" class="card__link">Pneumonia Detection from Chest X-Rays</a></h3>
               <p class="card__summary">A PyTorch CNN that classifies chest X-rays as normal or pneumonia, benchmarked against logistic regression, with its false positives and overfitting analysed.</p>
               <ul class="tags"><li>PyTorch</li><li>CNN</li><li>Computer vision</li></ul>
               <div class="card__foot">
@@ -258,7 +282,6 @@
 
           <!-- 5 — Teton -->
           <article class="card" data-tags="backend healthcare" data-reveal style="--d:.08s">
-            <a href="projects/teton-streaming.html" class="card__link" aria-label="Sensor Streaming Backend: read the write-up"></a>
             <div class="card__media">
               <div class="cover cover--stream c-plum">
                 <span class="cover__tag">Go · PostgreSQL</span>
@@ -267,7 +290,7 @@
             </div>
             <div class="card__body">
               <div class="card__meta"><span>2026</span><span>·</span><span>Backend challenge</span></div>
-              <h3 class="card__title">Sensor Streaming Backend</h3>
+              <h3 class="card__title"><a href="projects/teton-streaming.html" class="card__link">Sensor Streaming Backend</a></h3>
               <p class="card__summary">A Go service for room sensors. It ingests events, tracks device health and occupancy, and publishes fall alarms that consumers can resume after a disconnect.</p>
               <ul class="tags"><li>Go</li><li>PostgreSQL</li><li>Docker</li></ul>
               <div class="card__foot">
@@ -279,7 +302,6 @@
 
           <!-- 6 — Cell coverage -->
           <article class="card" data-tags="healthcare" data-reveal style="--d:.16s">
-            <a href="projects/cell-coverage.html" class="card__link" aria-label="Cell Coverage Estimation: read the write-up"></a>
             <div class="card__media">
               <div class="cover cover--dots c-violet"><div class="pat pat--micro" aria-hidden="true"><img src="assets/cell-worst-prediction.webp" alt="" width="1600" height="533" loading="lazy" decoding="async"></div>
                 <span class="cover__tag">Microscopy · BBBC008</span>
@@ -288,7 +310,7 @@
             </div>
             <div class="card__body">
               <div class="card__meta"><span>2026</span><span>·</span><span>Image analysis</span></div>
-              <h3 class="card__title">Cell Coverage Estimation</h3>
+              <h3 class="card__title"><a href="projects/cell-coverage.html" class="card__link">Cell Coverage Estimation</a></h3>
               <p class="card__summary">Estimates how much of a fluorescence microscopy image is covered by cells using Otsu thresholding, then checks the answer against manually corrected reference masks.</p>
               <ul class="tags"><li>Python</li><li>Otsu thresholding</li><li>Evaluation</li></ul>
               <div class="card__foot">

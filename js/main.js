@@ -65,15 +65,6 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Hero title: split into animated words ---------- */
-  $$('[data-split]').forEach(el => {
-    const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute('aria-label', words.join(' '));
-    el.innerHTML = words
-      .map((w, i) => `<span class="word" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`)
-      .join(' ');
-  });
-
   /* ---------- Scroll reveal ---------- */
   const revealEls = $$('[data-reveal]');
   if ('IntersectionObserver' in window && !reduceMotion) {
@@ -89,31 +80,6 @@
   } else {
     revealEls.forEach(el => el.classList.add('is-in'));
   }
-
-  /* ---------- Number counters ---------- */
-  const counters = $$('[data-count]');
-  const runCounter = el => {
-    const target = parseFloat(el.dataset.count);
-    const dec = parseInt(el.dataset.decimals || '0', 10);
-    const suffix = el.dataset.suffix || '';
-    const fmt = v => v.toFixed(dec) + suffix;
-    if (reduceMotion) { el.textContent = fmt(target); return; }
-    const dur = 1400;
-    let start;
-    const tick = now => {
-      start ??= now; // time from the first frame, on the same clock as later frames
-      const p = Math.min((now - start) / dur, 1);
-      el.textContent = fmt(target * (1 - Math.pow(1 - p, 4)));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  if ('IntersectionObserver' in window) {
-    const co = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); }
-    }), { threshold: 0.6 });
-    counters.forEach(el => co.observe(el));
-  } else counters.forEach(runCounter);
 
   /* ---------- ECG heartbeat line in the hero ---------- */
   const ecg = $('.ecg');
