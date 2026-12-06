@@ -71,12 +71,12 @@
   <div class="reading-progress" aria-hidden="true"></div>
 
   <header class="nav">
-    <a href="../index.html" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
+    <a href="../" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
     <nav class="nav__links" id="navLinks">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#contact">Contact</a>
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#contact">Contact</a>
     </nav>
     <div class="nav__actions">
       <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
@@ -92,9 +92,9 @@
     <section class="p-hero">
       <div class="container">
         <div class="p-band" style="--c:#1E4B38" aria-hidden="true"></div>
-        <a href="../index.html#work" class="back-link">&larr; All projects</a>
+        <a href="../#work" class="back-link">&larr; All projects</a>
         <p class="eyebrow" data-reveal>Healthcare analytics · By Junayd Elahi · Updated <time datetime="2026-12-06">Dec 2026</time></p>
-        <h1 class="p-hero__title" data-split>NHS Antibiotic Prescribing Outlier Detection</h1>
+        <h1 class="p-hero__title hero-rise" style="--d:.1s">NHS Antibiotic Prescribing Outlier Detection</h1>
         <p class="p-hero__lede" data-reveal style="--d:.3s">Which GP practices in England prescribe antibiotics well above the national rate, every month, for two years? A pipeline over 24 months of public NHSBSA prescribing data that tries to answer that fairly.</p>
         <div class="p-actions" data-reveal style="--d:.38s">
           <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">View code on GitHub &nearr;</a>
@@ -161,8 +161,49 @@
               <figcaption>Fig. 1: One of the 40 outliers against the national average, Sep 2024 to Aug 2026. Both lines follow the same seasonal shape, but the practice stays far above.</figcaption>
             </figure>
           </section>
+          <section id="sql" data-reveal>
+            <h2><span class="num">04</span>How is the rate calculated, exactly?</h2>
+            <p>Three short SQL files do all of it, copied here as they run in <a class="inline-link" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">the repository</a>. <code>rates</code> turns prescription counts into items per 1,000 patients, <code>scores</code> divides each practice by that month's average, and the final query keeps practices above 1.5 in all 24 months.</p>
+            <pre><code>-- transform/rates.sql
+CREATE OR REPLACE VIEW rates AS
+SELECT a.month,
+       a.PRACTICE_CODE,
+       a.PRACTICE_NAME,
+       a.ICB_CODE,
+       a.items,
+       l.list_size,
+       a.items * 1000.0 / l.list_size AS items_per_1000
+FROM raw.epd_antibiotics a
+JOIN raw.practice_list_sizes l
+  ON a.PRACTICE_CODE = l.PRACTICE_CODE
+ AND a.month = l.month
+WHERE l.list_size &gt;= 1000;
+
+-- transform/scores.sql
+CREATE OR REPLACE VIEW scores AS
+SELECT month,
+       PRACTICE_CODE,
+       PRACTICE_NAME,
+       items_per_1000,
+       AVG(items_per_1000) OVER (PARTITION BY month) AS month_avg,
+       items_per_1000 / month_avg AS ratio
+FROM rates
+WHERE PRACTICE_CODE NOT LIKE &#x27;Y%&#x27;;
+
+-- analysis/persistent_outliers.sql
+SELECT
+  scores.PRACTICE_CODE,
+  MAX(PRACTICE_NAME) AS practice_name,
+  COUNT(*) AS high_months,
+  AVG(ratio) AS avg_ratio
+FROM scores
+WHERE ratio &gt; 1.5
+GROUP BY scores.PRACTICE_CODE
+HAVING COUNT(*) = 24
+ORDER BY avg_ratio DESC</code></pre>
+          </section>
           <section id="decisions" data-reveal>
-            <h2><span class="num">04</span>Which choices changed the answer?</h2>
+            <h2><span class="num">05</span>Which choices changed the answer?</h2>
             <p>Each of these changed the answer, which is why they're written down.</p>
             <details class="decision">
               <summary>Practice code, not ICB, as the anchor</summary>
@@ -186,7 +227,7 @@
             </details>
           </section>
           <section id="data-quality" data-reveal>
-            <h2><span class="num">05</span>What is wrong with the source data?</h2>
+            <h2><span class="num">06</span>What is wrong with the source data?</h2>
             <p>The source isn't consistent from month to month. Each of these surfaced during the backfill:</p>
             <ul>
               <li>The BNF code column was renamed from <code>BNF_CODE</code> to <code>BNF_PRESENTATION_CODE</code>.</li>
@@ -196,7 +237,7 @@
             </ul>
           </section>
           <section id="results" data-reveal>
-            <h2><span class="num">06</span>How many practices are persistent outliers?</h2>
+            <h2><span class="num">07</span>How many practices are persistent outliers?</h2>
             <div class="stats">
               <div class="stat"><strong>40</strong><span>GP practices above 1.5&times; the national rate</span></div>
               <div class="stat"><strong>24/24</strong><span>months above the threshold, for every one of them</span></div>
@@ -204,8 +245,17 @@
             </div>
             <p>The persistent outliers also cluster geographically, which matters for how you read them (see below).</p>
           </section>
+          <section id="existing-work" data-reveal>
+            <h2><span class="num">08</span>How does this compare with existing work?</h2>
+            <p>Practice-level antibiotic prescribing is already well studied, and this project builds on that rather than replacing it:</p>
+            <ul>
+              <li><a class="inline-link" href="https://www.bennett.ox.ac.uk/openprescribing/" target="_blank" rel="noopener">OpenPrescribing</a>, from the Bennett Institute at the University of Oxford, lets anyone explore NHS GP prescribing data, including antibiotic measures for each practice.</li>
+              <li>A <a class="inline-link" href="https://researchportal.ukhsa.gov.uk/en/publications/antibiotic-prescribing-patterns-in-general-medical-practices-in-e/" target="_blank" rel="noopener">2018 UKHSA study</a> (Mölter et al.) mapped antibiotic prescribing across English practices and found hot spots mainly in the North of England.</li>
+            </ul>
+            <p>This project asks a narrower question: which practices stayed above a fixed threshold in <strong>every</strong> month of a recent two-year window, comparing each month only with the same month nationally. It is also built as an open, rerunnable pipeline, with every exclusion and source-data problem written down.</p>
+          </section>
           <section id="limitations" data-reveal>
-            <h2><span class="num">07</span>Does a high rate mean overprescribing?</h2>
+            <h2><span class="num">09</span>Does a high rate mean overprescribing?</h2>
             <p>Not on its own. A persistently high rate says a practice is worth a closer look, not that its prescribing is wrong:</p>
             <ul>
               <li><strong>No adjustment for population.</strong> Age, deprivation and rurality all affect infection rates. The geographic clustering suggests some outliers reflect their patients rather than their prescribing behaviour.</li>
@@ -227,7 +277,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>&copy; <span id="year"></span> Junayd Elahi</span>
-      <a href="../index.html#contact" class="muted">Get in touch &rarr;</a>
+      <a href="../#contact" class="muted">Get in touch &rarr;</a>
     </div>
   </footer>
 

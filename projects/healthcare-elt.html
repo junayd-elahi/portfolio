@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Healthcare ELT Pipeline | Junayd Elahi</title>
-  <meta name="description" content="An end-to-end ELT pipeline on synthetic patient data: Snowflake, dbt, Airflow, Docker and CI, with 39 data-quality tests." />
-  <meta property="og:title" content="Healthcare ELT Pipeline | Junayd Elahi" />
-  <meta property="og:description" content="An end-to-end ELT pipeline on synthetic patient data: Snowflake, dbt, Airflow, Docker and CI, with 39 data-quality tests." />
+  <title>Healthcare ELT: Snowflake, dbt and Airflow | Junayd Elahi</title>
+  <meta name="description" content="A Snowflake, dbt and Airflow pipeline on synthetic patient data with 39 dbt tests, including how a unique test caught a join that inflated a fact table by 9%." />
+  <meta property="og:title" content="Healthcare ELT: Snowflake, dbt and Airflow | Junayd Elahi" />
+  <meta property="og:description" content="A Snowflake, dbt and Airflow pipeline on synthetic patient data with 39 dbt tests, including how a unique test caught a join that inflated a fact table by 9%." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/healthcare-elt.html" />
   <meta name="theme-color" content="#07090c" />
   <meta property="og:url" content="https://junaydelahi.dev/projects/healthcare-elt.html" />
@@ -21,6 +21,25 @@
   <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../css/style.css" />
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Healthcare ELT Pipeline",
+    "description": "A Snowflake, dbt and Airflow pipeline on synthetic patient data with 39 dbt tests, including how a unique test caught a join that inflated a fact table by 9%.",
+    "url": "https://junaydelahi.dev/projects/healthcare-elt.html",
+    "mainEntityOfPage": "https://junaydelahi.dev/projects/healthcare-elt.html",
+    "image": "https://junaydelahi.dev/assets/og/og-elt.png",
+    "datePublished": "2026-11-18",
+    "dateModified": "2026-12-06",
+    "author": {
+      "@type": "Person",
+      "@id": "https://junaydelahi.dev/#person",
+      "name": "Junayd Elahi",
+      "url": "https://junaydelahi.dev/"
+    }
+  }
+  </script>
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/projects/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -28,12 +47,12 @@
   <div class="reading-progress" aria-hidden="true"></div>
 
   <header class="nav">
-    <a href="../index.html" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
+    <a href="../" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
     <nav class="nav__links" id="navLinks">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#contact">Contact</a>
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#contact">Contact</a>
     </nav>
     <div class="nav__actions">
       <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
@@ -49,9 +68,9 @@
     <section class="p-hero">
       <div class="container">
         <div class="p-band" style="--c:#2338B5" aria-hidden="true"></div>
-        <a href="../index.html#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Data engineering · Personal project</p>
-        <h1 class="p-hero__title" data-split>Healthcare ELT Pipeline</h1>
+        <a href="../#work" class="back-link">&larr; All projects</a>
+        <p class="eyebrow" data-reveal>Data engineering · By Junayd Elahi · Updated <time datetime="2026-12-06">Dec 2026</time></p>
+        <h1 class="p-hero__title hero-rise" style="--d:.1s">Healthcare ELT Pipeline</h1>
         <p class="p-hero__lede" data-reveal style="--d:.3s">An end-to-end ELT pipeline on Synthea synthetic patient data: Python ingestion, dbt models in Snowflake, Airflow in Docker, and tests that fail the build instead of letting bad data through.</p>
         <div class="p-actions" data-reveal style="--d:.38s">
           <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">View code on GitHub &nearr;</a>
@@ -80,8 +99,18 @@
         </aside>
 
         <article class="article">
+          <section id="findings" data-reveal>
+            <h2><span class="num">00</span>Key findings</h2>
+            <ul>
+              <li>An ELT pipeline that loads about 160,000 rows of <strong>synthetic Synthea patient data</strong> into Snowflake and models it with dbt into two fact tables and six dimensions, built and tested by 26 models and 39 dbt tests on every pull request.</li>
+              <li>A dimension built with <code>SELECT DISTINCT code, description</code> silently inflated <code>fct_medications</code> from 78,009 to 85,337 rows, about 9% too many, and the build still reported success.</li>
+              <li>The cause was inconsistent capitalisation in RxNorm drug names: 13 medication codes had two descriptions each, so every medication with one of those codes joined to two dimension rows.</li>
+              <li>A <code>unique</code> test on every dimension's surrogate key now fails the build before a fact table can fan out like this.</li>
+              <li>No real patient data is used, and the Snowflake warehouse was decommissioned after the free trial; the code runs against any Snowflake account.</li>
+            </ul>
+          </section>
           <section id="architecture" data-reveal>
-            <h2><span class="num">01</span>Architecture</h2>
+            <h2><span class="num">01</span>How is the pipeline structured?</h2>
             <div class="pipeline"><span>Synthea CSVs</span> <i>&rarr;</i> <span>Python loader</span> <i>&rarr;</i> <span>RAW</span> <i>&rarr;</i> <span>STAGING</span> <i>&rarr;</i> <span>MARTS</span></div>
             <p>Three layers, each with exactly one job.</p>
             <p><strong>RAW</strong> is the landing zone. Every column is <code>VARCHAR</code> and nothing changes it. A malformed value in a future file should land here and fail a test downstream, not crash ingestion at 3am.</p>
@@ -93,7 +122,7 @@
             </figure>
           </section>
           <section id="model" data-reveal>
-            <h2><span class="num">02</span>The dimensional model</h2>
+            <h2><span class="num">02</span>What does the dimensional model look like?</h2>
             <p>Two fact tables share <strong>conformed dimensions</strong>, so a question like "total spend per patient across encounters and medications" reconciles instead of producing two numbers nobody trusts.</p>
             <div class="table-wrap"><table>
               <thead><tr><th>Model</th><th>Grain</th><th>Rows</th></tr></thead>
@@ -111,7 +140,7 @@
             <p>The test for fact or dimension: <em>would you <code>SUM()</code> it, or <code>GROUP BY</code> it?</em></p>
           </section>
           <section id="decisions" data-reveal>
-            <h2><span class="num">03</span>Design decisions</h2>
+            <h2><span class="num">03</span>Which design decisions matter?</h2>
             <details class="decision">
               <summary>Type honesty: DATE vs TIMESTAMP_TZ</summary>
               <div><p>Synthea mixes date-only and full timestamp columns. Casting a date to a timestamp invents a 00:00:00 that doesn't exist, so every temporal column was checked against the raw data first. Column names follow the type: <code>_date</code> or <code>_timestamp</code>.</p></div>
@@ -138,7 +167,7 @@
             </details>
           </section>
           <section id="bug" data-reveal>
-            <h2><span class="num">04</span>A real bug: fan-out</h2>
+            <h2><span class="num">04</span>How did a dbt test catch a join that inflated rows by 9%?</h2>
             <p><code>fct_medications</code> first built at <strong>85,337 rows</strong> against a staging count of 78,009, and the build reported success because the model had no tests yet.</p>
             <p><strong>Cause:</strong> the medication dimension was built with <code>SELECT DISTINCT code, description</code>. RxNorm is inconsistent about capitalisation, so 13 codes appeared with two descriptions each. Every medication with one of those codes matched two dimension rows, and the join duplicated it.</p>
             <p><strong>Fix:</strong> deduplicate on the key, not the pair. The <code>order by</code> isn't cosmetic. Without it, Snowflake picks a row arbitrarily and tomorrow's build could differ.</p>
@@ -149,7 +178,7 @@
             <p><strong>Prevention:</strong> a <code>unique</code> test on the surrogate key now fails the build if the dimension ever gains a duplicate. Without it, a fact table that is 9% wrong ships.</p>
           </section>
           <section id="quality" data-reveal>
-            <h2><span class="num">05</span>Data quality &amp; CI</h2>
+            <h2><span class="num">05</span>Which dbt tests protect the pipeline?</h2>
             <div class="table-wrap"><table>
               <thead><tr><th>Test</th><th>What it guarantees</th></tr></thead>
               <tbody>
@@ -162,7 +191,7 @@
             <p>Everything runs with <code>dbt build</code>, so a model that fails its tests blocks its children from building on bad data. A GitHub Actions workflow builds all 26 models and 39 tests against an isolated CI schema on every pull request, and a failure blocks the merge. On its first run, CI caught a package-name error that a local cache had been hiding.</p>
           </section>
           <section id="ops" data-reveal>
-            <h2><span class="num">06</span>Orchestration &amp; security</h2>
+            <h2><span class="num">06</span>How is it scheduled and secured?</h2>
             <ul>
               <li>A daily <strong>Airflow</strong> DAG in Docker runs <code>load_raw &rarr; dbt deps &rarr; dbt build</code>. Airflow handles scheduling and retries, and dbt keeps the model dependency graph, so there aren't two graphs to maintain.</li>
               <li><code>catchup=False</code> on purpose, so a restart doesn't backfill every missed day and burn warehouse credits.</li>
@@ -171,7 +200,7 @@
             </ul>
           </section>
           <section id="next" data-reveal>
-            <h2><span class="num">07</span>Known gaps &amp; next steps</h2>
+            <h2><span class="num">07</span>What is missing?</h2>
             <ul>
               <li><code>fct_medications</code> has no primary-key test because Synthea's medications table has no natural key. That's documented rather than covered with a synthetic key that would give false confidence.</li>
               <li>More fact tables (procedures, observations, conditions, immunisations) on the existing conformed dimensions.</li>
@@ -194,7 +223,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>&copy; <span id="year"></span> Junayd Elahi</span>
-      <a href="../index.html#contact" class="muted">Get in touch &rarr;</a>
+      <a href="../#contact" class="muted">Get in touch &rarr;</a>
     </div>
   </footer>
 
