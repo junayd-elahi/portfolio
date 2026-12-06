@@ -252,13 +252,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: var(--fs-display);
   line-height: var(--lh-display); letter-spacing: var(--tr-display);
 }
-.hero__title .word, .p-hero__title .word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
-.hero__title .word > span, .p-hero__title .word > span {
-  display: inline-block; transform: translateY(105%);
-  animation: rise 1.1s var(--ease) forwards;
-  animation-delay: calc(var(--i) * 90ms + 150ms);
-}
-@keyframes rise { to { transform: translateY(0); } }
 .hero__lede { max-width: 38em; font-size: var(--fs-lg); line-height: 1.5; color: var(--muted); margin: 0 0 var(--s-6); }
 .accent { color: var(--accent); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
@@ -344,7 +337,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
 .card:hover::before, .card:hover::after { opacity: 1; }
-.card__link { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+/* The title link stretches over the whole card, so the card is one real text link */
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.card__link:focus-visible { outline: none; }
+.card:has(.card__link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .card__media { aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
 .card__media img, .card__media .media-ph { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .card:hover .card__media img, .card:hover .card__media .media-ph { transform: scale(1.04); }
@@ -805,7 +801,6 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }
   [data-reveal] { opacity: 1; transform: none; }
-  .hero__title .word > span, .p-hero__title .word > span { transform: none; }
   .marquee__track { animation: none; }
 }
 
