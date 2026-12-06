@@ -127,6 +127,8 @@
             <h2><span class="num">00</span>Key findings</h2>
             <ul>
               <li>Between September 2024 and August 2026, <strong>40 GP practices in England</strong> prescribed antibiotics at more than 1.5 times the national rate, measured in items per 1,000 registered patients, in every one of the 24 months.</li>
+              <li>The count depends heavily on the threshold: 283 practices stayed above 1.25 times the national rate in all 24 months, but only 2 stayed above double it.</li>
+              <li>The 40 practices are spread across 12 integrated care boards, and 8 of them are in NHS Lincolnshire ICB.</li>
               <li>Antibiotic prescribing in England is strongly seasonal: about 44 items per 1,000 patients in December against about 30 in August.</li>
               <li>Care-home practices reached about 8 times the national rate because their patients are frail and elderly, so a fair comparison has to leave them out.</li>
               <li>About a fifth of NHS prescribing rows come from services with no registered patient list, such as out-of-hours services and walk-in centres, so a per-patient rate cannot be calculated for them.</li>
@@ -243,7 +245,36 @@ ORDER BY avg_ratio DESC</code></pre>
               <div class="stat"><strong>24/24</strong><span>months above the threshold, for every one of them</span></div>
               <div class="stat"><strong>1.5&times;</strong><span>threshold, applied month by month</span></div>
             </div>
-            <p>The persistent outliers also cluster geographically, which matters for how you read them (see below).</p>
+            <p><strong>How sensitive is the count to the threshold?</strong> Very. Where the line sits changes the answer more than anything else, which is why 1.5&times; is listed below as a judgement call:</p>
+            <table>
+              <thead><tr><th>Threshold</th><th>Above it in all 24 months</th><th>Above it in at least 20 of 24</th></tr></thead>
+              <tbody>
+                <tr><td>1.25&times;</td><td>283</td><td>628</td></tr>
+                <tr><td>1.5&times;</td><td>40</td><td>101</td></tr>
+                <tr><td>1.75&times;</td><td>11</td><td>20</td></tr>
+                <tr><td>2&times;</td><td>2</td><td>7</td></tr>
+              </tbody>
+            </table>
+            <p>Relaxing "every month" to "20 of 24 months" takes the 1.5&times; count from 40 to 101, so the strict rule does what it was meant to: it removes practices that only had a few bad months.</p>
+            <p><strong>Where are they?</strong> The 40 practices sit in 12 integrated care boards (ICBs), using each practice's ICB as of August 2026. Lincolnshire alone has 8:</p>
+            <table>
+              <thead><tr><th>Integrated care board</th><th>Practices</th></tr></thead>
+              <tbody>
+                <tr><td>Lincolnshire</td><td>8</td></tr>
+                <tr><td>Staffordshire and Stoke-on-Trent</td><td>5</td></tr>
+                <tr><td>Essex</td><td>4</td></tr>
+                <tr><td>Kent and Medway</td><td>4</td></tr>
+                <tr><td>Norfolk and Suffolk</td><td>4</td></tr>
+                <tr><td>North East and North Cumbria</td><td>4</td></tr>
+                <tr><td>Greater Manchester</td><td>3</td></tr>
+                <tr><td>Cheshire and Merseyside</td><td>3</td></tr>
+                <tr><td>Coventry and Warwickshire</td><td>2</td></tr>
+                <tr><td>Thames Valley</td><td>1</td></tr>
+                <tr><td>Birmingham and Solihull</td><td>1</td></tr>
+                <tr><td>Shropshire, Telford and Wrekin</td><td>1</td></tr>
+              </tbody>
+            </table>
+            <p>The rates aren't adjusted for age, deprivation or rurality, so this shows where to look first, not which areas prescribe badly.</p>
           </section>
           <section id="existing-work" data-reveal>
             <h2><span class="num">08</span>How does this compare with existing work?</h2>
@@ -260,7 +291,7 @@ ORDER BY avg_ratio DESC</code></pre>
             <ul>
               <li><strong>No adjustment for population.</strong> Age, deprivation and rurality all affect infection rates. The geographic clustering suggests some outliers reflect their patients rather than their prescribing behaviour.</li>
               <li>Items are a count of prescriptions, not doses or courses.</li>
-              <li>The 1.5&times; threshold is a judgement call, not a clinical standard.</li>
+              <li>The 1.5&times; threshold is a judgement call, not a clinical standard. The table in the results shows how the count changes with it.</li>
             </ul>
           </section>
 
