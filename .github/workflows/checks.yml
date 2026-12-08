@@ -30,7 +30,5 @@ jobs:
             --index-files index.html
             --exclude '^https://junaydelahi\.dev'
             --exclude 'linkedin\.com'
-            --exclude 'fonts\.googleapis\.com'
-            --exclude 'fonts\.gstatic\.com'
             './**/*.html'
           fail: true

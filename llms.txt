@@ -1,0 +1,23 @@
+# Junayd Elahi
+
+> Junayd Elahi is a data analyst in London who builds data pipelines and machine learning projects, mostly with NHS and healthcare data. Data Analyst at Coldwell Banker Southbank since October 2023. BSc Computer Science (Artificial Intelligence), University of Greenwich, 2026, Upper Second-Class Honours (2:1). Open to data engineering, data science and machine learning roles.
+
+- Website: https://junaydelahi.dev/
+- GitHub: https://github.com/junayd-elahi
+- LinkedIn: https://www.linkedin.com/in/junayd-elahi
+- CV: https://junaydelahi.dev/assets/cv.pdf
+
+## Projects
+
+- [NHS Antibiotic Prescribing Outlier Detection](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html): A Python and DuckDB pipeline over 24 months of NHSBSA English Prescribing Dataset data (September 2024 to August 2026). 40 GP practices in England prescribed antibiotics at more than 1.5 times the national rate per 1,000 patients in every one of the 24 months; they sit in 12 integrated care boards, 8 of them in Lincolnshire. Code: https://github.com/junayd-elahi/nhs-antibiotic-prescribing
+- [Healthcare ELT: Snowflake, dbt and Airflow](https://junaydelahi.dev/projects/healthcare-elt.html): An ELT pipeline on synthetic Synthea patient data with 39 dbt tests, including how a dbt unique test caught a join that inflated a fact table by 9%. Code: https://github.com/junayd-elahi/Healthcare-ELT
+- [Keystroke Dynamics to Detect Parkinson's](https://junaydelahi.dev/projects/parkinsons-keystroke.html): Final-year project. On the Tappy keystroke dataset (131 participants), neither Random Forest nor XGBoost beat a majority-class baseline under nested subject-wise cross-validation, so earlier near-perfect results on this dataset did not hold once data leakage was removed. Code: https://github.com/junayd-elahi/parkinsons-typing-biomarker
+- [Pneumonia Detection from Chest X-Rays](https://junaydelahi.dev/projects/pneumonia-cnn.html): A PyTorch convolutional neural network that caught 382 of 390 pneumonia cases in the Kaggle chest X-ray test set (0.98 recall) but also flagged 156 of 234 normal X-rays. Code: https://github.com/junayd-elahi/pneumonia-detection-cnn
+- [Sensor Streaming Backend](https://junaydelahi.dev/projects/teton-streaming.html): A Go and PostgreSQL service for room sensors with idempotent ingestion and a resumable fall-alarm feed. In a 5-minute load test it stored all 4.2 million events and delivered all 55,361 fall alarms exactly once, including through a server restart. Code: https://github.com/junayd-elahi/teton-streaming
+- [Cell Coverage Estimation](https://junaydelahi.dev/projects/cell-coverage.html): Otsu thresholding on 12 BBBC008 fluorescence microscopy images, with a mean absolute error of 19.69 percentage points against reference masks. Code: https://github.com/junayd-elahi/Cell-Coverage
+
+## Experience
+
+- Data Analyst, Coldwell Banker Southbank, London (October 2023 to present): Python automation that cut weekly manual data entry by 40%, an OCR-based listing-matching pipeline that picks the correct unit about 94% of the time, and a daily ETL pipeline scheduled on a Cloudflare Worker.
+- Quality Assurance Placement, Gnomen Property Management (October 2025).
+- BSc Computer Science (Artificial Intelligence), University of Greenwich (2023 to 2026), 2:1.

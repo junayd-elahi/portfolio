@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sensor Streaming Backend | Junayd Elahi</title>
-  <meta name="description" content="A Go and PostgreSQL service that ingests room-sensor events, tracks occupancy and device health, and publishes resumable fall alarms." />
+  <meta name="description" content="A Go and PostgreSQL sensor backend that took 4.2 million events in a 5-minute load test, including a server restart, and delivered all 55,361 fall alarms once." />
   <meta property="og:title" content="Sensor Streaming Backend | Junayd Elahi" />
-  <meta property="og:description" content="A Go and PostgreSQL service that ingests room-sensor events, tracks occupancy and device health, and publishes resumable fall alarms." />
+  <meta property="og:description" content="A Go and PostgreSQL sensor backend that took 4.2 million events in a 5-minute load test, including a server restart, and delivered all 55,361 fall alarms once." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/teton-streaming.html" />
   <meta name="theme-color" content="#07090c" />
   <meta property="og:url" content="https://junaydelahi.dev/projects/teton-streaming.html" />
@@ -26,18 +26,25 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Sensor Streaming Backend",
-    "description": "A Go and PostgreSQL service that ingests room-sensor events, tracks occupancy and device health, and publishes resumable fall alarms.",
+    "description": "A Go and PostgreSQL sensor backend that took 4.2 million events in a 5-minute load test, including a server restart, and delivered all 55,361 fall alarms once.",
     "url": "https://junaydelahi.dev/projects/teton-streaming.html",
     "mainEntityOfPage": "https://junaydelahi.dev/projects/teton-streaming.html",
     "image": "https://junaydelahi.dev/assets/og/og-teton.png",
     "datePublished": "2026-11-18",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-08",
     "author": {
       "@type": "Person",
       "@id": "https://junaydelahi.dev/#person",
       "name": "Junayd Elahi",
       "url": "https://junaydelahi.dev/"
-    }
+    },
+    "about": [
+      "Event streaming",
+      "Idempotent ingestion",
+      "Backend reliability",
+      "Go",
+      "PostgreSQL"
+    ]
   }
   </script>
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/projects/*"},"eagerness":"moderate"}]}</script>
@@ -69,7 +76,7 @@
       <div class="container">
         <div class="p-band" style="--c:#4F2346" aria-hidden="true"></div>
         <a href="../#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Backend engineering · By Junayd Elahi · Updated <time datetime="2026-12-06">Dec 2026</time></p>
+        <p class="eyebrow" data-reveal>Backend engineering · By Junayd Elahi · Updated <time datetime="2026-12-08">Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Sensor Streaming Backend</h1>
         <p class="p-hero__lede" data-reveal style="--d:.3s">A Go and PostgreSQL service for room sensors. It accepts events over HTTP, tracks device health and room occupancy, and publishes fall alarms that consumers can resume reading after a disconnect.</p>
         <div class="p-actions" data-reveal style="--d:.38s">
@@ -99,8 +106,18 @@
         </aside>
 
         <article class="article">
+          <section id="findings" data-reveal>
+            <h2><span class="num">00</span>Key findings</h2>
+            <ul>
+              <li>In a 5-minute load test, the service <strong>acknowledged and stored all 4.2 million events</strong> it was sent: 5,000 events/s, with two 30-second bursts at 50,000 events/s.</li>
+              <li>All <strong>55,361 fall events produced exactly one alarm each</strong>: none missing and none duplicated, even though the server was killed and restarted three minutes into the run.</li>
+              <li>A fall reached the alarm feed in 15.9 ms at the 95th percentile. Event requests took 39 ms at the 95th percentile.</li>
+              <li>20% of sensors went offline for a minute and replayed 60,000 buffered events when they reconnected. None were dropped.</li>
+              <li>That was one run on a 9-CPU host shared by the service, PostgreSQL and the load tool. In two later runs the load tool itself couldn't send the full schedule, so repeatable capacity at 50,000 events/s is unverified.</li>
+            </ul>
+          </section>
           <section id="api" data-reveal>
-            <h2><span class="num">01</span>What it does</h2>
+            <h2><span class="num">01</span>What does the service do?</h2>
             <div class="table-wrap"><table>
               <thead><tr><th>Endpoint</th><th>Behaviour</th></tr></thead>
               <tbody>
@@ -113,7 +130,7 @@
             </table></div>
           </section>
           <section id="decisions" data-reveal>
-            <h2><span class="num">02</span>Reliability decisions</h2>
+            <h2><span class="num">02</span>How does it avoid losing or duplicating alarms?</h2>
             <details class="decision">
               <summary>Idempotent ingestion</summary>
               <div><p>An exact retry returns success with <code>duplicate: true</code>. Reusing the same device, sequence and timestamp with <em>different</em> content returns <code>409</code>, so a conflicting replay can't silently overwrite history.</p></div>
@@ -140,13 +157,24 @@
             </details>
           </section>
           <section id="testing" data-reveal>
-            <h2><span class="num">03</span>Testing &amp; load</h2>
+            <h2><span class="num">03</span>How much load can it handle?</h2>
             <ul>
               <li>Go integration tests against real PostgreSQL. Each creates and removes its own schema and runs with the race detector.</li>
               <li>The challenge's upstream smoke evaluator compares its generated falls with every alarm in the database.</li>
               <li>A custom load tool reports scheduled requests, requests actually sent, durable acknowledgements and alarm latency separately, so the numbers can't flatter themselves.</li>
             </ul>
-            <p>In one five-minute run on a 9-CPU host shared by the service, PostgreSQL and the load tool, every event scheduled across two 30-second bursts at 50,000 events/s was acknowledged. In two further runs the load tool itself only managed to send 90% and 96% of the schedule, but every event it sent was acknowledged and persisted. <strong>Repeatable capacity at that rate remains unverified.</strong></p>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Five-minute run, PostgreSQL with fsync on</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>Events sent / acknowledged</td><td>4,200,000 / 4,200,000</td></tr>
+                <tr><td>Falls sent / alarms delivered</td><td>55,361 / 55,361, none duplicated</td></tr>
+                <tr><td>Server killed and restarted</td><td>At 3 minutes, ready again in 0.3 s</td></tr>
+                <tr><td>Offline sensors' events replayed</td><td>60,000 of 60,000</td></tr>
+                <tr><td>Fall to alarm feed, p95</td><td>15.9 ms</td></tr>
+                <tr><td>Event request, p95</td><td>39 ms</td></tr>
+              </tbody>
+            </table></div>
+            <p>The <a class="inline-link" href="https://github.com/junayd-elahi/teton-streaming/blob/main/docs/benchmarks/full-scenario.json" target="_blank" rel="noopener">raw results</a> are in the repository. In that run, on a 9-CPU host shared by the service, PostgreSQL and the load tool, every event scheduled across two 30-second bursts at 50,000 events/s was acknowledged. In two further runs the load tool itself only managed to send 90% and 96% of the schedule, but every event it sent was acknowledged and persisted. <strong>Repeatable capacity at that rate remains unverified.</strong></p>
           </section>
 
         </article>

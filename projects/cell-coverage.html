@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cell Coverage Estimation | Junayd Elahi</title>
-  <meta name="description" content="Estimating cell coverage in fluorescence microscopy images with Otsu thresholding, evaluated against expert reference masks." />
+  <meta name="description" content="How accurate is Otsu thresholding for cell coverage? On 12 BBBC008 microscopy images it was off by 19.7 percentage points on average, and by 40.5 at worst." />
   <meta property="og:title" content="Cell Coverage Estimation | Junayd Elahi" />
-  <meta property="og:description" content="Estimating cell coverage in fluorescence microscopy images with Otsu thresholding, evaluated against expert reference masks." />
+  <meta property="og:description" content="How accurate is Otsu thresholding for cell coverage? On 12 BBBC008 microscopy images it was off by 19.7 percentage points on average, and by 40.5 at worst." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/cell-coverage.html" />
   <meta name="theme-color" content="#07090c" />
   <meta property="og:url" content="https://junaydelahi.dev/projects/cell-coverage.html" />
@@ -26,17 +26,32 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Cell Coverage Estimation",
-    "description": "Estimating cell coverage in fluorescence microscopy images with Otsu thresholding, evaluated against expert reference masks.",
+    "description": "How accurate is Otsu thresholding for cell coverage? On 12 BBBC008 microscopy images it was off by 19.7 percentage points on average, and by 40.5 at worst.",
     "url": "https://junaydelahi.dev/projects/cell-coverage.html",
     "mainEntityOfPage": "https://junaydelahi.dev/projects/cell-coverage.html",
     "image": "https://junaydelahi.dev/assets/og/og-cell.png",
     "datePublished": "2026-11-18",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-08",
     "author": {
       "@type": "Person",
       "@id": "https://junaydelahi.dev/#person",
       "name": "Junayd Elahi",
       "url": "https://junaydelahi.dev/"
+    },
+    "about": [
+      "Cell segmentation",
+      "Otsu's method",
+      "Fluorescence microscopy",
+      "Image analysis"
+    ],
+    "isBasedOn": {
+      "@type": "Dataset",
+      "name": "BBBC008v1: Human HT29 colon-cancer cells",
+      "url": "https://bbbc.broadinstitute.org/BBBC008",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Broad Bioimage Benchmark Collection"
+      }
     }
   }
   </script>
@@ -69,7 +84,7 @@
       <div class="container">
         <div class="p-band" style="--c:#3B2A6B" aria-hidden="true"></div>
         <a href="../#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Image analysis · By Junayd Elahi · Updated <time datetime="2026-12-06">Dec 2026</time></p>
+        <p class="eyebrow" data-reveal>Image analysis · By Junayd Elahi · Updated <time datetime="2026-12-08">Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Cell Coverage Estimation</h1>
         <p class="p-hero__lede" data-reveal style="--d:.3s">How much of a fluorescence microscopy image is covered by cells? A simple Otsu-threshold approach, measured against manually corrected reference masks to see how far a simple method gets.</p>
         <div class="p-actions" data-reveal style="--d:.38s">
@@ -99,8 +114,17 @@
         </aside>
 
         <article class="article">
+          <section id="findings" data-reveal>
+            <h2><span class="num">00</span>Key findings</h2>
+            <ul>
+              <li>Otsu's thresholding estimated cell coverage in 12 fluorescence microscopy images of human HT29 colon-cancer cells (BBBC008v1) with a <strong>mean absolute error of 19.69 percentage points</strong> against manually corrected reference masks.</li>
+              <li>The worst image was off by <strong>40.49 percentage points</strong>: Otsu predicted 1.28% coverage where the reference mask shows 41.77%.</li>
+              <li>Otsu's method thresholds on brightness alone, so it picks up bright regions and misses dimmer cell bodies.</li>
+              <li>Coverage error compares total area only, so a low error doesn't guarantee that the right pixels were labelled as cells.</li>
+            </ul>
+          </section>
           <section id="method" data-reveal>
-            <h2><span class="num">01</span>Method</h2>
+            <h2><span class="num">01</span>How do you measure cell coverage from an image?</h2>
             <ol>
               <li>Load 12 grayscale fluorescence images of human HT29 cells.</li>
               <li>Use channel 3, which highlights actin in the cell cytoplasm.</li>
@@ -113,7 +137,7 @@
             <p><strong>Coverage (%) = cell pixels &divide; total pixels &times; 100</strong></p>
           </section>
           <section id="results" data-reveal>
-            <h2><span class="num">02</span>Results</h2>
+            <h2><span class="num">02</span>How accurate is Otsu thresholding?</h2>
             <div class="stats">
               <div class="stat"><strong>12</strong><span>images evaluated</span></div>
               <div class="stat"><strong>19.7pp</strong><span>mean absolute error</span></div>
@@ -125,11 +149,11 @@
             </figure>
           </section>
           <section id="why" data-reveal>
-            <h2><span class="num">03</span>What went wrong</h2>
+            <h2><span class="num">03</span>Why does Otsu's method miss cells?</h2>
             <p>In the worst image, Otsu's method picks up only isolated bright regions and misses most of the dimmer cell bodies. It thresholds on brightness alone, so cells with low fluorescence fall below the cut-off and coverage is badly underestimated.</p>
           </section>
           <section id="limitations" data-reveal>
-            <h2><span class="num">04</span>Limitations</h2>
+            <h2><span class="num">04</span>What are the limitations?</h2>
             <ul>
               <li>Otsu relies on pixel brightness and struggles with low-intensity cells and dim boundaries.</li>
               <li>Coverage error compares total area, not whether individual pixels are classified correctly.</li>
@@ -137,7 +161,7 @@
             </ul>
           </section>
           <section id="credits" data-reveal>
-            <h2><span class="num">05</span>Data &amp; credits</h2>
+            <h2><span class="num">05</span>Where does the data come from?</h2>
             <p>Images and reference masks are from <a class="inline-link" href="https://bbbc.broadinstitute.org/BBBC008" target="_blank" rel="noopener">BBBC008v1</a> (Broad Bioimage Benchmark Collection), credited to David Root and Anne Carpenter, and licensed CC BY-NC-SA 3.0. References: Carpenter et al. (2006), <em>Genome Biology</em>; Ljosa et al. (2012), <em>Nature Methods</em>.</p>
           </section>
 
