@@ -30,8 +30,8 @@
     "url": "https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html",
     "mainEntityOfPage": "https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html",
     "image": "https://junaydelahi.dev/assets/og/og-nhs.png",
-    "datePublished": "2026-11-18",
-    "dateModified": "2026-12-06",
+    "datePublished": "2026-11-18T00:00:00+00:00",
+    "dateModified": "2026-12-06T00:00:00+00:00",
     "author": {
       "@type": "Person",
       "@id": "https://junaydelahi.dev/#person",
@@ -48,6 +48,8 @@
       {
         "@type": "Dataset",
         "name": "English Prescribing Dataset (EPD)",
+        "description": "Monthly records of every item prescribed in primary care in England and dispensed in the community, published by the NHS Business Services Authority.",
+        "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
         "creator": {
           "@type": "Organization",
           "name": "NHS Business Services Authority"
@@ -56,6 +58,8 @@
       {
         "@type": "Dataset",
         "name": "Patients Registered at a GP Practice",
+        "description": "Monthly counts of patients registered at each GP practice in England, broken down by age and sex, published by NHS England.",
+        "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
         "creator": {
           "@type": "Organization",
           "name": "NHS England"
@@ -281,7 +285,7 @@ ORDER BY avg_ratio DESC</code></pre>
             <p>Practice-level antibiotic prescribing is already well studied, and this project builds on that rather than replacing it:</p>
             <ul>
               <li><a class="inline-link" href="https://www.bennett.ox.ac.uk/openprescribing/" target="_blank" rel="noopener">OpenPrescribing</a>, from the Bennett Institute at the University of Oxford, lets anyone explore NHS GP prescribing data, including antibiotic measures for each practice.</li>
-              <li>A <a class="inline-link" href="https://researchportal.ukhsa.gov.uk/en/publications/antibiotic-prescribing-patterns-in-general-medical-practices-in-e/" target="_blank" rel="noopener">2018 UKHSA study</a> (Mölter et al.) mapped antibiotic prescribing across English practices and found hot spots mainly in the North of England.</li>
+              <li>A <a class="inline-link" href="https://pubmed.ncbi.nlm.nih.gov/30031949/" target="_blank" rel="noopener">2018 UKHSA study</a> (Mölter et al.) mapped antibiotic prescribing across English practices and found hot spots mainly in the North of England.</li>
             </ul>
             <p>This project asks a narrower question: which practices stayed above a fixed threshold in <strong>every</strong> month of a recent two-year window, comparing each month only with the same month nationally. It is also built as an open, rerunnable pipeline, with every exclusion and source-data problem written down.</p>
           </section>

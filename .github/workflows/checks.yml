@@ -25,7 +25,7 @@ jobs:
             --no-progress
             --include-fragments
             --max-retries 3
-            --accept 200,206,429
+            --accept 200,203,206,429
             --root-dir '${{ github.workspace }}'
             --index-files index.html
             --exclude '^https://junaydelahi\.dev'
