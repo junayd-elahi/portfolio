@@ -18,6 +18,6 @@
 
 ## Experience
 
-- Data Analyst, Coldwell Banker Southbank, London (October 2023 to present): Python automation that cut weekly manual data entry by 40%, an OCR-based listing-matching pipeline that picks the correct unit about 94% of the time, and a daily ETL pipeline scheduled on a Cloudflare Worker.
-- Quality Assurance Placement, Gnomen Property Management (October 2025).
+- Data Analyst, Coldwell Banker Southbank, London (October 2023 to present): led the early-access migration from Gnomen's legacy estate agency software to its new Voza platform in three months (about 4,000 records cleaned and mapped for import, workflows configured from client instruction and AML compliance to bank reconciliation), Python automation that cut weekly manual data entry by 40%, an OCR-based listing-matching pipeline that picks the correct unit about 94% of the time, and a daily ETL pipeline scheduled on a Cloudflare Worker.
+- Quality Assurance Placement, Gnomen Ltd, estate agency software (October 2025): exploratory and boundary testing of the pre-release Voza platform.
 - BSc Computer Science (Artificial Intelligence), University of Greenwich (2023 to 2026), 2:1.
