@@ -6,7 +6,7 @@ Personal portfolio site: a homepage with a short overview of each project, plus 
 
 ## Stack
 
-Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies. Fonts are self-hosted in `fonts/`, and Cloudflare Web Analytics is the only third-party script.
+Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies. Fonts are self-hosted in `fonts/`, and Cloudflare Web Analytics is the only third-party script. `js/main.js` loads it on every page unless the visitor has opted out on `privacy.html`. If you change what the site collects, update `privacy.html`.
 
 - Responsive layout with light and dark themes
 - Three motion moments (the hero build, the ECG line and the toolkit star schema), all skipped under `prefers-reduced-motion`
@@ -21,6 +21,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies.
 .
 ├── index.html            Homepage: overview, projects, about, experience, toolkit, contact
 ├── 404.html              Not-found page
+├── privacy.html          Privacy notice and analytics opt-out
 ├── projects/             One write-up page per project
 ├── css/style.css         All styles. Design tokens (colours, type scale, spacing) are at the top
 ├── css/colours.css       A colour and cover animation per project

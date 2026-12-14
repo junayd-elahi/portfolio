@@ -263,4 +263,34 @@
       location.href = `mailto:${email}`;
     }
   });
+
+  /* ---------- Analytics: Cloudflare Web Analytics, unless opted out on privacy.html ---------- */
+  // If storage is blocked the opt-out can't be read, so analytics stays off.
+  const OPT_OUT = 'analytics-opt-out';
+  const optedOut = () => { try { return localStorage.getItem(OPT_OUT) === '1'; } catch (e) { return true; } };
+  if (!optedOut()) {
+    const beacon = document.createElement('script');
+    beacon.defer = true;
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = '{"token": "f90a17543a4844ba99978f94f0e0077e"}';
+    document.body.appendChild(beacon);
+  }
+
+  /* ---------- Privacy page: analytics opt-out switch ---------- */
+  const optBtn = $('#analyticsToggle');
+  if (optBtn) {
+    const render = () => {
+      const off = optedOut();
+      optBtn.textContent = off ? 'Turn analytics back on' : 'Opt out of analytics';
+      $('#analyticsState').textContent = off ? 'Analytics is off in this browser.' : 'Analytics is on in this browser.';
+    };
+    optBtn.addEventListener('click', () => {
+      try {
+        if (optedOut()) localStorage.removeItem(OPT_OUT);
+        else localStorage.setItem(OPT_OUT, '1');
+      } catch (e) {}
+      render();
+    });
+    render();
+  }
 })();
