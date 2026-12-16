@@ -55,6 +55,11 @@ jobs:
           if [[ -z "$base" && "$GITHUB_RUN_NUMBER" != 1 ]]; then
             base="${BEFORE:-$(git rev-parse HEAD^)}"
           fi
+          # After a history rewrite the old base no longer exists: resubmit every page once.
+          if [[ -n "$base" ]] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "Base $base is not in the history; resubmitting every page"
+            base=""
+          fi
           echo "base=$base" >> "$GITHUB_OUTPUT"
 
       - name: Verify the live site and notify IndexNow
