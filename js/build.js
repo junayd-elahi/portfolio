@@ -13,7 +13,7 @@
   const targets = [...hero.querySelectorAll('[data-build]')];
   const ecg = hero.querySelector('.ecg');
   const AGENTS = [
-    { name: 'extract', colour: '#5eead4', from: [-0.08, 1.05] },
+    { name: 'extract', colour: '#5fa865', from: [-0.08, 1.05] },
     { name: 'load', colour: '#f4d35e', from: [1.08, 0.2] },
     { name: 'transform', colour: '#b7a9e0', from: [1.08, 1.05] },
     { name: 'monitor', colour: '#f87171', from: [-0.08, 0.6] }, // traces the ECG

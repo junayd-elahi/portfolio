@@ -8,7 +8,7 @@ Personal portfolio site: a homepage with a short overview of each project, plus 
 
 Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies. Fonts are self-hosted in `fonts/`, and Cloudflare Web Analytics is the only third-party script. `js/main.js` loads it on every page unless the visitor has opted out on `privacy.html`. If you change what the site collects, update `privacy.html`.
 
-- Responsive layout with light and dark themes
+- Responsive layout with a prescription-green light theme (default) and a dark green theme
 - Three motion moments (the hero build, the ECG line and the toolkit star schema), all skipped under `prefers-reduced-motion`
 - Readable without JavaScript: every animation is progressive enhancement
 - Project filtering, scrollspy navigation and an auto-generated contents list on project pages

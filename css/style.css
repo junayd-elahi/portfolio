@@ -1,7 +1,9 @@
 /* Self-hosted fonts (Latin subset from Google Fonts, SIL Open Font License). */
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/instrument-serif-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/instrument-serif-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/inter-tight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Public Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/public-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/courier-prime-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/courier-prime-bold-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(../fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* =========================================================
@@ -11,23 +13,25 @@
    ========================================================= */
 
 :root {
-  /* ---- Colour (swap the accent pair to rebrand) ---- */
-  --accent: #5eead4;
-  --accent-rgb: 94, 234, 212;
-  --bg: #07090c;
-  --bg-alt: #0b0f14;
-  --surface: #10151c;
-  --surface-2: #151c25;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --text: #e9eef3;
-  --muted: #8a97a6;
-  --on-accent: #04120f;
+  /* ---- Colour: prescription-paper green (swap the accent pair to rebrand) ---- */
+  --accent: #2f6b3a;
+  --accent-rgb: 47, 107, 58;
+  --bg: #e2ecd9;
+  --bg-alt: #d7e4cc;
+  --surface: #f4f8ef;
+  --surface-2: #eaf1e3;
+  --line: rgba(15, 36, 24, 0.12);
+  --line-strong: rgba(15, 36, 24, 0.26);
+  --text: #0f2418;
+  --muted: #4a6152;
+  --on-accent: #f4f8ef;
+  --stamp: #5b3f91;
 
   /* ---- Fonts ---- */
-  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-form: "Courier Prime", "Courier New", monospace;
 
   /* ---- Type scale (8 steps + 2 display sizes) ----
      label   12  mono, uppercase metadata
@@ -79,25 +83,26 @@
   --grid-gap: var(--s-5);                      /* gap between cards/panels */
   --pad: clamp(20px, 1rem + 1vw, 32px);        /* inner padding of every panel */
 
-  --radius: 18px;
-  --radius-sm: 10px;
+  --radius: 4px;
+  --radius-sm: 2px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --container: 1180px;
   --nav-h: 72px;
 }
 
-:root[data-theme="light"] {
-  --accent: #0f9488;
-  --accent-rgb: 15, 148, 136;
-  --bg: #f5f5f0;
-  --bg-alt: #ecece5;
-  --surface: #ffffff;
-  --surface-2: #f7f7f3;
-  --line: rgba(10, 20, 30, 0.09);
-  --line-strong: rgba(10, 20, 30, 0.18);
-  --text: #0c1116;
-  --muted: #5b6672;
-  --on-accent: #ffffff;
+:root[data-theme="dark"] {
+  --accent: #9fd39a;
+  --accent-rgb: 159, 211, 154;
+  --bg: #0f1d15;
+  --bg-alt: #13241a;
+  --surface: #172a1f;
+  --surface-2: #1c3226;
+  --line: rgba(226, 236, 217, 0.10);
+  --line-strong: rgba(226, 236, 217, 0.22);
+  --text: #e6efe0;
+  --muted: #9bb09f;
+  --on-accent: #0f1d15;
+  --stamp: #c3a8f0;
 }
 
 /* ---------- Base ---------- */
@@ -208,7 +213,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Buttons (two heights: 48 default, 40 small) ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  height: 48px; padding: 0 var(--s-5); border-radius: 999px;
+  height: 48px; padding: 0 var(--s-5); border-radius: var(--radius-sm);
   font-weight: 500; font-size: var(--fs-sm); line-height: 1;
   transition: background .3s, color .3s, border-color .3s, box-shadow .3s, transform .3s var(--ease);
   will-change: transform;
@@ -217,8 +222,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--primary:hover { box-shadow: 0 10px 40px -8px rgba(var(--accent-rgb), .6); }
 .btn--primary:hover svg { transform: translateY(2px); }
-.btn--ghost { border: 1px solid var(--line-strong); }
-.btn--ghost:hover { border-color: var(--text); }
+.btn--ghost { border: 2px solid var(--accent); color: var(--accent); }
+.btn--ghost:hover { background: rgba(var(--accent-rgb), .08); }
 .btn--small { height: 40px; padding: 0 var(--s-4); }
 .btn--icon { width: 48px; padding: 0; border: 1px solid var(--line-strong); }
 .btn--icon:hover { border-color: var(--text); }
@@ -256,20 +261,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .accent { color: var(--accent); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 
-.pulse-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-.pulse-dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent);
-  animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+.hero__layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+@media (max-width: 960px) { .hero__layout { grid-template-columns: 1fr; gap: var(--s-7); } }
+
+/* Prescription card: a filled-in form beside the hero text */
+.rx {
+  position: relative; background: var(--surface); border: 2px solid var(--accent);
+  box-shadow: 8px 8px 0 rgba(var(--accent-rgb), .35); transform: rotate(1.2deg);
 }
-@keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
-.hero__eyebrow {
-  margin-bottom: var(--s-5);
-  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-3); border: 1px solid var(--line); border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  text-transform: none; letter-spacing: 0;
-  opacity: 0; animation: fade .8s var(--ease) .05s forwards;
+.rx dl, .rx p { margin: 0; }
+.rx__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding: var(--s-3) var(--s-5); border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: 800; }
+.rx__head small { font-size: var(--fs-sm); font-weight: 600; }
+.rx__row { display: grid; grid-template-columns: 120px 1fr; border-bottom: 1px solid var(--line-strong); }
+.rx__row dt { padding: var(--s-3) var(--s-5); border-right: 1px solid var(--line-strong); color: var(--accent); font-size: var(--fs-sm); font-weight: 600; }
+.rx__row dd, .rx__items ol { margin: 0; font-family: var(--font-form); font-size: 17px; line-height: 1.45; }
+.rx__row dd { padding: var(--s-3) var(--s-5); }
+.rx__items { padding: var(--s-4) var(--s-5) var(--s-2); border-bottom: 1px solid var(--line-strong); }
+.rx__items > span, .rx__sign > span { color: var(--accent); font-size: var(--fs-sm); font-weight: 600; }
+.rx__items ol { padding-left: 22px; margin-block: var(--s-2); }
+.rx__items li { margin-bottom: var(--s-2); }
+.rx__items b { font-weight: 700; }
+.rx__sign { display: flex; justify-content: space-between; align-items: end; padding: var(--s-3) var(--s-5) var(--s-4); }
+.rx__sign svg { width: 150px; height: 42px; fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
+.rx__stamp {
+  position: absolute; left: 112px; bottom: 10px; padding: 6px 12px; border: 3px solid var(--stamp); border-radius: 4px;
+  color: var(--stamp); font-weight: 800; font-size: 19px; line-height: 1; text-align: center; transform: rotate(-9deg); opacity: .88;
 }
-.hero__eyebrow::before { display: none; }
+.rx__stamp small { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; }
+@media (max-width: 520px) {
+  .rx { transform: none; }
+  .rx__row { grid-template-columns: 1fr; }
+  .rx__row dt { border-right: 0; padding-bottom: 0; }
+  .rx .rx__stamp { position: static; display: inline-block; margin: 0 var(--s-5) var(--s-5); transform: rotate(-4deg); }
+}
 @keyframes fade { to { opacity: 1; } }
 
 .scroll-cue {
@@ -762,8 +786,6 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; }
 
   .hero { padding-bottom: 230px; }
   .ecg { height: 120px; bottom: 90px; }
-  .hero__eyebrow { border-radius: var(--radius-sm); align-items: flex-start; }
-  .hero__eyebrow .pulse-dot { margin-top: 5px; }
 
   .glance__grid { grid-template-columns: 1fr; }
   .glance__item { border-left: 0; border-top: 1px solid var(--line); gap: 2px; padding: var(--s-4) var(--pad); }

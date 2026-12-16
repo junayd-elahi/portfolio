@@ -15,7 +15,7 @@
   // Keep the phone's browser bar the same colour as the page.
   const syncThemeColor = () => {
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = root.dataset.theme === 'light' ? '#f5f5f0' : '#07090c';
+    if (meta) meta.content = root.dataset.theme === 'light' ? '#e2ecd9' : '#0f1d15';
   };
   syncThemeColor();
   const setTheme = next => {
