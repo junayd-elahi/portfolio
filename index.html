@@ -20,10 +20,9 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f6b3a'/><path d='M4 17h6l2-5 3 11 3-15 2 9h8' fill='none' stroke='%23f4f8ef' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/colours.css" />
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
-  // Coming back from a project page: its colour band morphs back into the card's cover.
-  addEventListener('pagereveal',function(e){var n=window.navigation,from=n&&n.activation&&n.activation.from;if(!e.viewTransition||!from)return;var p=new URL(from.url).pathname,a=[].slice.call(document.querySelectorAll('.card__link')).filter(function(l){return new URL(l.href).pathname===p;})[0];if(!a)return;var card=a.closest('.card'),m=card.querySelector('.card__media');card.classList.add('is-in');m.style.viewTransitionName='project-cover';e.viewTransition.finished.finally(function(){m.style.viewTransitionName='';});});
+  // Coming back from a project page: its colour band morphs back into the project's colour swatch.
+  addEventListener('pagereveal',function(e){var n=window.navigation,from=n&&n.activation&&n.activation.from;if(!e.viewTransition||!from)return;var p=new URL(from.url).pathname,a=[].slice.call(document.querySelectorAll('.entry__link')).filter(function(l){return new URL(l.href).pathname===p;})[0];if(!a)return;var m=a.closest('.entry').querySelector('.entry__swatch');m.style.viewTransitionName='project-cover';e.viewTransition.finished.finally(function(){m.style.viewTransitionName='';});});
   // Every load: hide the hero until js/build.js assembles it.
   if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-building');</script>
   <script type="application/ld+json">
@@ -200,138 +199,73 @@
           <button class="chip" data-filter="backend" aria-pressed="false">Backend</button>
         </div>
 
-        <div class="projects">
-          <!-- 1 — NHS (featured) -->
-          <article class="card card--feature" data-tags="healthcare data" data-reveal>
-            <div class="card__media">
-              <div class="cover cover--chart c-green">
-                <span class="cover__tag">NHSBSA · 24 months</span>
-                <svg viewBox="0 0 1000 345" role="img" aria-labelledby="nhsT">
-            <title id="nhsT">Sutterton Surgery stays above 1.5 times the national rate every month from September 2024 to August 2026</title>
-            <g style="stroke:var(--f-line)" stroke-width="1"><line x1="56" y1="316" x2="856" y2="316"/><line x1="56" y1="230.3" x2="856" y2="230.3" stroke-dasharray="2 6"/><line x1="56" y1="144.6" x2="856" y2="144.6" stroke-dasharray="2 6"/><line x1="56" y1="58.9" x2="856" y2="58.9" stroke-dasharray="2 6"/></g>
-            <g font-size="17" text-anchor="end" class="ft"><text x="44" y="322">0</text><text x="44" y="236">40</text><text x="44" y="151">80</text><text x="44" y="65">120</text></g>
-            <g font-size="17" text-anchor="middle" class="ft"><text x="56" y="343">Sep 24</text><text x="334.3" y="343">May 25</text><text x="612.5" y="343">Jan 26</text><text x="856" y="343">Aug 26</text></g>
-            <path class="fadein" d="M56.0,205.1 L90.8,184.2 L125.6,184.2 L160.3,169.8 L195.1,174.6 L229.9,195.5 L264.7,194.5 L299.5,203.5 L334.3,206.7 L369.0,209.9 L403.8,206.7 L438.6,218.0 L473.4,205.1 L508.2,189.0 L543.0,197.1 L577.7,174.6 L612.5,184.2 L647.3,198.7 L682.1,191.3 L716.9,203.5 L751.7,209.9 L786.4,205.1 L821.2,205.1 L856.0,219.6" fill="none" style="stroke:var(--f-muted)" stroke-width="1.6" stroke-dasharray="6 5"/>
-            <path class="fadein" d="M56.0,242.1 L90.8,228.1 L125.6,228.1 L160.3,218.5 L195.1,221.7 L229.9,235.6 L264.7,235.0 L299.5,241.0 L334.3,243.1 L369.0,245.3 L403.8,243.1 L438.6,250.6 L473.4,242.1 L508.2,231.4 L543.0,236.7 L577.7,221.7 L612.5,228.1 L647.3,237.8 L682.1,232.9 L716.9,241.0 L751.7,245.3 L786.4,242.1 L821.2,242.1 L856.0,251.7" fill="none" style="stroke:var(--f-fg)" stroke-width="2.4" opacity=".75"/>
-            <path class="draw" pathLength="1" d="M56.0,151.0 L90.8,84.6 L125.6,103.9 L160.3,46.0 L195.1,58.9 L229.9,116.7 L264.7,113.5 L299.5,91.0 L334.3,161.7 L369.0,144.6 L403.8,136.0 L438.6,145.6 L473.4,123.1 L508.2,107.1 L543.0,125.3 L577.7,67.4 L612.5,80.3 L647.3,99.6 L682.1,79.2 L716.9,125.3 L751.7,118.9 L786.4,106.0 L821.2,131.7 L856.0,168.1" fill="none" style="stroke:var(--f-acc)" stroke-width="4.5" stroke-linejoin="round"/>
-            <g class="late"><circle cx="160.3" cy="46" r="6" style="fill:var(--f-acc)"/>
-            <text x="180" y="30" font-size="19" style="fill:var(--f-fg);font-family:var(--sans);font-weight:600">Dec 2024: 2.8× the national rate</text></g>
-            <g class="late" font-size="18" style="font-family:var(--sans);font-weight:700"><text x="870" y="174" style="fill:var(--f-acc)">Sutterton</text><text x="870" y="225" style="fill:var(--f-muted);font-weight:500">1.5× national</text><text x="870" y="258" style="fill:var(--f-fg);font-weight:500">National</text></g>
-          </svg>
-                <div class="cover__stat"><strong>40</strong><span>GP practices above 1.5× the national rate, every month</span></div>
-              </div>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>2026</span><span>·</span><span>Personal project</span><span>·</span><span>Healthcare analytics</span></div>
-              <h3 class="card__title"><a href="projects/nhs-antibiotic-prescribing.html" class="card__link">NHS Antibiotic Prescribing Outlier Detection</a></h3>
-              <p class="card__summary">A Python and DuckDB pipeline over two years of public NHS prescribing data, finding GP practices that prescribe antibiotics far above the national rate. The rate is adjusted for seasonality, and the pipeline copes with the source changing format between releases.</p>
-              <p class="card__outcome"><span class="label">Outcome</span> 40 practices stayed above 1.5× the national rate in all 24 months, after excluding care homes, tiny lists and non-GP prescribers.</p>
+        <div class="register" data-reveal>
+          <div class="register__head" aria-hidden="true"><span>Result</span><span>Project</span></div>
+          <article class="entry" data-tags="healthcare data">
+            <span class="entry__swatch" style="--c:#1E4B38" aria-hidden="true"></span>
+            <p class="entry__dose"><strong>40</strong><span>GP practices above 1.5× the national rate, every month</span></p>
+            <div class="entry__body">
+              <p class="entry__meta">2026 · Personal project · Healthcare analytics</p>
+              <h3 class="entry__title"><a href="projects/nhs-antibiotic-prescribing.html" class="entry__link">NHS Antibiotic Prescribing Outlier Detection</a></h3>
+              <p class="entry__summary">A Python and DuckDB pipeline over two years of public NHS prescribing data, finding GP practices that prescribe antibiotics far above the national rate. The rate is adjusted for seasonality, and the pipeline copes with the source changing format between releases.</p>
               <ul class="tags"><li>Python</li><li>DuckDB</li><li>SQL</li><li>Matplotlib</li></ul>
-              <div class="card__foot">
-                <span class="card__cta">Read the deep dive <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-                <a class="card__ext" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">Code ↗</a>
-              </div>
             </div>
+            <a class="entry__code" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">Code ↗</a>
           </article>
-
-          <!-- 2 — Healthcare ELT -->
-          <article class="card" data-tags="healthcare data" data-reveal style="--d:.08s">
-            <div class="card__media">
-              <div class="cover cover--grid c-cobalt">
-                <span class="cover__tag">Snowflake · dbt</span>
-                <div class="cover__stat"><strong>39</strong><span>data-quality tests gate every build</span></div>
-              </div>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>2026</span><span>·</span><span>Data engineering</span></div>
-              <h3 class="card__title"><a href="projects/healthcare-elt.html" class="card__link">Healthcare ELT Pipeline</a></h3>
-              <p class="card__summary">~160K rows of synthetic patient data loaded into Snowflake and modelled with dbt into a star schema. Orchestrated with Airflow in Docker, with CI on every pull request.</p>
+          <article class="entry" data-tags="healthcare data">
+            <span class="entry__swatch" style="--c:#2338B5" aria-hidden="true"></span>
+            <p class="entry__dose"><strong>39</strong><span>data-quality tests gate every build</span></p>
+            <div class="entry__body">
+              <p class="entry__meta">2026 · Data engineering</p>
+              <h3 class="entry__title"><a href="projects/healthcare-elt.html" class="entry__link">Healthcare ELT Pipeline</a></h3>
+              <p class="entry__summary">~160K rows of synthetic patient data loaded into Snowflake and modelled with dbt into a star schema. Orchestrated with Airflow in Docker, with CI on every pull request.</p>
               <ul class="tags"><li>dbt</li><li>Snowflake</li><li>Airflow</li><li>Docker</li></ul>
-              <div class="card__foot">
-                <span class="card__cta">Read the deep dive <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-                <a class="card__ext" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">Code ↗</a>
-              </div>
             </div>
+            <a class="entry__code" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">Code ↗</a>
           </article>
-
-          <!-- 3 — Parkinson's -->
-          <article class="card" data-tags="healthcare ml" data-reveal style="--d:.16s">
-            <div class="card__media">
-              <div class="cover cover--bars c-ochre"><div class="pat pat--bars" aria-hidden="true"></div>
-                <span class="cover__tag">Final-year project</span>
-                <div class="cover__stat"><strong>131</strong><span>participants · 51 timing features</span></div>
-              </div>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>2026</span><span>·</span><span>Dissertation</span></div>
-              <h3 class="card__title"><a href="projects/parkinsons-keystroke.html" class="card__link">Keystroke Dynamics to Detect Parkinson's</a></h3>
-              <p class="card__summary">Tests whether typing rhythm can separate Parkinson's patients from controls once data leakage is removed with subject-wise cross-validation.</p>
+          <article class="entry" data-tags="healthcare ml">
+            <span class="entry__swatch" style="--c:#E6AE2E" aria-hidden="true"></span>
+            <p class="entry__dose"><strong>131</strong><span>participants · 51 timing features</span></p>
+            <div class="entry__body">
+              <p class="entry__meta">2026 · Dissertation</p>
+              <h3 class="entry__title"><a href="projects/parkinsons-keystroke.html" class="entry__link">Keystroke Dynamics to Detect Parkinson's</a></h3>
+              <p class="entry__summary">Tests whether typing rhythm can separate Parkinson's patients from controls once data leakage is removed with subject-wise cross-validation.</p>
               <ul class="tags"><li>XGBoost</li><li>Random Forest</li><li>scikit-learn</li></ul>
-              <div class="card__foot">
-                <span class="card__cta">Read the deep dive <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-                <a class="card__ext" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">Code ↗</a>
-              </div>
             </div>
+            <a class="entry__code" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">Code ↗</a>
           </article>
-
-          <!-- 4 — Pneumonia -->
-          <article class="card" data-tags="healthcare ml" data-reveal>
-            <div class="card__media">
-              <div class="cover cover--rings c-slate"><div class="pat pat--rings" aria-hidden="true"><i></i><i></i><i></i></div>
-                <span class="cover__tag">PyTorch · CNN</span>
-                <div class="cover__stat"><strong>0.98</strong><span>recall on the test set</span></div>
-              </div>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>2026</span><span>·</span><span>Deep learning</span></div>
-              <h3 class="card__title"><a href="projects/pneumonia-cnn.html" class="card__link">Pneumonia Detection from Chest X-Rays</a></h3>
-              <p class="card__summary">A PyTorch CNN that classifies chest X-rays as normal or pneumonia, benchmarked against logistic regression, with its false positives and overfitting analysed.</p>
+          <article class="entry" data-tags="healthcare ml">
+            <span class="entry__swatch" style="--c:#263042" aria-hidden="true"></span>
+            <p class="entry__dose"><strong>0.98</strong><span>recall on the test set</span></p>
+            <div class="entry__body">
+              <p class="entry__meta">2026 · Deep learning</p>
+              <h3 class="entry__title"><a href="projects/pneumonia-cnn.html" class="entry__link">Pneumonia Detection from Chest X-Rays</a></h3>
+              <p class="entry__summary">A PyTorch CNN that classifies chest X-rays as normal or pneumonia, benchmarked against logistic regression, with its false positives and overfitting analysed.</p>
               <ul class="tags"><li>PyTorch</li><li>CNN</li><li>Computer vision</li></ul>
-              <div class="card__foot">
-                <span class="card__cta">Read the deep dive <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-                <a class="card__ext" href="https://github.com/junayd-elahi/pneumonia-detection-cnn" target="_blank" rel="noopener">Code ↗</a>
-              </div>
             </div>
+            <a class="entry__code" href="https://github.com/junayd-elahi/pneumonia-detection-cnn" target="_blank" rel="noopener">Code ↗</a>
           </article>
-
-          <!-- 5 — Teton -->
-          <article class="card" data-tags="backend healthcare" data-reveal style="--d:.08s">
-            <div class="card__media">
-              <div class="cover cover--stream c-plum">
-                <span class="cover__tag">Go · PostgreSQL</span>
-                <div class="cover__stat"><strong>50k/s</strong><span>event bursts acknowledged in load tests</span></div>
-              </div>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>2026</span><span>·</span><span>Backend challenge</span></div>
-              <h3 class="card__title"><a href="projects/teton-streaming.html" class="card__link">Sensor Streaming Backend</a></h3>
-              <p class="card__summary">A Go service for room sensors. It ingests events, tracks device health and occupancy, and publishes fall alarms that consumers can resume after a disconnect.</p>
+          <article class="entry" data-tags="backend healthcare">
+            <span class="entry__swatch" style="--c:#4F2346" aria-hidden="true"></span>
+            <p class="entry__dose"><strong>50k/s</strong><span>event bursts acknowledged in load tests</span></p>
+            <div class="entry__body">
+              <p class="entry__meta">2026 · Backend challenge</p>
+              <h3 class="entry__title"><a href="projects/teton-streaming.html" class="entry__link">Sensor Streaming Backend</a></h3>
+              <p class="entry__summary">A Go service for room sensors. It ingests events, tracks device health and occupancy, and publishes fall alarms that consumers can resume after a disconnect.</p>
               <ul class="tags"><li>Go</li><li>PostgreSQL</li><li>Docker</li></ul>
-              <div class="card__foot">
-                <span class="card__cta">Read the deep dive <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-                <a class="card__ext" href="https://github.com/junayd-elahi/teton-streaming" target="_blank" rel="noopener">Code ↗</a>
-              </div>
             </div>
+            <a class="entry__code" href="https://github.com/junayd-elahi/teton-streaming" target="_blank" rel="noopener">Code ↗</a>
           </article>
-
-          <!-- 6 — Cell coverage -->
-          <article class="card" data-tags="healthcare" data-reveal style="--d:.16s">
-            <div class="card__media">
-              <div class="cover cover--dots c-violet"><div class="pat pat--micro" aria-hidden="true"><img src="assets/cell-worst-prediction.webp" alt="" width="1600" height="533" loading="lazy" decoding="async"></div>
-                <span class="cover__tag">Microscopy · BBBC008</span>
-                <div class="cover__stat"><strong>19.7<small>pp</small></strong><span>mean error vs expert masks</span></div>
-              </div>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>2026</span><span>·</span><span>Image analysis</span></div>
-              <h3 class="card__title"><a href="projects/cell-coverage.html" class="card__link">Cell Coverage Estimation</a></h3>
-              <p class="card__summary">Estimates how much of a fluorescence microscopy image is covered by cells using Otsu thresholding, then checks the answer against manually corrected reference masks.</p>
+          <article class="entry" data-tags="healthcare">
+            <span class="entry__swatch" style="--c:#3B2A6B" aria-hidden="true"></span>
+            <p class="entry__dose"><strong>19.7<small>pp</small></strong><span>mean error vs expert masks</span></p>
+            <div class="entry__body">
+              <p class="entry__meta">2026 · Image analysis</p>
+              <h3 class="entry__title"><a href="projects/cell-coverage.html" class="entry__link">Cell Coverage Estimation</a></h3>
+              <p class="entry__summary">Estimates how much of a fluorescence microscopy image is covered by cells using Otsu thresholding, then checks the answer against manually corrected reference masks.</p>
               <ul class="tags"><li>Python</li><li>Otsu thresholding</li><li>Evaluation</li></ul>
-              <div class="card__foot">
-                <span class="card__cta">Read the deep dive <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-                <a class="card__ext" href="https://github.com/junayd-elahi/Cell-Coverage" target="_blank" rel="noopener">Code ↗</a>
-              </div>
             </div>
+            <a class="entry__code" href="https://github.com/junayd-elahi/Cell-Coverage" target="_blank" rel="noopener">Code ↗</a>
           </article>
         </div>
       </div>
@@ -405,13 +339,33 @@
           </div>
         </div>
 
-        <ol class="timeline">
-          <li class="timeline__fill" aria-hidden="true"></li>
-          <li class="timeline__item" data-reveal>
-            <span class="timeline__date">Oct 2023 — Present</span>
-            <div>
-              <h3>Data Analyst <span class="muted">· Coldwell Banker, Southbank</span></h3>
-              <p class="timeline__lead">Started in data entry, automated recurring tasks, and now own the team's back-end data workflows, automation and internal tools supporting 4–5 colleagues.</p>
+        <div class="chart" data-reveal>
+          <div class="chart__grid" aria-hidden="true">
+            <span style="--at:6">2024</span><span style="--at:18">2025</span><span style="--at:30">2026</span><span class="chart__today" data-label="Today"></span>
+          </div>
+          <div class="chart__rows" role="tablist" aria-label="Roles and study over time">
+            <button class="chart__row" role="tab" id="t-uog" aria-controls="p-uog" aria-selected="false">
+              <span class="chart__label"><b>University of Greenwich</b><span>BSc Computer Science (AI)</span><small>Sep 2023 to Jul 2026</small></span>
+              <span class="chart__track"><i class="chart__bar" style="--s:2;--e:36"></i></span>
+            </button>
+            <button class="chart__row" role="tab" id="t-cb" aria-controls="p-cb" aria-selected="true">
+              <span class="chart__label"><b>Coldwell Banker</b><span>Data Analyst</span><small>Oct 2023 to now</small></span>
+              <span class="chart__track"><i class="chart__bar chart__bar--open" style="--s:3;--e:41.5"></i></span>
+            </button>
+            <button class="chart__row" role="tab" id="t-gn" aria-controls="p-gn" aria-selected="false">
+              <span class="chart__label"><b>Gnomen Ltd</b><span>QA placement</span><small>Oct 2025</small></span>
+              <span class="chart__track"><i class="chart__bar" style="--s:27;--e:28"></i></span>
+            </button>
+          </div>
+        </div>
+        <div class="roles">
+          <div class="role" role="tabpanel" id="p-uog" aria-labelledby="t-uog">
+            <h3>BSc Computer Science (AI) <span class="muted">· University of Greenwich</span></h3>
+              <p>Upper Second-Class Honours (2:1), 69%. Final-year project on <a class="inline-link" href="projects/parkinsons-keystroke.html">keystroke dynamics for Parkinson's detection</a>.</p>
+          </div>
+          <div class="role" role="tabpanel" id="p-cb" aria-labelledby="t-cb">
+            <h3>Data Analyst <span class="muted">· Coldwell Banker, Southbank</span></h3>
+              <p class="role__lead">Started in data entry, automated recurring tasks, and now own the team's back-end data workflows, automation and internal tools supporting 4–5 colleagues.</p>
               <ul>
                 <li>Independently led our early-access migration from Gnomen's legacy estate agency software to its new Voza platform within three months, cleaning and mapping <strong>~4,000 records</strong> for import and configuring workflows across client instruction, AML compliance, tenancy management and bank reconciliation.</li>
                 <li>Built Python automation tools that replaced recurring manual data-entry workflows, cutting weekly manual workload by <strong>40%</strong>.</li>
@@ -420,26 +374,15 @@
                 <li>Automated a daily ETL pipeline on GitHub Actions. When runs started firing up to 10 hours late, I rebuilt the scheduling on a Cloudflare Worker, and it now starts on time every day.</li>
                 <li>Trained colleagues across the <strong>15-person</strong> company during the Voza rollout, and onboarded a new hire into daily business operations.</li>
               </ul>
-            </div>
-          </li>
-          <li class="timeline__item" data-reveal>
-            <span class="timeline__date">Oct 2025</span>
-            <div>
-              <h3>Quality Assurance Placement <span class="muted">· Gnomen Ltd (estate agency software)</span></h3>
+          </div>
+          <div class="role" role="tabpanel" id="p-gn" aria-labelledby="t-gn">
+            <h3>Quality Assurance Placement <span class="muted">· Gnomen Ltd (estate agency software)</span></h3>
               <ul>
                 <li>Ran exploratory and boundary testing on the pre-release Voza platform, finding validation failures, race conditions and edge-case defects.</li>
                 <li>Reported defects with reproduction steps and severity, then presented findings and recommendations to the owner in non-technical terms.</li>
               </ul>
-            </div>
-          </li>
-          <li class="timeline__item" data-reveal>
-            <span class="timeline__date">Sep 2023 — Jul 2026</span>
-            <div>
-              <h3>BSc Computer Science (AI) <span class="muted">· University of Greenwich</span></h3>
-              <p>Upper Second-Class Honours (2:1), 69%. Final-year project on <a class="inline-link" href="projects/parkinsons-keystroke.html">keystroke dynamics for Parkinson's detection</a>.</p>
-            </div>
-          </li>
-        </ol>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -453,14 +396,22 @@
           </div>
           <p class="section__intro muted" data-reveal>Quoted from written references. Full letters are available on request.</p>
         </div>
-        <div class="quotes">
-          <figure class="quote" data-reveal>
-            <blockquote>“It was entirely his own initiative that created the role he went on to hold. … He took these from idea to working tool largely independently.”</blockquote>
-            <figcaption><strong>Director</strong><span class="muted">Coldwell Banker Southbank</span></figcaption>
+        <div class="refs" data-reveal>
+          <figure class="rx ref">
+            <p class="rx__head">Reference <small>Excerpt</small></p>
+            <dl>
+              <div class="rx__row"><dt>From</dt><dd>Director</dd></div>
+              <div class="rx__row"><dt>Organisation</dt><dd>Coldwell Banker Southbank</dd></div>
+            </dl>
+            <blockquote class="ref__quote">“It was entirely his own initiative that created the role he went on to hold. … He took these from idea to working tool largely independently.”</blockquote>
           </figure>
-          <figure class="quote" data-reveal style="--d:.1s">
-            <blockquote>“He picked things up at pace and became productive in a short space of time. … often spotting things from the user-facing side that the development team did not have the same visibility of.”</blockquote>
-            <figcaption><strong>Managing Director</strong><span class="muted">Gnomen</span></figcaption>
+          <figure class="rx ref">
+            <p class="rx__head">Reference <small>Excerpt</small></p>
+            <dl>
+              <div class="rx__row"><dt>From</dt><dd>Managing Director</dd></div>
+              <div class="rx__row"><dt>Organisation</dt><dd>Gnomen</dd></div>
+            </dl>
+            <blockquote class="ref__quote">“He picked things up at pace and became productive in a short space of time. … often spotting things from the user-facing side that the development team did not have the same visibility of.”</blockquote>
           </figure>
         </div>
       </div>
@@ -593,6 +544,5 @@
   <script src="js/main.js" defer></script>
   <script src="js/build.js" defer></script>
   <script src="js/schema.js" defer></script>
-  <script src="js/colours.js" defer></script>
 </body>
 </html>

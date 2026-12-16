@@ -139,28 +139,11 @@
     }
   }
 
-  /* ---------- Card spotlight (follows cursor) ---------- */
-  $$('.card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
   /* ---------- Project filters ---------- */
   const chips = $$('.chip[data-filter]');
-  const cards = $$('.projects .card');
-  const applyFilter = (f, animateIn) => {
-    cards.forEach(card => {
-      const show = f === 'all' || card.dataset.tags.split(' ').includes(f);
-      card.classList.toggle('is-filtered', !show);
-      card.classList.remove('is-entering');
-      if (show) {
-        card.classList.add('is-in');
-        if (animateIn) { void card.offsetWidth; card.classList.add('is-entering'); }
-      }
-    });
+  const cards = $$('.register .entry');
+  const applyFilter = f => {
+    cards.forEach(card => card.classList.toggle('is-filtered', !(f === 'all' || card.dataset.tags.split(' ').includes(f))));
   };
   chips.forEach(chip => chip.addEventListener('click', () => {
     chips.forEach(c => {
@@ -168,45 +151,57 @@
       c.setAttribute('aria-pressed', String(c === chip));
     });
     const f = chip.dataset.filter;
-    if (!document.startViewTransition || reduceMotion) return applyFilter(f, !reduceMotion);
-    // Cards glide from their old place to their new one.
+    if (!document.startViewTransition || reduceMotion) return applyFilter(f);
+    // Rows glide from their old place to their new one.
     cards.forEach((card, i) => (card.style.viewTransitionName = `card-${i}`));
     root.classList.add('is-filtering');
-    document.startViewTransition(() => applyFilter(f, false)).finished.finally(() => {
+    document.startViewTransition(() => applyFilter(f)).finished.finally(() => {
       cards.forEach(card => (card.style.viewTransitionName = ''));
       root.classList.remove('is-filtering');
     });
   }));
 
-  /* ---------- Card cover morphs into the project page's colour band ---------- */
+  /* ---------- Project swatch morphs into the project page's colour band ---------- */
   // The matching name on the project page is on .p-band (see style.css).
   addEventListener('pageswap', e => {
     const url = e.viewTransition && e.activation && e.activation.entry && e.activation.entry.url;
     if (!url) return;
     const path = new URL(url).pathname;
-    const link = $$('.card__link').find(a => new URL(a.href).pathname === path);
-    const media = link && $('.card__media', link.closest('.card'));
+    const link = $$('.entry__link').find(a => new URL(a.href).pathname === path);
+    const media = link && $('.entry__swatch', link.closest('.entry'));
     if (!media) return;
     // Clear any name left over from an earlier visit (names must be unique).
-    $$('.card__media').forEach(m => (m.style.viewTransitionName = ''));
+    $$('.entry__swatch').forEach(m => (m.style.viewTransitionName = ''));
     media.style.viewTransitionName = 'project-cover';
     e.viewTransition.finished.finally(() => (media.style.viewTransitionName = ''));
   });
 
-  /* ---------- Timeline fill ---------- */
-  const tl = $('.timeline');
-  if (tl) {
-    const fill = $('.timeline__fill', tl);
-    const items = $$('.timeline__item', tl);
-    const update = () => {
-      const r = tl.getBoundingClientRect();
-      const mid = innerHeight * 0.6;
-      const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
-      fill.style.setProperty('--p', p);
-      items.forEach(it => it.classList.toggle('is-lit', it.getBoundingClientRect().top < mid));
-    };
-    addEventListener('scroll', update, { passive: true });
-    update();
+  /* ---------- Experience chart: pick a role to read it ---------- */
+  const chart = $('.chart');
+  if (chart) {
+    // Month 0 of the axis is Jul 2023; the today line and the open role end at the current month.
+    const now = new Date();
+    const months = (now.getFullYear() - 2023) * 12 + now.getMonth() - 6 + now.getDate() / 31;
+    chart.style.setProperty('--now', months.toFixed(2));
+    chart.style.setProperty('--max', Math.max(42, Math.ceil(months) + 1));
+    const tabs = $$('[role="tab"]', chart);
+    const select = tab => tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+    select(tabs.find(t => t.getAttribute('aria-selected') === 'true'));
   }
 
   /* ---------- Project page: build "On this page" from the article's h2s ---------- */

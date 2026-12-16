@@ -24,11 +24,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies.
 ├── privacy.html          Privacy notice and analytics opt-out
 ├── projects/             One write-up page per project
 ├── css/style.css         All styles. Design tokens (colours, type scale, spacing) are at the top
-├── css/colours.css       A colour and cover animation per project
 ├── js/main.js            Interactions and animations
 ├── js/build.js           Hero build: cursor agents assemble the hero on load
 ├── js/schema.js          Toolkit as a star schema: tap a tool or project to run the join
-├── js/colours.js         Typing-rhythm bars on the keystroke project cover
 ├── js/typing-demo.js     Live keystroke-timing demo on the Parkinson's page
 ├── fonts/                Self-hosted WOFF2 fonts
 ├── assets/               Images, social preview images (assets/og/) and CV
@@ -52,9 +50,9 @@ Then open http://localhost:8000.
 ## Customising
 
 - **Colours, fonts, type scale and spacing** are CSS variables at the top of `css/style.css`. Change them there rather than in individual rules.
-- **Add a project:** copy an `<article class="card">` block in `index.html` and one of the pages in `projects/`, then link the card to the new page. The "On this page" list builds itself from the page's `h2` headings. Also add the page to `sitemap.xml` and `llms.txt`.
+- **Add a project:** copy an `<article class="entry">` row in the projects register in `index.html` and one of the pages in `projects/`, then link the row to the new page. The "On this page" list builds itself from the page's `h2` headings. Also add the page to `sitemap.xml` and `llms.txt`.
 - **Update a project page:** change `dateModified` in its JSON-LD, the date in its byline and its `lastmod` in `sitemap.xml`.
-- **Project filters** use the card's `data-tags` attribute, for example `data-tags="healthcare ml"`.
+- **Project filters** use the row's `data-tags` attribute, for example `data-tags="healthcare ml"`.
 
 ## Deployment
 
