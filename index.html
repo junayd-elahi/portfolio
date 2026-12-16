@@ -73,7 +73,6 @@
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
-  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav">
@@ -102,7 +101,6 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="hero__grid" aria-hidden="true"></div>
       <svg class="ecg" aria-hidden="true" preserveAspectRatio="none">
         <path class="ecg__base" />
         <path class="ecg__pulse" />
@@ -120,7 +118,6 @@
         <div class="hero__cta hero-rise" style="--d:.35s">
           <a href="#work" class="btn btn--primary" data-build>
             See my work
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
           <a href="assets/cv.pdf" target="_blank" rel="noopener" class="btn btn--ghost" data-build>Download CV</a>
           <a href="https://github.com/junayd-elahi" target="_blank" rel="noopener" class="btn btn--icon" data-build aria-label="GitHub">
@@ -136,13 +133,15 @@
           <p class="rx__head">Prescription <small>Not for dispensing</small></p>
           <dl>
             <div class="rx__row"><dt>Prescriber</dt><dd>J. Elahi, data engineer, London</dd></div>
+            <div class="rx__row"><dt>Currently</dt><dd>Data analyst at Coldwell Banker, running the team's data workflows</dd></div>
+            <div class="rx__row"><dt>Trained</dt><dd>BSc Computer Science (AI), Greenwich, 2:1</dd></div>
             <div class="rx__row"><dt>For</dt><dd>Teams with healthcare data and too many spreadsheets</dd></div>
           </dl>
           <div class="rx__items"><span>Items</span>
             <ol>
-              <li><b>Python pipelines</b>, rerunnable. Take daily.</li>
-              <li><b>dbt models in Snowflake</b>, tested on every pull request.</li>
-              <li><b>ML evaluation</b>, subject-wise. No leakage.</li>
+              <li><b>40 GP practices</b> found prescribing antibiotics at 1.5× the national rate, every month for 2 years.</li>
+              <li><b>39 data-quality tests</b> gating every dbt build in Snowflake.</li>
+              <li><b>1 data leak</b> found behind "near-perfect" Parkinson's results.</li>
             </ol>
           </div>
           <div class="rx__sign"><span>Signed</span><svg viewBox="0 0 170 46" aria-hidden="true"><path d="M4 34c14-22 22-26 24-12s-6 18 2 6 16-24 18-10-4 16 6 4 14-10 18-2 10 4 20-6 16-10 22 0 12 8 40-6"/></svg></div>
@@ -150,35 +149,6 @@
         </aside>
       </div>
 
-      <a href="#glance" class="scroll-cue" aria-label="Scroll down"><span></span></a>
-    </section>
-
-    <!-- ============ AT A GLANCE ============ -->
-    <section class="glance" id="glance" aria-label="At a glance">
-      <div class="container">
-        <div class="glance__grid">
-          <div class="glance__item" data-reveal>
-            <span class="label">Now</span>
-            <strong>Data Analyst</strong>
-            <span class="muted">Coldwell Banker · I own the team's automation and data workflows</span>
-          </div>
-          <div class="glance__item" data-reveal style="--d:.08s">
-            <span class="label">Degree</span>
-            <strong>BSc Computer Science (AI)</strong>
-            <span class="muted">University of Greenwich · 2:1</span>
-          </div>
-          <div class="glance__item" data-reveal style="--d:.16s">
-            <span class="label">Focus</span>
-            <strong>Healthcare data &amp; ML</strong>
-            <span class="muted">NHS, clinical &amp; biomedical data</span>
-          </div>
-          <div class="glance__item" data-reveal style="--d:.24s">
-            <span class="label">Manual work automated</span>
-            <strong>40%</strong>
-            <span class="muted">of the weekly workload at Coldwell Banker</span>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ============ WORK ============ -->
@@ -186,12 +156,11 @@
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="eyebrow" data-reveal>01 — Selected work</p>
-            <h2 class="section__title" data-reveal>Projects</h2>
+            <h2 class="section__title">Projects</h2>
           </div>
         </div>
 
-        <div class="filters" role="group" aria-label="Filter projects" data-reveal>
+        <div class="filters" role="group" aria-label="Filter projects">
           <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
           <button class="chip" data-filter="healthcare" aria-pressed="false">Healthcare</button>
           <button class="chip" data-filter="data" aria-pressed="false">Data engineering</button>
@@ -199,73 +168,73 @@
           <button class="chip" data-filter="backend" aria-pressed="false">Backend</button>
         </div>
 
-        <div class="register" data-reveal>
+        <div class="register">
           <div class="register__head" aria-hidden="true"><span>Result</span><span>Project</span></div>
           <article class="entry" data-tags="healthcare data">
             <span class="entry__swatch" style="--c:#1E4B38" aria-hidden="true"></span>
             <p class="entry__dose"><strong>40</strong><span>GP practices above 1.5× the national rate, every month</span></p>
             <div class="entry__body">
-              <p class="entry__meta">2026 · Personal project · Healthcare analytics</p>
+              <p class="entry__meta">2026, Personal project, Healthcare analytics</p>
               <h3 class="entry__title"><a href="projects/nhs-antibiotic-prescribing.html" class="entry__link">NHS Antibiotic Prescribing Outlier Detection</a></h3>
               <p class="entry__summary">A Python and DuckDB pipeline over two years of public NHS prescribing data, finding GP practices that prescribe antibiotics far above the national rate. The rate is adjusted for seasonality, and the pipeline copes with the source changing format between releases.</p>
               <ul class="tags"><li>Python</li><li>DuckDB</li><li>SQL</li><li>Matplotlib</li></ul>
             </div>
-            <a class="entry__code" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">Code ↗</a>
+            <a class="entry__code" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">Code</a>
           </article>
           <article class="entry" data-tags="healthcare data">
             <span class="entry__swatch" style="--c:#2338B5" aria-hidden="true"></span>
             <p class="entry__dose"><strong>39</strong><span>data-quality tests gate every build</span></p>
             <div class="entry__body">
-              <p class="entry__meta">2026 · Data engineering</p>
+              <p class="entry__meta">2026, Data engineering</p>
               <h3 class="entry__title"><a href="projects/healthcare-elt.html" class="entry__link">Healthcare ELT Pipeline</a></h3>
               <p class="entry__summary">~160K rows of synthetic patient data loaded into Snowflake and modelled with dbt into a star schema. Orchestrated with Airflow in Docker, with CI on every pull request.</p>
               <ul class="tags"><li>dbt</li><li>Snowflake</li><li>Airflow</li><li>Docker</li></ul>
             </div>
-            <a class="entry__code" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">Code ↗</a>
+            <a class="entry__code" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">Code</a>
           </article>
           <article class="entry" data-tags="healthcare ml">
             <span class="entry__swatch" style="--c:#E6AE2E" aria-hidden="true"></span>
-            <p class="entry__dose"><strong>131</strong><span>participants · 51 timing features</span></p>
+            <p class="entry__dose"><strong>1/33</strong><span>healthy controls identified once the leak was removed</span></p>
             <div class="entry__body">
-              <p class="entry__meta">2026 · Dissertation</p>
+              <p class="entry__meta">2026, Dissertation</p>
               <h3 class="entry__title"><a href="projects/parkinsons-keystroke.html" class="entry__link">Keystroke Dynamics to Detect Parkinson's</a></h3>
               <p class="entry__summary">Tests whether typing rhythm can separate Parkinson's patients from controls once data leakage is removed with subject-wise cross-validation.</p>
               <ul class="tags"><li>XGBoost</li><li>Random Forest</li><li>scikit-learn</li></ul>
             </div>
-            <a class="entry__code" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">Code ↗</a>
+            <a class="entry__code" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">Code</a>
           </article>
           <article class="entry" data-tags="healthcare ml">
             <span class="entry__swatch" style="--c:#263042" aria-hidden="true"></span>
-            <p class="entry__dose"><strong>0.98</strong><span>recall on the test set</span></p>
+            <p class="entry__dose"><strong>156/234</strong><span>healthy X-rays wrongly flagged, despite 0.98 recall</span></p>
             <div class="entry__body">
-              <p class="entry__meta">2026 · Deep learning</p>
+              <p class="entry__meta">2026, Deep learning</p>
               <h3 class="entry__title"><a href="projects/pneumonia-cnn.html" class="entry__link">Pneumonia Detection from Chest X-Rays</a></h3>
               <p class="entry__summary">A PyTorch CNN that classifies chest X-rays as normal or pneumonia, benchmarked against logistic regression, with its false positives and overfitting analysed.</p>
               <ul class="tags"><li>PyTorch</li><li>CNN</li><li>Computer vision</li></ul>
             </div>
-            <a class="entry__code" href="https://github.com/junayd-elahi/pneumonia-detection-cnn" target="_blank" rel="noopener">Code ↗</a>
+            <a class="entry__code" href="https://github.com/junayd-elahi/pneumonia-detection-cnn" target="_blank" rel="noopener">Code</a>
           </article>
           <article class="entry" data-tags="backend healthcare">
             <span class="entry__swatch" style="--c:#4F2346" aria-hidden="true"></span>
             <p class="entry__dose"><strong>50k/s</strong><span>event bursts acknowledged in load tests</span></p>
             <div class="entry__body">
-              <p class="entry__meta">2026 · Backend challenge</p>
+              <p class="entry__meta">2026, Backend challenge</p>
               <h3 class="entry__title"><a href="projects/teton-streaming.html" class="entry__link">Sensor Streaming Backend</a></h3>
               <p class="entry__summary">A Go service for room sensors. It ingests events, tracks device health and occupancy, and publishes fall alarms that consumers can resume after a disconnect.</p>
               <ul class="tags"><li>Go</li><li>PostgreSQL</li><li>Docker</li></ul>
             </div>
-            <a class="entry__code" href="https://github.com/junayd-elahi/teton-streaming" target="_blank" rel="noopener">Code ↗</a>
+            <a class="entry__code" href="https://github.com/junayd-elahi/teton-streaming" target="_blank" rel="noopener">Code</a>
           </article>
           <article class="entry" data-tags="healthcare">
             <span class="entry__swatch" style="--c:#3B2A6B" aria-hidden="true"></span>
             <p class="entry__dose"><strong>19.7<small>pp</small></strong><span>mean error vs expert masks</span></p>
             <div class="entry__body">
-              <p class="entry__meta">2026 · Image analysis</p>
+              <p class="entry__meta">2026, Image analysis</p>
               <h3 class="entry__title"><a href="projects/cell-coverage.html" class="entry__link">Cell Coverage Estimation</a></h3>
               <p class="entry__summary">Estimates how much of a fluorescence microscopy image is covered by cells using Otsu thresholding, then checks the answer against manually corrected reference masks.</p>
               <ul class="tags"><li>Python</li><li>Otsu thresholding</li><li>Evaluation</li></ul>
             </div>
-            <a class="entry__code" href="https://github.com/junayd-elahi/Cell-Coverage" target="_blank" rel="noopener">Code ↗</a>
+            <a class="entry__code" href="https://github.com/junayd-elahi/Cell-Coverage" target="_blank" rel="noopener">Code</a>
           </article>
         </div>
       </div>
@@ -275,54 +244,19 @@
     <section class="section section--alt" id="about">
       <div class="container about about--solo">
         <div class="about__text">
-          <p class="eyebrow" data-reveal>02 — About</p>
-          <h2 class="section__title" data-reveal>Hi, I'm Junayd.</h2>
-          <div class="prose" data-reveal>
+          <h2 class="section__title">From data entry to running the data</h2>
+          <div class="prose">
             <p>I'm a data analyst in London. I joined Coldwell Banker in 2023 doing data entry, got tired of typing the same things in every week, and wrote a script to do it for me. I showed it to my manager, and now I own the back-end data workflows and automation for our 4–5-person team: the pipelines, recurring processes and internal tools they rely on every day. I also led the company's early-access move to Voza, Gnomen's new estate agency platform, which meant learning how every part of the business runs, from AML checks to bank reconciliation, so I could set it up correctly.</p>
             <p>I finished my Computer Science (AI) degree at Greenwich in 2026. Most of my projects use healthcare data, because that's the area I'm most interested in. Some of my favourite results are the ones that didn't go to plan, like a model that stopped beating the baseline once I fixed a data leak.</p>
           </div>
 
-          <div class="offwork" data-reveal>
+          <div class="offwork">
             <h3 class="subhead subhead--flush">Outside work</h3>
             <p class="offwork__intro">Most weeks I'm at the gym, on a bouldering wall or on a padel court, and I'm always up for a game of football or chess. At the weekend I'm usually working on my car, out driving or on my racing sim. I also like playing around with Arduinos and small electronics projects.</p>
-            <ul class="hobbies">
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
-                Gym
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 9.5 8l3.5 6 2-3 6 9z"/><circle cx="16.5" cy="5.5" r="1.5"/></svg>
-                Bouldering &amp; climbing
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.5"/><path d="m14 14 6 6"/><circle cx="19" cy="5" r="1.6"/></svg>
-                Padel
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7.5 4 2.9-1.5 4.7h-5L8 10.4z"/><path d="M12 3v4.5M21 10.4l-5 0M14.5 15.1 17.5 20M9.5 15.1 6.5 20M8 10.4H3"/></svg>
-                Football
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10M8 18h8M9.5 18 9 12h6l-.5 6M8.5 12h7"/><path d="M10 12 8 9.5c0-3 2-5.5 5-5.5l1.5 1.5L16 9l-2 3"/></svg>
-                Chess
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/></svg>
-                Working on my car
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10.5 10 12M20.5 10.5 14 12M12 14v7"/></svg>
-                Sim racing &amp; driving
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-                Arduino &amp; electronics
-              </li>
-            </ul>
           </div>
-          <dl class="facts" data-reveal>
-            <div><dt>Education</dt><dd>BSc Computer Science (AI), University of Greenwich, 2026 · 2:1 (69%)</dd></div>
-            <div><dt>Top modules</dt><dd>Statistics with R 86% · Advanced Mathematics 76% · Artificial Intelligence 74% · Natural Computing 73% · Machine Learning 70%</dd></div>
+          <dl class="facts">
+            <div><dt>Education</dt><dd>BSc Computer Science (AI), University of Greenwich, 2026, 2:1 (69%)</dd></div>
+            <div><dt>Top modules</dt><dd>Statistics with R 86%, Advanced Mathematics 76%, Artificial Intelligence 74%, Natural Computing 73%, Machine Learning 70%</dd></div>
             <div><dt>Languages</dt><dd>Python, SQL, Go, R</dd></div>
           </dl>
         </div>
@@ -334,12 +268,11 @@
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="eyebrow" data-reveal>03 — Experience</p>
-            <h2 class="section__title" data-reveal>Where I've worked &amp; studied</h2>
+            <h2 class="section__title">Where I've worked &amp; studied</h2>
           </div>
         </div>
 
-        <div class="chart" data-reveal>
+        <div class="chart">
           <div class="chart__grid" aria-hidden="true">
             <span style="--at:6">2024</span><span style="--at:18">2025</span><span style="--at:30">2026</span><span class="chart__today" data-label="Today"></span>
           </div>
@@ -360,11 +293,11 @@
         </div>
         <div class="roles">
           <div class="role" role="tabpanel" id="p-uog" aria-labelledby="t-uog">
-            <h3>BSc Computer Science (AI) <span class="muted">· University of Greenwich</span></h3>
+            <h3>BSc Computer Science (AI) <span class="muted">at the University of Greenwich</span></h3>
               <p>Upper Second-Class Honours (2:1), 69%. Final-year project on <a class="inline-link" href="projects/parkinsons-keystroke.html">keystroke dynamics for Parkinson's detection</a>.</p>
           </div>
           <div class="role" role="tabpanel" id="p-cb" aria-labelledby="t-cb">
-            <h3>Data Analyst <span class="muted">· Coldwell Banker, Southbank</span></h3>
+            <h3>Data Analyst <span class="muted">at Coldwell Banker, Southbank</span></h3>
               <p class="role__lead">Started in data entry, automated recurring tasks, and now own the team's back-end data workflows, automation and internal tools supporting 4–5 colleagues.</p>
               <ul>
                 <li>Independently led our early-access migration from Gnomen's legacy estate agency software to its new Voza platform within three months, cleaning and mapping <strong>~4,000 records</strong> for import and configuring workflows across client instruction, AML compliance, tenancy management and bank reconciliation.</li>
@@ -376,7 +309,7 @@
               </ul>
           </div>
           <div class="role" role="tabpanel" id="p-gn" aria-labelledby="t-gn">
-            <h3>Quality Assurance Placement <span class="muted">· Gnomen Ltd (estate agency software)</span></h3>
+            <h3>Quality Assurance Placement <span class="muted">at Gnomen Ltd (estate agency software)</span></h3>
               <ul>
                 <li>Ran exploratory and boundary testing on the pre-release Voza platform, finding validation failures, race conditions and edge-case defects.</li>
                 <li>Reported defects with reproduction steps and severity, then presented findings and recommendations to the owner in non-technical terms.</li>
@@ -391,12 +324,11 @@
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="eyebrow" data-reveal>04 — References</p>
-            <h2 class="section__title" data-reveal>What managers have said</h2>
+            <h2 class="section__title">What managers have said</h2>
           </div>
-          <p class="section__intro muted" data-reveal>Quoted from written references. Full letters are available on request.</p>
+          <p class="section__intro muted">Quoted from written references. Full letters are available on request.</p>
         </div>
-        <div class="refs" data-reveal>
+        <div class="refs">
           <figure class="rx ref">
             <p class="rx__head">Reference <small>Excerpt</small></p>
             <dl>
@@ -422,12 +354,11 @@
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="eyebrow" data-reveal>05 — Toolkit</p>
-            <h2 class="section__title" data-reveal>What I work with</h2>
+            <h2 class="section__title">What I work with</h2>
           </div>
-          <p class="section__intro muted" data-reveal>Every tool joins to something real: a project, my job, a module or a course.</p>
+          <p class="section__intro muted">Every tool joins to something real: a project, my job, a module or a course.</p>
         </div>
-        <div class="schema" data-reveal>
+        <div class="schema">
           <p class="schema__query" aria-live="polite"><code class="schema__sql"><b>SELECT</b> * <b>FROM</b> <i>fct_evidence</i>;</code><span class="schema__res">→ 10 rows</span></p>
           <div class="schema__col">
             <div class="tbl" data-dim="dim_language" style="--c:var(--c-la)">
@@ -495,14 +426,14 @@
           <ul class="schema__key"><li style="--c:var(--c-la)">Languages &amp; analysis</li><li style="--c:var(--c-de)">Data engineering</li><li style="--c:var(--c-ml)">Machine learning</li><li class="schema__hint">Tap a tool or a row to run the join</li></ul>
         </div>
 
-        <h3 class="subhead" data-reveal>Certifications</h3>
-        <ul class="certs" data-reveal>
-          <li><strong>Databricks Fundamentals Accreditation</strong><span>Databricks Academy · Sep 2026</span></li>
-          <li><strong>Software Engineer Intern</strong><span>HackerRank role certification · Sep 2026</span></li>
-          <li><strong>Learn Kubernetes · Learn Go</strong><span>Boot.dev · Jul 2026</span></li>
-          <li><strong>Learn Power BI · Learn Docker</strong><span>Boot.dev · Jul 2026</span></li>
-          <li><strong>Learn AWS · Learn SQL</strong><span>Boot.dev · Jun–Jul 2026</span></li>
-          <li><strong>Python · Linux · Git</strong><span>Boot.dev · Sep 2025</span></li>
+        <h3 class="subhead">Certifications</h3>
+        <ul class="certs">
+          <li><strong>Databricks Fundamentals Accreditation</strong><span>Databricks Academy, Sep 2026</span></li>
+          <li><strong>Software Engineer Intern</strong><span>HackerRank role certification, Sep 2026</span></li>
+          <li><strong>Learn Kubernetes, Learn Go</strong><span>Boot.dev, Jul 2026</span></li>
+          <li><strong>Learn Power BI, Learn Docker</strong><span>Boot.dev, Jul 2026</span></li>
+          <li><strong>Learn AWS, Learn SQL</strong><span>Boot.dev, Jun–Jul 2026</span></li>
+          <li><strong>Python, Linux, Git</strong><span>Boot.dev, Sep 2025</span></li>
         </ul>
       </div>
     </section>
@@ -510,22 +441,20 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="container">
-        <p class="eyebrow" data-reveal>06 — Contact</p>
-        <h2 class="contact__title" data-reveal>Let's talk<span class="accent">.</span></h2>
-        <p class="muted contact__sub" data-reveal>I'm looking for Data Engineering, Data Science and Machine Learning roles in London. Healthcare is a bonus.</p>
+        <h2 class="contact__title">Email me</h2>
+        <p class="muted contact__sub">I'm looking for Data Engineering, Data Science and Machine Learning roles in London. Healthcare is a bonus.</p>
 
-        <div class="contact__row" data-reveal>
+        <div class="contact__row">
           <button class="email-btn" id="copyEmail" data-email="Junaydelahi@outlook.com">
             <span class="email-btn__text">Junaydelahi@outlook.com</span>
             <span class="email-btn__hint">Click to copy</span>
           </button>
         </div>
-        <p class="contact__time" data-reveal hidden>It's <time id="londonTime"></time> in London right now.</p>
 
-        <ul class="socials" data-reveal>
-          <li><a href="https://www.linkedin.com/in/junayd-elahi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-          <li><a href="https://github.com/junayd-elahi" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a></li>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/junayd-elahi" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/junayd-elahi" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
         </ul>
       </div>
     </section>
@@ -536,7 +465,7 @@
       <span>© <span id="year"></span> Junayd Elahi</span>
       <span class="muted">Hand-built HTML, CSS &amp; JS</span>
       <a href="privacy.html" class="muted">Privacy</a>
-      <a href="#top" class="muted">Back to top ↑</a>
+      <a href="#top" class="muted">Back to top</a>
     </div>
   </footer>
 

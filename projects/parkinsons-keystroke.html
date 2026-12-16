@@ -61,7 +61,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="reading-progress" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="../" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
@@ -85,14 +84,14 @@
     <section class="p-hero">
       <div class="container">
         <div class="p-band" style="--c:#E6AE2E" aria-hidden="true"></div>
-        <a href="../#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Machine learning · By Junayd Elahi · Updated <time datetime="2026-12-08">Dec 2026</time></p>
+        <a href="../#work" class="back-link">All projects</a>
+        <p class="eyebrow">Machine learning, by Junayd Elahi. Updated <time datetime="2026-12-08">Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Keystroke Dynamics to Detect Parkinson's</h1>
-        <p class="p-hero__lede" data-reveal style="--d:.3s">Can the rhythm of someone's typing separate people with Parkinson's from controls? My final-year project tested that claim with evaluation that stops a model from recognising individuals instead of the disease.</p>
-        <div class="p-actions" data-reveal style="--d:.38s">
-          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">View code on GitHub &nearr;</a>
+        <p class="p-hero__lede">Can the rhythm of someone's typing separate people with Parkinson's from controls? My final-year project tested that claim with evaluation that stops a model from recognising individuals instead of the disease.</p>
+        <div class="p-actions">
+          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
-        <dl class="p-meta" data-reveal style="--d:.45s">
+        <dl class="p-meta">
           <div><dt>Role</dt><dd>Solo (dissertation)</dd></div>
           <div><dt>Data</dt><dd>Tappy keystroke dataset (PhysioNet), 131 participants</dd></div>
           <div><dt>Type</dt><dd>Final-year project, University of Greenwich</dd></div>
@@ -102,8 +101,8 @@
     </section>
 
     <div class="container">
-      <div class="tldr" data-reveal>
-        <div class="tldr__head"><strong>The short version</strong><span class="label" style="margin:0">~20 sec read</span></div>
+      <div class="tldr">
+        <div class="tldr__head"><strong>The short version</strong></div>
         <div><span class="label">Problem</span><p>Many keystroke studies on Parkinson's report high accuracy, but they split data by keystroke or window, so the same person appears in both training and test sets.</p></div>
         <div><span class="label">What I did</span><p>Engineered 51 per-user timing features and evaluated Random Forest and XGBoost with nested, subject-wise GroupKFold against a majority-class baseline.</p></div>
         <div><span class="label">Result</span><p>Neither model beat a majority-class baseline, and both identified only 1 of 33 controls. Near-perfect results reported earlier on this dataset don't hold under this evaluation, and that negative result is the contribution.</p></div>
@@ -116,8 +115,8 @@
         </aside>
 
         <article class="article">
-          <section id="findings" data-reveal>
-            <h2><span class="num">00</span>Key findings</h2>
+          <section id="findings">
+            <h2>Key findings</h2>
             <ul>
               <li>On the Tappy keystroke dataset (131 participants: 98 with Parkinson's, 33 controls), <strong>neither Random Forest nor XGBoost beat a majority-class baseline</strong> once each participant was kept to a single cross-validation fold.</li>
               <li>Both models correctly identified only <strong>1 of 33 controls</strong>, a specificity of 3%. Their high recall for Parkinson's came from predicting Parkinson's for almost everyone.</li>
@@ -128,14 +127,14 @@
               <li>The limiting factor was weak, unstable signal under leakage-resistant evaluation, not model complexity or the number of features.</li>
             </ul>
           </section>
-          <section id="why" data-reveal>
-            <h2><span class="num">01</span>Why do keystroke studies report such high accuracy?</h2>
+          <section id="why">
+            <h2>Why do keystroke studies report such high accuracy?</h2>
             <p>If samples from the same person land in both training and test sets, a model can learn to recognise <em>individuals</em> rather than the disease, and the reported accuracy goes up for the wrong reason.</p>
             <p>The Tappy dataset is a common benchmark for this. Adams (2017) reported near-perfect classification on a filtered subset of 53 participants after dimensionality reduction. Demir et al. (2023) reported 81% to 100% accuracy using 378 features, without documenting whether the same participant could appear on both sides of the split.</p>
             <p>This project evaluates the same problem on the broader sample of 131 participants with <strong>subject-wise</strong> splits, so every participant appears in exactly one fold.</p>
           </section>
-          <section id="features" data-reveal>
-            <h2><span class="num">02</span>Which typing features were measured?</h2>
+          <section id="features">
+            <h2>Which typing features were measured?</h2>
             <p>The data is the <a class="inline-link" href="https://physionet.org/content/tappy/1.0.0/" target="_blank" rel="noopener">Tappy Keystroke Data</a> on PhysioNet (Adams, 2017, <em>PLOS ONE</em>), licensed under the <a class="inline-link" href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">Open Data Commons Attribution License v1.0</a>: keystroke timings collected while participants typed on their own computers at home. Logs are parsed and cleaned, physiologically implausible timings are filtered out, and only users with at least 2,000 keystrokes are kept. That leaves 131 participants, 98 with Parkinson's and 33 controls. Each gets <strong>51 features</strong> across hold time, latency and flight time:</p>
             <ul>
               <li>Central tendency, plus variability: std, skew, kurtosis, IQR, CV, MAD and burstiness</li>
@@ -143,8 +142,8 @@
               <li>Directional statistics for left/right transitions (LL, LR, RL, RR)</li>
             </ul>
           </section>
-          <section id="try-it" data-reveal>
-            <h2><span class="num">03</span>Try it yourself</h2>
+          <section id="try-it">
+            <h2>Try it yourself</h2>
             <p>Type anything below. It calculates the same kind of timing features the models used, live, from your own typing.</p>
             <div class="td" id="typingDemo">
               <textarea class="td__input" rows="3" placeholder="Start typing here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type here to see your keystroke timings"></textarea>
@@ -174,16 +173,16 @@
             </div>
             <p><strong>Hold time</strong> is how long a key stays down. <strong>Flight time</strong> is the gap between releasing one key and pressing the next. <strong>Latency</strong> is press to press. Pauses over 2 seconds are ignored, much like the cleaning step filtered out implausible timings.</p>
           </section>
-          <section id="evaluation" data-reveal>
-            <h2><span class="num">04</span>How do you stop a model recognising individuals?</h2>
+          <section id="evaluation">
+            <h2>How do you stop a model recognising individuals?</h2>
             <ul>
               <li><strong>Nested GroupKFold</strong>: 5 outer folds and 3 inner folds, grouped by <code>user_id</code>, so tuning and testing never share a participant.</li>
               <li><strong>Random Forest</strong> and <strong>XGBoost</strong>, each tuned with <code>GridSearchCV</code> on the inner folds, optimising F1. Accuracy would be a poor target here: predicting Parkinson's for everyone already scores about 75%.</li>
               <li>A <strong>majority-class baseline</strong> as the honest reference point.</li>
             </ul>
           </section>
-          <section id="result" data-reveal>
-            <h2><span class="num">05</span>Can keystroke dynamics detect Parkinson's?</h2>
+          <section id="result">
+            <h2>Can keystroke dynamics detect Parkinson's?</h2>
             <div class="callout"><p>Not on this dataset under leakage-resistant evaluation. Neither Random Forest nor XGBoost separated Parkinson's from control better than always predicting the majority class.</p></div>
             <div class="table-wrap"><table>
               <thead><tr><th>Mean over 5 outer folds</th><th>Majority baseline</th><th>Random Forest</th><th>XGBoost</th></tr></thead>
@@ -197,8 +196,8 @@
             </table></div>
             <p>The high recall looks good until you read the confusion matrix: both models predicted Parkinson's for almost everyone. ROC-AUC was below 0.5 for both (0.371 and 0.320), another sign that there was no reliable signal for them to rank on.</p>
           </section>
-          <section id="robustness" data-reveal>
-            <h2><span class="num">06</span>Did feature selection or SMOTE change the result?</h2>
+          <section id="robustness">
+            <h2>Did feature selection or SMOTE change the result?</h2>
             <p>No. Three further experiments, all under the same nested subject-wise validation, refined the picture without overturning it:</p>
             <ul>
               <li><strong>Feature-group ablation.</strong> The 20 central-tendency features gave the best PR-AUC for both models (0.770 for Random Forest, 0.771 for XGBoost), better than all 51 combined (0.708 and 0.692). True negatives stayed at 0 or 1 in every condition.</li>
@@ -206,8 +205,8 @@
               <li><strong>SMOTE.</strong> Oversampling controls in the training folds raised correctly identified controls to 4 (Random Forest) and 8 (XGBoost), but misclassified 34 Parkinson's participants, and F1 fell to 0.662 and 0.683. With only 33 real controls, the synthetic examples added little new information.</li>
             </ul>
           </section>
-          <section id="limitations" data-reveal>
-            <h2><span class="num">07</span>What are the limitations?</h2>
+          <section id="limitations">
+            <h2>What are the limitations?</h2>
             <ul>
               <li><strong>Class imbalance:</strong> 98 Parkinson's participants against 33 controls, so models lean towards the majority class.</li>
               <li><strong>Self-reported diagnosis:</strong> labels in the Tappy dataset weren't clinically verified, which caps achievable performance.</li>
@@ -216,8 +215,8 @@
             </ul>
             <p>So this is evidence about what aggregated keystroke features can do under leakage-resistant evaluation, not a verdict that keystroke dynamics can never work as a biomarker.</p>
           </section>
-          <section id="reproduce" data-reveal>
-            <h2><span class="num">08</span>How do I reproduce it?</h2>
+          <section id="reproduce">
+            <h2>How do I reproduce it?</h2>
             <p>The pipeline is seven scripts in <a class="inline-link" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">the repository</a>, each reading the outputs of the one before:</p>
             <div class="pipeline"><span>01 clean</span> <i>&rarr;</i> <span>02 features</span> <i>&rarr;</i> <span>03 train</span> <i>&rarr;</i> <span>04 ablation</span> <i>&rarr;</i> <span>05 stability</span> <i>&rarr;</i> <span>06 smote</span> <i>&rarr;</i> <span>07 plots</span></div>
           </section>
@@ -228,7 +227,7 @@
 
     <a href="pneumonia-cnn.html" class="next-project">
       <span class="label">Next project</span>
-      <strong>Pneumonia Detection from Chest X-Rays <span aria-hidden="true">&rarr;</span></strong>
+      <strong>Pneumonia Detection from Chest X-Rays</strong>
     </a>
   </main>
 
@@ -236,7 +235,7 @@
     <div class="container footer__inner">
       <span>&copy; <span id="year"></span> Junayd Elahi</span>
       <a href="../privacy.html" class="muted">Privacy</a>
-      <a href="../#contact" class="muted">Get in touch &rarr;</a>
+      <a href="../#contact" class="muted">Get in touch</a>
     </div>
   </footer>
 

@@ -44,7 +44,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="reading-progress" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="../" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
@@ -68,14 +67,14 @@
     <section class="p-hero">
       <div class="container">
         <div class="p-band" style="--c:#2338B5" aria-hidden="true"></div>
-        <a href="../#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Data engineering · By Junayd Elahi · Updated <time datetime="2026-12-06">Dec 2026</time></p>
+        <a href="../#work" class="back-link">All projects</a>
+        <p class="eyebrow">Data engineering, by Junayd Elahi. Updated <time datetime="2026-12-06">Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Healthcare ELT Pipeline</h1>
-        <p class="p-hero__lede" data-reveal style="--d:.3s">An end-to-end ELT pipeline on Synthea synthetic patient data: Python ingestion, dbt models in Snowflake, Airflow in Docker, and tests that fail the build instead of letting bad data through.</p>
-        <div class="p-actions" data-reveal style="--d:.38s">
-          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">View code on GitHub &nearr;</a>
+        <p class="p-hero__lede">An end-to-end ELT pipeline on Synthea synthetic patient data: Python ingestion, dbt models in Snowflake, Airflow in Docker, and tests that fail the build instead of letting bad data through.</p>
+        <div class="p-actions">
+          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
-        <dl class="p-meta" data-reveal style="--d:.45s">
+        <dl class="p-meta">
           <div><dt>Role</dt><dd>Solo</dd></div>
           <div><dt>Data</dt><dd>Synthea synthetic patients (~160K rows)</dd></div>
           <div><dt>Type</dt><dd>Data engineering</dd></div>
@@ -85,8 +84,8 @@
     </section>
 
     <div class="container">
-      <div class="tldr" data-reveal>
-        <div class="tldr__head"><strong>The short version</strong><span class="label" style="margin:0">~20 sec read</span></div>
+      <div class="tldr">
+        <div class="tldr__head"><strong>The short version</strong></div>
         <div><span class="label">Problem</span><p>Source healthcare data is shaped for storage, not analysis, and a single bad join can quietly add or drop rows while the build still reports success.</p></div>
         <div><span class="label">What I did</span><p>Built a RAW &rarr; STAGING &rarr; MARTS warehouse with a star schema (2 facts, 6 dimensions), 39 tests, CI on every pull request and a daily Airflow DAG.</p></div>
         <div><span class="label">Result</span><p>A fact table can't gain or lose rows without the build going red. The tests caught a real fan-out bug that had inflated a table by 9%.</p></div>
@@ -99,8 +98,8 @@
         </aside>
 
         <article class="article">
-          <section id="findings" data-reveal>
-            <h2><span class="num">00</span>Key findings</h2>
+          <section id="findings">
+            <h2>Key findings</h2>
             <ul>
               <li>An ELT pipeline that loads about 160,000 rows of <strong>synthetic Synthea patient data</strong> into Snowflake and models it with dbt into two fact tables and six dimensions, built and tested by 26 models and 39 dbt tests on every pull request.</li>
               <li>A dimension built with <code>SELECT DISTINCT code, description</code> silently inflated <code>fct_medications</code> from 78,009 to 85,337 rows, about 9% too many, and the build still reported success.</li>
@@ -109,8 +108,8 @@
               <li>No real patient data is used, and the Snowflake warehouse was decommissioned after the free trial; the code runs against any Snowflake account.</li>
             </ul>
           </section>
-          <section id="architecture" data-reveal>
-            <h2><span class="num">01</span>How is the pipeline structured?</h2>
+          <section id="architecture">
+            <h2>How is the pipeline structured?</h2>
             <div class="pipeline"><span>Synthea CSVs</span> <i>&rarr;</i> <span>Python loader</span> <i>&rarr;</i> <span>RAW</span> <i>&rarr;</i> <span>STAGING</span> <i>&rarr;</i> <span>MARTS</span></div>
             <p>Three layers, each with exactly one job.</p>
             <p><strong>RAW</strong> is the landing zone. Every column is <code>VARCHAR</code> and nothing changes it. A malformed value in a future file should land here and fail a test downstream, not crash ingestion at 3am.</p>
@@ -121,8 +120,8 @@
               <figcaption>Fig. 1: dbt lineage graph, from sources through staging to the marts.</figcaption>
             </figure>
           </section>
-          <section id="model" data-reveal>
-            <h2><span class="num">02</span>What does the dimensional model look like?</h2>
+          <section id="model">
+            <h2>What does the dimensional model look like?</h2>
             <p>Two fact tables share <strong>conformed dimensions</strong>, so a question like "total spend per patient across encounters and medications" reconciles instead of producing two numbers nobody trusts.</p>
             <div class="table-wrap"><table>
               <thead><tr><th>Model</th><th>Grain</th><th>Rows</th></tr></thead>
@@ -139,8 +138,8 @@
             </table></div>
             <p>The test for fact or dimension: <em>would you <code>SUM()</code> it, or <code>GROUP BY</code> it?</em></p>
           </section>
-          <section id="decisions" data-reveal>
-            <h2><span class="num">03</span>Which design decisions matter?</h2>
+          <section id="decisions">
+            <h2>Which design decisions matter?</h2>
             <details class="decision">
               <summary>Type honesty: DATE vs TIMESTAMP_TZ</summary>
               <div><p>Synthea mixes date-only and full timestamp columns. Casting a date to a timestamp invents a 00:00:00 that doesn't exist, so every temporal column was checked against the raw data first. Column names follow the type: <code>_date</code> or <code>_timestamp</code>.</p></div>
@@ -166,8 +165,8 @@
               <div><p>SSN, passport, licence and address-level detail are dropped before the analyst-facing layer. In healthcare that's a compliance question, not a style preference.</p></div>
             </details>
           </section>
-          <section id="bug" data-reveal>
-            <h2><span class="num">04</span>How did a dbt test catch a join that inflated rows by 9%?</h2>
+          <section id="bug">
+            <h2>How did a dbt test catch a join that inflated rows by 9%?</h2>
             <p><code>fct_medications</code> first built at <strong>85,337 rows</strong> against a staging count of 78,009, and the build reported success because the model had no tests yet.</p>
             <p><strong>Cause:</strong> the medication dimension was built with <code>SELECT DISTINCT code, description</code>. RxNorm is inconsistent about capitalisation, so 13 codes appeared with two descriptions each. Every medication with one of those codes matched two dimension rows, and the join duplicated it.</p>
             <p><strong>Fix:</strong> deduplicate on the key, not the pair. The <code>order by</code> isn't cosmetic. Without it, Snowflake picks a row arbitrarily and tomorrow's build could differ.</p>
@@ -177,8 +176,8 @@
 ) = 1</code></pre>
             <p><strong>Prevention:</strong> a <code>unique</code> test on the surrogate key now fails the build if the dimension ever gains a duplicate. Without it, a fact table that is 9% wrong ships.</p>
           </section>
-          <section id="quality" data-reveal>
-            <h2><span class="num">05</span>Which dbt tests protect the pipeline?</h2>
+          <section id="quality">
+            <h2>Which dbt tests protect the pipeline?</h2>
             <div class="table-wrap"><table>
               <thead><tr><th>Test</th><th>What it guarantees</th></tr></thead>
               <tbody>
@@ -190,8 +189,8 @@
             </table></div>
             <p>Everything runs with <code>dbt build</code>, so a model that fails its tests blocks its children from building on bad data. A GitHub Actions workflow builds all 26 models and 39 tests against an isolated CI schema on every pull request, and a failure blocks the merge. On its first run, CI caught a package-name error that a local cache had been hiding.</p>
           </section>
-          <section id="ops" data-reveal>
-            <h2><span class="num">06</span>How is it scheduled and secured?</h2>
+          <section id="ops">
+            <h2>How is it scheduled and secured?</h2>
             <ul>
               <li>A daily <strong>Airflow</strong> DAG in Docker runs <code>load_raw &rarr; dbt deps &rarr; dbt build</code>. Airflow handles scheduling and retries, and dbt keeps the model dependency graph, so there aren't two graphs to maintain.</li>
               <li><code>catchup=False</code> on purpose, so a restart doesn't backfill every missed day and burn warehouse credits.</li>
@@ -199,8 +198,8 @@
               <li>No secrets in the repo: <code>profiles.yml</code> only references environment variables, and credentials live in GitHub Secrets.</li>
             </ul>
           </section>
-          <section id="next" data-reveal>
-            <h2><span class="num">07</span>What is missing?</h2>
+          <section id="next">
+            <h2>What is missing?</h2>
             <ul>
               <li><code>fct_medications</code> has no primary-key test because Synthea's medications table has no natural key. That's documented rather than covered with a synthetic key that would give false confidence.</li>
               <li>More fact tables (procedures, observations, conditions, immunisations) on the existing conformed dimensions.</li>
@@ -216,7 +215,7 @@
 
     <a href="parkinsons-keystroke.html" class="next-project">
       <span class="label">Next project</span>
-      <strong>Keystroke Dynamics to Detect Parkinson's <span aria-hidden="true">&rarr;</span></strong>
+      <strong>Keystroke Dynamics to Detect Parkinson's</strong>
     </a>
   </main>
 
@@ -224,7 +223,7 @@
     <div class="container footer__inner">
       <span>&copy; <span id="year"></span> Junayd Elahi</span>
       <a href="../privacy.html" class="muted">Privacy</a>
-      <a href="../#contact" class="muted">Get in touch &rarr;</a>
+      <a href="../#contact" class="muted">Get in touch</a>
     </div>
   </footer>
 

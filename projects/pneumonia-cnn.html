@@ -57,7 +57,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="reading-progress" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="../" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
@@ -81,14 +80,14 @@
     <section class="p-hero">
       <div class="container">
         <div class="p-band" style="--c:#263042" aria-hidden="true"></div>
-        <a href="../#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Deep learning · By Junayd Elahi · Updated <time datetime="2026-12-08">Dec 2026</time></p>
+        <a href="../#work" class="back-link">All projects</a>
+        <p class="eyebrow">Deep learning, by Junayd Elahi. Updated <time datetime="2026-12-08">Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Pneumonia Detection from Chest X-Rays</h1>
-        <p class="p-hero__lede" data-reveal style="--d:.3s">A convolutional neural network in PyTorch that classifies chest X-rays as normal or pneumonia, benchmarked against a logistic-regression baseline, with an honest look at where it goes wrong.</p>
-        <div class="p-actions" data-reveal style="--d:.38s">
-          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/pneumonia-detection-cnn" target="_blank" rel="noopener">View code on GitHub &nearr;</a>
+        <p class="p-hero__lede">A convolutional neural network in PyTorch that classifies chest X-rays as normal or pneumonia, benchmarked against a logistic-regression baseline, with an honest look at where it goes wrong.</p>
+        <div class="p-actions">
+          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/pneumonia-detection-cnn" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
-        <dl class="p-meta" data-reveal style="--d:.45s">
+        <dl class="p-meta">
           <div><dt>Role</dt><dd>Solo</dd></div>
           <div><dt>Data</dt><dd>Kaggle chest X-ray pneumonia dataset</dd></div>
           <div><dt>Type</dt><dd>Coursework, University of Greenwich</dd></div>
@@ -98,8 +97,8 @@
     </section>
 
     <div class="container">
-      <div class="tldr" data-reveal>
-        <div class="tldr__head"><strong>The short version</strong><span class="label" style="margin:0">~20 sec read</span></div>
+      <div class="tldr">
+        <div class="tldr__head"><strong>The short version</strong></div>
         <div><span class="label">Problem</span><p>Classify chest X-rays as normal or pneumonia, and find out whether a CNN actually beats a much simpler model.</p></div>
         <div><span class="label">What I did</span><p>Built a three-block CNN and compared it with logistic regression on raw pixels, then analysed false positives and overfitting.</p></div>
         <div><span class="label">Result</span><p>0.98 recall: it missed 8 of 390 pneumonia cases, but flagged 156 of 234 normal X-rays as pneumonia, so it isn't reliable enough for unaided clinical use.</p></div>
@@ -112,8 +111,8 @@
         </aside>
 
         <article class="article">
-          <section id="findings" data-reveal>
-            <h2><span class="num">00</span>Key findings</h2>
+          <section id="findings">
+            <h2>Key findings</h2>
             <ul>
               <li>A three-block convolutional neural network trained for 5 epochs correctly flagged <strong>382 of 390 pneumonia X-rays</strong> in the Kaggle test set: a recall of 0.979.</li>
               <li>The cost was false positives: <strong>156 of 234 normal X-rays</strong> were also classified as pneumonia, so the model correctly cleared only a third of healthy patients.</li>
@@ -122,8 +121,8 @@
               <li>Training accuracy kept rising while validation accuracy swung from epoch to epoch, a sign of overfitting. The validation split has only 16 images, so the test split is the meaningful evaluation.</li>
             </ul>
           </section>
-          <section id="model" data-reveal>
-            <h2><span class="num">01</span>How does the model work?</h2>
+          <section id="model">
+            <h2>How does the model work?</h2>
             <ul>
               <li>Three convolutional blocks (Conv2d &rarr; ReLU &rarr; MaxPool), then two fully connected layers over two classes.</li>
               <li>Inputs resized to 224&times;224, with random horizontal flips and small rotations for light augmentation.</li>
@@ -132,12 +131,12 @@
             </ul>
             <p>The data is the <a class="inline-link" href="https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia" target="_blank" rel="noopener">Chest X-Ray Images (Pneumonia)</a> dataset on Kaggle, which comes already split into training, validation and test folders. It is a copy of the chest X-ray data from Kermany, Zhang and Goldbaum (2018), <a class="inline-link" href="https://data.mendeley.com/datasets/rscbjbr9sj/2" target="_blank" rel="noopener">Mendeley Data</a>, licensed <a class="inline-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
           </section>
-          <section id="baseline" data-reveal>
-            <h2><span class="num">02</span>Does a CNN beat a simpler model?</h2>
+          <section id="baseline">
+            <h2>Does a CNN beat a simpler model?</h2>
             <p>Yes, on recall and F1. Logistic regression treats every pixel independently, so it can't learn shapes or textures. It's there to show how much the CNN gains from learning visual features directly.</p>
           </section>
-          <section id="tradeoff" data-reveal>
-            <h2><span class="num">03</span>How accurate is it on unseen X-rays?</h2>
+          <section id="tradeoff">
+            <h2>How accurate is it on unseen X-rays?</h2>
             <div class="stats">
               <div class="stat"><strong>0.98</strong><span>recall: 382 of 390 pneumonia cases caught</span></div>
               <div class="stat"><strong>0.82</strong><span>F1 score on the test set</span></div>
@@ -153,8 +152,8 @@
             <p>The CNN's strength is recall. The cost is a high false-positive rate: the model leans towards predicting pneumonia, which I put down to class imbalance in the dataset and the overfitting visible in the training vs validation curve.</p>
             <p>In a clinical-support setting this profile is deliberate, because missing a pneumonia case costs more than a false alarm. It still isn't reliable enough for unaided clinical use.</p>
           </section>
-          <section id="limitations" data-reveal>
-            <h2><span class="num">04</span>What would make it better?</h2>
+          <section id="limitations">
+            <h2>What would make it better?</h2>
             <ul>
               <li><strong>False positives</strong> are the main target for improvement.</li>
               <li><strong>Overfitting:</strong> a small dataset and light augmentation leave a widening train/validation gap. Stronger augmentation or more data would help.</li>
@@ -169,7 +168,7 @@
 
     <a href="teton-streaming.html" class="next-project">
       <span class="label">Next project</span>
-      <strong>Sensor Streaming Backend <span aria-hidden="true">&rarr;</span></strong>
+      <strong>Sensor Streaming Backend</strong>
     </a>
   </main>
 
@@ -177,7 +176,7 @@
     <div class="container footer__inner">
       <span>&copy; <span id="year"></span> Junayd Elahi</span>
       <a href="../privacy.html" class="muted">Privacy</a>
-      <a href="../#contact" class="muted">Get in touch &rarr;</a>
+      <a href="../#contact" class="muted">Get in touch</a>
     </div>
   </footer>
 

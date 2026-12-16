@@ -47,14 +47,11 @@
   menuBtn?.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   $$('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-  /* ---------- Nav state + scroll progress ---------- */
+  /* ---------- Nav state ---------- */
   const nav = $('.nav');
-  const bar = $('.scroll-progress, .reading-progress');
   let lastY = window.scrollY;
   const onScroll = () => {
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     if (nav) {
       nav.classList.toggle('is-scrolled', y > 20);
       const goingDown = y > lastY && y > 400 && !document.body.classList.contains('menu-open');
@@ -64,22 +61,6 @@
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* ---------- Scroll reveal ---------- */
-  const revealEls = $$('[data-reveal]');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => io.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('is-in'));
-  }
 
   /* ---------- ECG heartbeat line in the hero ---------- */
   const ecg = $('.ecg');
@@ -232,14 +213,6 @@
   }
 
   /* ---------- Contact: current time in London ---------- */
-  const londonTime = $('#londonTime');
-  if (londonTime) {
-    const tick = () => (londonTime.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }));
-    tick();
-    setInterval(tick, 30000);
-    londonTime.closest('[hidden]').hidden = false;
-  }
-
   /* ---------- Copy email ---------- */
   const toast = $('#toast');
   const showToast = msg => {

@@ -51,7 +51,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="reading-progress" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="../" class="nav__logo" aria-label="JE: Junayd Elahi, home"><span class="nav__mark">JE</span></a>
@@ -75,14 +74,14 @@
     <section class="p-hero">
       <div class="container">
         <div class="p-band" style="--c:#4F2346" aria-hidden="true"></div>
-        <a href="../#work" class="back-link">&larr; All projects</a>
-        <p class="eyebrow" data-reveal>Backend engineering · By Junayd Elahi · Updated <time datetime="2026-12-08">Dec 2026</time></p>
+        <a href="../#work" class="back-link">All projects</a>
+        <p class="eyebrow">Backend engineering, by Junayd Elahi. Updated <time datetime="2026-12-08">Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Sensor Streaming Backend</h1>
-        <p class="p-hero__lede" data-reveal style="--d:.3s">A Go and PostgreSQL service for room sensors. It accepts events over HTTP, tracks device health and room occupancy, and publishes fall alarms that consumers can resume reading after a disconnect.</p>
-        <div class="p-actions" data-reveal style="--d:.38s">
-          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/teton-streaming" target="_blank" rel="noopener">View code on GitHub &nearr;</a>
+        <p class="p-hero__lede">A Go and PostgreSQL service for room sensors. It accepts events over HTTP, tracks device health and room occupancy, and publishes fall alarms that consumers can resume reading after a disconnect.</p>
+        <div class="p-actions">
+          <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/teton-streaming" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
-        <dl class="p-meta" data-reveal style="--d:.45s">
+        <dl class="p-meta">
           <div><dt>Role</dt><dd>Solo</dd></div>
           <div><dt>Brief</dt><dd>Teton's streaming-backend careers challenge</dd></div>
           <div><dt>Type</dt><dd>Backend engineering</dd></div>
@@ -92,8 +91,8 @@
     </section>
 
     <div class="container">
-      <div class="tldr" data-reveal>
-        <div class="tldr__head"><strong>The short version</strong><span class="label" style="margin:0">~20 sec read</span></div>
+      <div class="tldr">
+        <div class="tldr__head"><strong>The short version</strong></div>
         <div><span class="label">Problem</span><p>Sensor events arrive in bursts, get retried and replayed out of order, and a fall alarm must never be lost or duplicated.</p></div>
         <div><span class="label">What I did</span><p>Built idempotent ingestion with bounded, batched queues, a separate queue for falls, and a long-polling alarm feed with resumable cursors.</p></div>
         <div><span class="label">Result</span><p>In one load run, every event scheduled across two 30-second bursts at 50,000 events/s was acknowledged. Repeatable capacity at that rate isn't verified yet.</p></div>
@@ -106,8 +105,8 @@
         </aside>
 
         <article class="article">
-          <section id="findings" data-reveal>
-            <h2><span class="num">00</span>Key findings</h2>
+          <section id="findings">
+            <h2>Key findings</h2>
             <ul>
               <li>In a 5-minute load test, the service <strong>acknowledged and stored all 4.2 million events</strong> it was sent: 5,000 events/s, with two 30-second bursts at 50,000 events/s.</li>
               <li>All <strong>55,361 fall events produced exactly one alarm each</strong>: none missing and none duplicated, even though the server was killed and restarted three minutes into the run.</li>
@@ -116,8 +115,8 @@
               <li>That was one run on a 9-CPU host shared by the service, PostgreSQL and the load tool. In two later runs the load tool itself couldn't send the full schedule, so repeatable capacity at 50,000 events/s is unverified.</li>
             </ul>
           </section>
-          <section id="api" data-reveal>
-            <h2><span class="num">01</span>What does the service do?</h2>
+          <section id="api">
+            <h2>What does the service do?</h2>
             <div class="table-wrap"><table>
               <thead><tr><th>Endpoint</th><th>Behaviour</th></tr></thead>
               <tbody>
@@ -129,8 +128,8 @@
               </tbody>
             </table></div>
           </section>
-          <section id="decisions" data-reveal>
-            <h2><span class="num">02</span>How does it avoid losing or duplicating alarms?</h2>
+          <section id="decisions">
+            <h2>How does it avoid losing or duplicating alarms?</h2>
             <details class="decision">
               <summary>Idempotent ingestion</summary>
               <div><p>An exact retry returns success with <code>duplicate: true</code>. Reusing the same device, sequence and timestamp with <em>different</em> content returns <code>409</code>, so a conflicting replay can't silently overwrite history.</p></div>
@@ -156,8 +155,8 @@
               <div><p>Replayed events correct the window using their original timestamps, and time before the first known state is reported as unknown rather than guessed.</p></div>
             </details>
           </section>
-          <section id="testing" data-reveal>
-            <h2><span class="num">03</span>How much load can it handle?</h2>
+          <section id="testing">
+            <h2>How much load can it handle?</h2>
             <ul>
               <li>Go integration tests against real PostgreSQL. Each creates and removes its own schema and runs with the race detector.</li>
               <li>The challenge's upstream smoke evaluator compares its generated falls with every alarm in the database.</li>
@@ -183,7 +182,7 @@
 
     <a href="cell-coverage.html" class="next-project">
       <span class="label">Next project</span>
-      <strong>Cell Coverage Estimation <span aria-hidden="true">&rarr;</span></strong>
+      <strong>Cell Coverage Estimation</strong>
     </a>
   </main>
 
@@ -191,7 +190,7 @@
     <div class="container footer__inner">
       <span>&copy; <span id="year"></span> Junayd Elahi</span>
       <a href="../privacy.html" class="muted">Privacy</a>
-      <a href="../#contact" class="muted">Get in touch &rarr;</a>
+      <a href="../#contact" class="muted">Get in touch</a>
     </div>
   </footer>
 
