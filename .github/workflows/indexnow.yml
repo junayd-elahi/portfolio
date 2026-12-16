@@ -1,0 +1,64 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Resubmit the entire live sitemap for recovery
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The built-in Pages build runs separately. Wait for its exact commit.
+      - name: Wait for Pages and locate the last successful notification
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions"
+          for i in {1..60}; do
+            state=$(gh api "$api/runs?head_sha=$GITHUB_SHA" --jq '
+              [.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0]
+              | .conclusion // "waiting"')
+            case "$state" in
+              success) break ;;
+              waiting) sleep 10 ;;
+              *) echo "Pages deployment ended with $state"; exit 1 ;;
+            esac
+          done
+          if [[ "$state" != success ]]; then echo "Timed out waiting for Pages"; exit 1; fi
+          base=$(gh api "$api/workflows/indexnow.yml/runs?branch=main&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty')
+          if [[ -z "$base" && "$GITHUB_RUN_NUMBER" != 1 ]]; then
+            base="${BEFORE:-$(git rev-parse HEAD^)}"
+          fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the live site and notify IndexNow
+        env:
+          BASE_SHA: ${{ steps.pages.outputs.base }}
+          FULL: ${{ inputs.full }}
+        run: python3 -u .github/indexnow.py
