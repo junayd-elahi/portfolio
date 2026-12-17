@@ -1,6 +1,6 @@
 # Junayd Elahi
 
-> Junayd Elahi is a data analyst in London who builds data pipelines and machine learning projects, mostly with NHS and healthcare data. Data Analyst at Coldwell Banker Southbank since October 2023. BSc Computer Science (Artificial Intelligence), University of Greenwich, 2026, Upper Second-Class Honours (2:1). Seeking an early-career role in healthcare data engineering and open to data science and machine learning roles.
+> Junayd Elahi | Healthcare Data Engineering. He builds healthcare data pipelines using Python and SQL: analysing NHS prescribing data, building data warehouses with Snowflake, dbt and Airflow, and researching Parkinson's detection through keystroke dynamics. Based in London, UK. BSc Computer Science (Artificial Intelligence), University of Greenwich, 2026, Upper Second-Class Honours (2:1). Seeking an early-career role in healthcare data engineering and open to data science and machine learning roles.
 
 - Website: https://junaydelahi.dev/
 - GitHub: https://github.com/junayd-elahi

@@ -236,6 +236,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: var(--fs-display);
   line-height: var(--lh-display); letter-spacing: var(--tr-display);
 }
+.hero__role { margin: calc(var(--s-3) * -1) 0 var(--s-5); color: var(--accent); font-size: var(--fs-h3); font-weight: 600; letter-spacing: var(--tr-title); line-height: var(--lh-heading); }
 .hero__lede { max-width: 38em; font-size: var(--fs-lg); line-height: 1.5; color: var(--muted); margin: 0 0 var(--s-6); }
 .accent { color: var(--accent); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
