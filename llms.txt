@@ -1,6 +1,6 @@
 # Junayd Elahi
 
-> Junayd Elahi focuses on healthcare data science. He is a London-based Computer Science (Artificial Intelligence) graduate from the University of Greenwich, UK (2026, 2:1). His projects cover NHS prescribing patterns, medical imaging and model evaluation. He uses data engineering to prepare and test the datasets behind his analyses.
+> Junayd Elahi is a London-based data engineer and Computer Science (Artificial Intelligence) graduate from the University of Greenwich (2026, 2:1). He builds Python and SQL pipelines and tests data quality with dbt. His applied data science projects cover NHS prescribing, medical imaging and model evaluation.
 
 - Website: https://junaydelahi.dev/
 - GitHub: https://github.com/junayd-elahi
@@ -9,11 +9,11 @@
 
 ## Projects
 
-- [NHS Antibiotic Prescribing Outlier Detection](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html): A Python and DuckDB pipeline over 24 months of NHSBSA English Prescribing Dataset data (September 2024 to August 2026). 40 GP practices in England prescribed antibiotics at more than 1.5 times the national rate per 1,000 patients in every one of the 24 months. One example is [Sutterton Surgery](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html#sutterton). Code: https://github.com/junayd-elahi/nhs-antibiotic-prescribing
 - [Healthcare ELT: Snowflake, dbt and Airflow](https://junaydelahi.dev/projects/healthcare-elt.html): An ELT pipeline on synthetic Synthea patient data with 39 dbt tests. Junayd traced 7,328 extra medication rows to a join and added a uniqueness test to guard against repeat errors. Code: https://github.com/junayd-elahi/Healthcare-ELT
+- [NHS Antibiotic Prescribing Outlier Detection](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html): A Python and DuckDB pipeline over 24 months of NHSBSA English Prescribing Dataset data (September 2024 to August 2026). Among 5,848 practices with complete data, 64 exceeded 1.5 times the monthly mean practice rate per 1,000 patients every month in the first year. [40 of those 64 met the same rule in year two](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html#persistence). One example is [Sutterton Surgery](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html#sutterton). Code: https://github.com/junayd-elahi/nhs-antibiotic-prescribing
+- [Sensor Streaming Backend](https://junaydelahi.dev/projects/teton-streaming.html): A Go and PostgreSQL service for room sensors with idempotent ingestion and a resumable fall-alarm feed. In a 5-minute load test it stored all 4.2 million events and delivered all 55,361 fall alarms exactly once, including through a server restart. Code: https://github.com/junayd-elahi/teton-streaming
 - [Keystroke Dynamics to Detect Parkinson's](https://junaydelahi.dev/projects/parkinsons-keystroke.html): Final-year project. On the Tappy keystroke dataset (131 participants), neither Random Forest nor XGBoost beat a majority-class baseline under nested subject-wise cross-validation on accuracy or F1. Code: https://github.com/junayd-elahi/parkinsons-typing-biomarker
 - [Pneumonia Detection from Chest X-Rays](https://junaydelahi.dev/projects/pneumonia-cnn.html): A PyTorch convolutional neural network that caught 382 of 390 pneumonia cases in the Kaggle chest X-ray test set (0.98 recall) but also flagged 156 of 234 normal X-rays. Code: https://github.com/junayd-elahi/pneumonia-detection-cnn
-- [Sensor Streaming Backend](https://junaydelahi.dev/projects/teton-streaming.html): A Go and PostgreSQL service for room sensors with idempotent ingestion and a resumable fall-alarm feed. In a 5-minute load test it stored all 4.2 million events and delivered all 55,361 fall alarms exactly once, including through a server restart. Code: https://github.com/junayd-elahi/teton-streaming
 - [Cell Coverage Estimation](https://junaydelahi.dev/projects/cell-coverage.html): Otsu thresholding on 12 BBBC008 fluorescence microscopy images, with a mean absolute error of 19.69 percentage points against reference masks. Code: https://github.com/junayd-elahi/Cell-Coverage
 
 ## Employment and education

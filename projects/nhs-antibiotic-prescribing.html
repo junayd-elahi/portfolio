@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>NHS Antibiotic Prescribing Outliers by GP Practice | Junayd Elahi</title>
-  <meta name="description" content="40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data." />
+  <meta name="description" content="40 GP practices in England exceeded 1.5× the average practice rate for antibiotic prescribing every month for two years. Analysis in Python, SQL and DuckDB." />
   <meta property="og:title" content="NHS Antibiotic Prescribing Outliers by GP Practice | Junayd Elahi" />
-  <meta property="og:description" content="40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data." />
+  <meta property="og:description" content="40 GP practices in England exceeded 1.5× the average practice rate for antibiotic prescribing every month for two years. Analysis in Python, SQL and DuckDB." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html" />
   <meta name="theme-color" content="#e2ecd9" />
   <meta property="og:url" content="https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html" />
@@ -26,7 +26,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "NHS Antibiotic Prescribing Outlier Detection",
-    "description": "40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data.",
+    "description": "40 GP practices in England exceeded 1.5× the average practice rate for antibiotic prescribing every month for two years. Analysis in Python, SQL and DuckDB.",
     "url": "https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html",
     "mainEntityOfPage": "https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html",
     "image": "https://junaydelahi.dev/assets/og/og-nhs.png",
@@ -96,7 +96,7 @@
       <div class="container">
         <div class="p-band" style="--c:#1E4B38" aria-hidden="true"></div>
         <a href="../#work" class="back-link">All projects</a>
-        <p class="eyebrow"><span>Data science by <a class="inline-link" href="../#about" rel="author">Junayd Elahi</a>. Updated <time datetime="2026-12-17">17 Dec 2026</time></span></p>
+        <p class="eyebrow"><span>Analysis by <a class="inline-link" href="../#about" rel="author">Junayd Elahi</a>. Updated <time datetime="2026-12-17">17 Dec 2026</time></span></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">NHS Antibiotic Prescribing Outlier Detection</h1>
         <p class="p-hero__lede">Which GP practices in England consistently prescribe more antibiotics than average? I built a Python and DuckDB pipeline that joins two years of NHS prescribing data to monthly patient counts. I compared rates per 1,000 patients within each month to account for practice size and seasonal changes.</p>
         <div class="p-actions">
@@ -115,8 +115,8 @@
       <div class="tldr">
         <div class="tldr__head"><strong>The short version</strong></div>
         <div><span class="label">Problem</span><p>Practice-level prescribing is published monthly, but it is strongly seasonal, not normalised for practice size, and the files change format between releases.</p></div>
-        <div><span class="label">What I did</span><p>Built an idempotent Python and DuckDB pipeline, converted counts to items per 1,000 patients, and compared every practice to the national average for the same month.</p></div>
-        <div><span class="label">Result</span><p>40 GP practices prescribed antibiotics at over 1.5&times; the national rate in every one of the 24 months.</p></div>
+        <div><span class="label">What I did</span><p>Built an idempotent Python and DuckDB pipeline, converted counts to items per 1,000 patients, and compared every practice to the average practice rate in England for the same month.</p></div>
+        <div><span class="label">Result</span><p>40 GP practices prescribed antibiotics at over 1.5&times; the average practice rate in every one of the 24 months.</p></div>
       </div>
 
       <div class="p-layout">
@@ -129,18 +129,19 @@
           <section id="findings">
             <h2>Key findings</h2>
             <ul>
-              <li>Between September 2024 and August 2026, <strong>40 GP practices in England</strong> prescribed antibiotics at more than 1.5 times the national rate, measured in items per 1,000 registered patients, in every one of the 24 months.</li>
-              <li>The count depends heavily on the threshold: 283 practices stayed above 1.25 times the national rate in all 24 months, but only 2 stayed above double it.</li>
+              <li>Between September 2024 and August 2026, <strong>40 GP practices in England</strong> prescribed antibiotics at more than 1.5 times the average practice rate, measured in items per 1,000 registered patients, in every one of the 24 months.</li>
+              <li>In each year, 64 practices exceeded the threshold in all 12 months. <a class="inline-link" href="#persistence">Comparing the two lists</a> shows how much changed despite the identical totals.</li>
+              <li>At 1.25 times the average, 283 practices stayed above the threshold in all 24 months. At twice the average, only two did.</li>
               <li>The 40 practices are spread across 12 integrated care boards, and 8 of them are in NHS Lincolnshire ICB.</li>
               <li>Antibiotic prescribing in England is strongly seasonal: about 44 items per 1,000 patients in December against about 30 in August.</li>
-              <li>Care-home practices reached about 8 times the national rate because their patients are frail and elderly, so a fair comparison has to leave them out.</li>
+              <li>I excluded Y-coded services because some serve specialised populations, including care home residents. The comparison depends on which practices are included.</li>
               <li>About a fifth of NHS prescribing rows come from services with no registered patient list, such as out-of-hours services and walk-in centres, so a per-patient rate cannot be calculated for them.</li>
-              <li>A persistently high rate is a flag for review, not proof of overprescribing: the rates are not adjusted for patient age, deprivation or rurality.</li>
+              <li>These figures cannot establish whether prescribing was appropriate. Patient age, deprivation and rurality could all affect the rates.</li>
             </ul>
           </section>
           <section id="lookup">
             <h2>How does your GP practice compare?</h2>
-            <p>Search for any GP practice in England to see its antibiotic prescribing rate against the national rate for the same month, across the 24 months of this analysis.</p>
+            <p>Search for any GP practice in England to see its antibiotic prescribing rate against the average practice rate for the same month, across the 24 months of this analysis.</p>
             <p id="lookupPending">The full lookup is awaiting data. See the <a class="inline-link" href="#sutterton">Sutterton Surgery comparison</a> for a worked example.</p>
             <form class="lookup" role="search" hidden>
               <label for="practiceSearch">Practice name or code</label>
@@ -153,7 +154,7 @@
           </section>
           <section id="question">
             <h2>How do you compare GP practices fairly?</h2>
-            <p>A raw prescription count mostly tells you which practices are big. Winter also pushes everyone up: nationally it runs at about 44 items per 1,000 patients in December against about 30 in August.</p>
+            <p>Large practices tend to issue more prescriptions. The average number of antibiotic items per 1,000 patients also varies by season, from about 30 in August to 44 in December.</p>
             <p>So I wasn't after the practices that had one bad month. I wanted the ones that were <strong>persistently</strong> high once size and season were taken out.</p>
           </section>
           <section id="pipeline">
@@ -170,17 +171,17 @@
             <h2>How are outlier practices identified?</h2>
             <ol>
               <li>Join prescribing to list size on practice code and month, giving items per 1,000 patients.</li>
-              <li>Compare each practice to the national average <strong>for the same month</strong> (the mean rate across all included practices), because prescribing is strongly seasonal.</li>
+              <li>Calculate the mean of the eligible practice rates <strong>for the same month</strong>. Each practice has equal weight regardless of its patient count. Divide each practice’s rate by that mean.</li>
               <li>Flag a practice-month as high when its ratio is above 1.5.</li>
               <li>Call a practice an outlier only when it is high in all 24 months. That filters out one-off spikes.</li>
             </ol>
           </section>
           <section id="sutterton">
-            <h2>How did Sutterton Surgery compare with the national average?</h2>
+            <h2>How did Sutterton Surgery compare with the average practice rate in England?</h2>
             <p>From September 2024 to August 2026, Sutterton Surgery (C83614) prescribed more than 1.5 times the average number of antibiotic items per 1,000 registered patients in every month. It was one of 40 GP practices in England that met this threshold throughout the two years.</p>
             <p>For each month I calculated the <a class="inline-link" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing/blob/main/transform/scores.sql">mean of the eligible practices' rates</a>, giving each practice equal weight. The comparison accounts for list size and seasonality. Differences in age, deprivation and rurality can still affect the results, so the chart alone cannot establish inappropriate prescribing.</p>
             <figure class="figure figure--pad">
-              <img src="../assets/nhs-sutterton-vs-national.webp" width="1275" height="674" alt="Line chart of antibiotic items per 1,000 patients at Sutterton Surgery against the national average, September 2024 to August 2026. The practice sits well above the national line every month." loading="lazy" />
+              <img src="../assets/nhs-sutterton-vs-national.webp" width="1275" height="674" alt="Line chart of antibiotic items per 1,000 patients at Sutterton Surgery against the average practice rate in England, September 2024 to August 2026. The practice sits well above the average every month." loading="lazy" />
               <figcaption>Figure 1. Monthly antibiotic items per 1,000 patients at Sutterton Surgery and the average across eligible English GP practices. <a class="inline-link" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing/blob/main/analysis/chart.py">Reproduce the chart in Python</a>.</figcaption>
             </figure>
           </section>
@@ -237,8 +238,8 @@ ORDER BY avg_ratio DESC</code></pre>
               <div><p>About a fifth of prescribing rows have no registered list: out-of-hours services, walk-in centres and community services (mostly Y-prefixed codes). A per-patient rate means nothing for them.</p></div>
             </details>
             <details class="decision">
-              <summary>Excluded care-home (Y-coded) services from the comparison</summary>
-              <div><p>Care-home practices reached 8&times; the national rate because their patients are frail and elderly. Left in, they'd swamp the results.</p></div>
+              <summary>Excluded Y-coded services</summary>
+              <div><p>Some services had rates up to eight times the practice average. Y codes are an imperfect way to identify specialist services, so the exclusion may also remove other practices.</p></div>
             </details>
             <details class="decision">
               <summary>Excluded practices under 1,000 patients</summary>
@@ -262,11 +263,11 @@ ORDER BY avg_ratio DESC</code></pre>
           <section id="results">
             <h2>How many practices are persistent outliers?</h2>
             <div class="stats">
-              <div class="stat"><strong>40</strong><span>GP practices above 1.5&times; the national rate</span></div>
+              <div class="stat"><strong>40</strong><span>GP practices above 1.5&times; the practice average</span></div>
               <div class="stat"><strong>24/24</strong><span>months above the threshold, for every one of them</span></div>
               <div class="stat"><strong>1.5&times;</strong><span>threshold, applied month by month</span></div>
             </div>
-            <p><strong>How sensitive is the count to the threshold?</strong> Very. Where the line sits changes the answer more than anything else, which is why 1.5&times; is listed below as a judgement call:</p>
+            <p><strong>How sensitive is the count to the threshold?</strong> I varied both the rate threshold and the number of months a practice had to exceed it.</p>
             <table>
               <thead><tr><th>Threshold</th><th>Above it in all 24 months</th><th>Above it in at least 20 of 24</th></tr></thead>
               <tbody>
@@ -276,7 +277,7 @@ ORDER BY avg_ratio DESC</code></pre>
                 <tr><td>2&times;</td><td>2</td><td>7</td></tr>
               </tbody>
             </table>
-            <p>Relaxing "every month" to "20 of 24 months" takes the 1.5&times; count from 40 to 101, so the strict rule does what it was meant to: it removes practices that only had a few bad months.</p>
+            <p>At 1.5&times; the average, requiring 20 months instead of 24 increases the count from 40 to 101. That adds 61 practices even though the rate threshold stays the same.</p>
             <p><strong>Where are they?</strong> The 40 practices sit in 12 integrated care boards (ICBs), using each practice's ICB as of August 2026. Lincolnshire alone has 8:</p>
             <table>
               <thead><tr><th>Integrated care board</th><th>Practices</th></tr></thead>
@@ -296,6 +297,54 @@ ORDER BY avg_ratio DESC</code></pre>
               </tbody>
             </table>
             <p>The rates aren't adjusted for age, deprivation or rurality, so this shows where to look first, not which areas prescribe badly.</p>
+          </section>
+          <section id="persistence">
+            <h2>Did the same practices stay above the threshold a year later?</h2>
+            <p><strong>40 of 64 practices (62.5%)</strong> met the rule again. Each year the list had 64 practices, but 24 dropped off and 24 joined. Looking only at the totals would have hidden that change.</p>
+            <p>I split the data into September 2024 to August 2025 and September 2025 to August 2026. A practice qualified in a year if its antibiotic items per 1,000 patients exceeded 1.5 times the average practice rate in England in all 12 months. Each eligible practice contributed equally to that month’s average.</p>
+            <table>
+              <caption>Practices with data for all 24 months</caption>
+              <thead><tr><th scope="col">First year</th><th scope="col">Met the rule in year two</th><th scope="col">Missed the rule in year two</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Met the rule</th><td>40</td><td>24</td></tr>
+                <tr><th scope="row">Missed the rule</th><td>24</td><td>5,760</td></tr>
+              </tbody>
+            </table>
+            <p>I kept 5,848 of the 5,944 practices in the published file. The other 96 had at least one missing month. A practice could drop off the list after a single month below the threshold. These figures describe consistency and cannot establish the appropriateness of individual prescriptions.</p>
+            <details class="decision">
+              <summary>Reproduce the comparison in Python</summary>
+              <div>
+                <p>The <a class="inline-link" href="../data/nhs-practices.json">practice data</a> includes a monthly flag calculated before rounding. A displayed ratio of 1.50 can fall on either side of the threshold, so I counted those flags. The script prints the number excluded, followed by each table row.</p>
+                <pre><code>import json
+from collections import Counter
+from urllib.request import urlopen
+
+url = "https://junaydelahi.dev/data/nhs-practices.json"
+with urlopen(url, timeout=30) as response:
+    data = json.load(response)
+
+months = [f"{2024 + i // 12}-{i % 12 + 1:02d}"
+          for i in range(8, 32)]
+assert data["months"] == months and data["threshold"] == 1.5
+rows = data["practices"]
+assert len({row[0] for row in rows}) == len(rows)
+
+counts = Counter()
+for row in rows:
+    ratios, flags = row[3], row[5]
+    assert len(ratios) == len(flags) == 24
+    if None in ratios:
+        continue
+    assert set(flags) &lt;= {"0", "1"}
+    first = flags[:12] == "1" * 12
+    second = flags[12:] == "1" * 12
+    counts[first, second] += 1
+
+print(len(rows) - sum(counts.values()), "excluded")
+for first in (True, False):
+    print(counts[first, True], counts[first, False])</code></pre>
+              </div>
+            </details>
           </section>
           <section id="existing-work">
             <h2>How does this compare with existing work?</h2>
