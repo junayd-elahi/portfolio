@@ -1,6 +1,6 @@
 # Junayd Elahi
 
-> Junayd Elahi | Healthcare Data Engineering. He builds healthcare data pipelines using Python and SQL: analysing NHS prescribing data, building data warehouses with Snowflake, dbt and Airflow, and researching Parkinson's detection through keystroke dynamics. Based in London, UK. BSc Computer Science (Artificial Intelligence), University of Greenwich, 2026, Upper Second-Class Honours (2:1). Seeking an early-career role in healthcare data engineering and open to data science and machine learning roles.
+> Junayd Elahi is a London-based Computer Science (Artificial Intelligence) graduate from the University of Greenwich, UK (2026, 2:1). His healthcare data engineering, data science and AI portfolio covers NHS open data, data quality in synthetic patient records, medical imaging and machine learning evaluation. He is looking for an early-career role in these fields.
 
 - Website: https://junaydelahi.dev/
 - GitHub: https://github.com/junayd-elahi
@@ -16,8 +16,8 @@
 - [Sensor Streaming Backend](https://junaydelahi.dev/projects/teton-streaming.html): A Go and PostgreSQL service for room sensors with idempotent ingestion and a resumable fall-alarm feed. In a 5-minute load test it stored all 4.2 million events and delivered all 55,361 fall alarms exactly once, including through a server restart. Code: https://github.com/junayd-elahi/teton-streaming
 - [Cell Coverage Estimation](https://junaydelahi.dev/projects/cell-coverage.html): Otsu thresholding on 12 BBBC008 fluorescence microscopy images, with a mean absolute error of 19.69 percentage points against reference masks. Code: https://github.com/junayd-elahi/Cell-Coverage
 
-## Experience
+## Employment and education
 
-- Data Analyst, Coldwell Banker Southbank, London (October 2023 to present): led the early-access migration from Gnomen's legacy estate agency software to its new Voza platform in three months (about 4,000 records cleaned and mapped for import, workflows configured from client instruction and AML compliance to bank reconciliation), Python automation that cut weekly manual data entry by 40%, an OCR-based listing-matching pipeline that picks the correct unit about 94% of the time, and a daily ETL pipeline scheduled on a Cloudflare Worker.
+- [Data workflows and automation at Coldwell Banker Southbank](https://junaydelahi.dev/#experience), London (October 2023 to present): led the early-access migration from Gnomen's legacy estate agency software to its new Voza platform in three months (about 4,000 records cleaned and mapped for import, workflows configured from client instruction and AML compliance to bank reconciliation), Python automation that cut weekly manual data entry by 40%, an OCR-based listing-matching pipeline that picks the correct unit about 94% of the time, and a daily ETL pipeline scheduled on a Cloudflare Worker.
 - Quality Assurance Placement, Gnomen Ltd, estate agency software (October 2025): exploratory and boundary testing of the pre-release Voza platform.
 - BSc Computer Science (Artificial Intelligence), University of Greenwich (2023 to 2026), 2:1.
