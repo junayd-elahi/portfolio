@@ -138,6 +138,19 @@
               <li>A persistently high rate is a flag for review, not proof of overprescribing: the rates are not adjusted for patient age, deprivation or rurality.</li>
             </ul>
           </section>
+          <section id="lookup">
+            <h2>How does your GP practice compare?</h2>
+            <p>Search for any GP practice in England to see its antibiotic prescribing rate against the national rate for the same month, across the 24 months of this analysis.</p>
+            <p id="lookupPending">The lookup appears here once its data is published.</p>
+            <form class="lookup" role="search" hidden>
+              <label for="practiceSearch">Practice name or code</label>
+              <input id="practiceSearch" type="search" autocomplete="off" spellcheck="false" placeholder="For example, Sutterton or C83055">
+              <ul id="practiceResults" class="lookup__results"></ul>
+              <div id="practiceCard" class="lookup__card" aria-live="polite" hidden></div>
+            </form>
+            <noscript><p>The lookup needs JavaScript. The data behind it is in <a href="../data/nhs-practices.json">nhs-practices.json</a>.</p></noscript>
+            <p class="note">A high rate is a reason to look closer, not proof of overprescribing. Rates are items per 1,000 registered patients and are not adjusted for age, deprivation or rurality, which all affect infection rates. Practices under 1,000 patients and services without a registered list are left out.</p>
+          </section>
           <section id="question">
             <h2>How do you compare GP practices fairly?</h2>
             <p>A raw prescription count mostly tells you which practices are big. Winter also pushes everyone up: nationally it runs at about 44 items per 1,000 patients in December against about 30 in August.</p>
@@ -318,5 +331,6 @@ ORDER BY avg_ratio DESC</code></pre>
   </footer>
 
   <script src="../js/main.js" defer></script>
+  <script src="../js/practice-lookup.js" defer></script>
 </body>
 </html>

@@ -1,11 +1,9 @@
-"""Publish the NHS antibiotic prescribing pipeline's latest results for the site.
+"""Write the GP practice lookup's data from the NHS antibiotic prescribing pipeline.
 
-    python scripts/nhs_site_data.py window
-        Prints start=YYYYMM and end=YYYYMM for the latest 24 months NHSBSA has published.
+    python scripts/nhs_site_data.py PIPELINE_DIR
 
-    python scripts/nhs_site_data.py export PIPELINE_DIR
-        Reads the pipeline's DuckDB database (built for exactly those 24 months) and writes
-        data/nhs-latest.json (the headline figure) and data/nhs-practices.json (the lookup).
+Reads PIPELINE_DIR/data/nhs.duckdb (24 months, built by the pipeline's backfill and
+transform.build) and writes data/nhs-practices.json for projects/nhs-antibiotic-prescribing.html.
 """
 import json
 import re
@@ -14,27 +12,10 @@ from pathlib import Path
 
 import duckdb
 import pandas as pd
-import requests
 
 MONTHS = 24
 THRESHOLD = 1.5  # must match analysis/persistent_outliers.sql in the pipeline
-PACKAGE = "https://opendata.nhsbsa.net/api/3/action/package_show?id=english-prescribing-dataset-epd-with-snomed-code"
-OUT_DIR = Path(__file__).resolve().parents[1] / "data"
-
-
-def latest_month() -> str:
-    response = requests.get(PACKAGE, timeout=60)
-    response.raise_for_status()
-    names = [r["name"] for r in response.json()["result"]["resources"]]
-    months = [m.group(1) for n in names if (m := re.fullmatch(r"EPD_SNOMED_(\d{6})", n))]
-    if not months:
-        raise RuntimeError("NHSBSA lists no EPD_SNOMED months")
-    return max(months)
-
-
-def window(end: str) -> list[str]:
-    periods = pd.period_range(end=pd.Period(end, "M"), periods=MONTHS, freq="M")
-    return [p.strftime("%Y%m") for p in periods]
+OUT = Path(__file__).resolve().parents[1] / "data" / "nhs-practices.json"
 
 
 def read_scores(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
@@ -42,7 +23,8 @@ def read_scores(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     if scores.duplicated(["month", "code"]).any():
         raise RuntimeError("A practice has more than one score in a month")
     months = sorted(scores["month"].unique())
-    if months != window(months[-1]):
+    expected = [p.strftime("%Y%m") for p in pd.period_range(end=pd.Period(months[-1], "M"), periods=MONTHS, freq="M")]
+    if months != expected:
         raise RuntimeError(f"Expected {MONTHS} consecutive months, found {months}")
     return scores
 
@@ -70,17 +52,14 @@ def readable(name: str) -> str:
 
 def practice_rows(scores: pd.DataFrame, names: pd.DataFrame) -> list[list]:
     ratios = scores.pivot(index="code", columns="month", values="ratio").reindex(columns=sorted(scores["month"].unique()))
-    complete = ratios.dropna()
-    rank = complete.mean(axis=1).rank(ascending=False, method="min").astype(int)
-    rows = []
-    for code, values in ratios.iterrows():
-        rows.append([
-            code,
-            readable(names.at[code, "name"]),
-            names.at[code, "icb"].strip(),
-            [None if pd.isna(v) else round(float(v), 2) for v in values],
-            int(rank[code]) if code in rank.index else None,
-        ])
+    rank = ratios.dropna().mean(axis=1).rank(ascending=False, method="min").astype(int)
+    rows = [[
+        code,
+        readable(names.at[code, "name"]),
+        names.at[code, "icb"].strip(),
+        [None if pd.isna(v) else round(float(v), 2) for v in values],
+        int(rank[code]) if code in rank.index else None,
+    ] for code, values in ratios.iterrows()]
     return sorted(rows, key=lambda r: r[1])
 
 
@@ -93,26 +72,16 @@ def export(pipeline: Path) -> None:
         scores = read_scores(con)
         names = read_names(con)
         outliers = count_outliers(con, pipeline)
-    months = sorted(scores["month"].unique())
     rows = practice_rows(scores, names)
     ranked = sum(1 for r in rows if r[4] is not None)
-    latest = {"start": label(months[0]), "end": label(months[-1]), "threshold": THRESHOLD,
-              "outliers": outliers, "ranked": ranked}
-    OUT_DIR.mkdir(exist_ok=True)
-    (OUT_DIR / "nhs-latest.json").write_text(json.dumps(latest, indent=2) + "\n")
-    (OUT_DIR / "nhs-practices.json").write_text(json.dumps(
-        {**latest, "months": [label(m) for m in months], "practices": rows},
-        separators=(",", ":"), ensure_ascii=False) + "\n")
-    print(f"{latest['start']} to {latest['end']}: {outliers} persistent outliers, "
-          f"{ranked} practices with all {MONTHS} months, {len(rows)} practices in total")
+    months = [label(m) for m in sorted(scores["month"].unique())]
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps({"months": months, "threshold": THRESHOLD, "outliers": outliers,
+                               "ranked": ranked, "practices": rows},
+                              separators=(",", ":"), ensure_ascii=False) + "\n")
+    print(f"{months[0]} to {months[-1]}: {outliers} persistent outliers, {ranked} practices with all "
+          f"{MONTHS} months, {len(rows)} practices in total. Wrote {OUT}")
 
 
 if __name__ == "__main__":
-    command = sys.argv[1]
-    if command == "window":
-        months = window(latest_month())
-        print(f"start={months[0]}\nend={months[-1]}")
-    elif command == "export":
-        export(Path(sys.argv[2]))
-    else:
-        raise SystemExit(f"Unknown command {command}")
+    export(Path(sys.argv[1]))

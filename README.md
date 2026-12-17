@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies.
 - Three motion moments (the hero build, the ECG line and the toolkit star schema), all skipped under `prefers-reduced-motion`
 - Readable without JavaScript: every animation is progressive enhancement
 - Project filtering, scrollspy navigation and an auto-generated contents list on project pages
+- A GP practice lookup on the NHS project page, built from the NHS pipeline's results
 - Structured data (JSON-LD) on every page, plus `sitemap.xml`, `robots.txt` and `llms.txt` for search engines and AI tools
 - Hosted on GitHub Pages with a custom domain
 
@@ -28,6 +29,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies.
 ├── js/build.js           Hero build: cursor agents assemble the hero on load
 ├── js/schema.js          Toolkit as a star schema: tap a tool or project to run the join
 ├── js/typing-demo.js     Live keystroke-timing demo on the Parkinson's page
+├── js/practice-lookup.js GP practice lookup on the NHS project page
+├── data/                 NHS pipeline results for the practice lookup. Written by the script below
+├── scripts/nhs_site_data.py   Turns the NHS pipeline's database into the files in data/
 ├── fonts/                Self-hosted WOFF2 fonts
 ├── assets/               Images, social preview images (assets/og/) and CV
 ├── sitemap.xml           Pages for search engines
@@ -57,3 +61,22 @@ Then open http://localhost:8000.
 ## Deployment
 
 Pushing to `main` deploys automatically through GitHub Pages. The custom domain is set in `CNAME` and points to GitHub Pages through DNS A records.
+
+## GP practice lookup data
+
+`data/nhs-practices.json` comes from the [nhs-antibiotic-prescribing](https://github.com/junayd-elahi/nhs-antibiotic-prescribing) pipeline. NHS Digital refuses automated downloads of practice list sizes from servers such as GitHub Actions, so the pipeline runs on your own computer. Its 24 months must match the write-up (Sep 2024 to Aug 2026).
+
+In the pipeline folder:
+
+```powershell
+python -m ingestion.backfill 202409 202608
+python -m transform.build
+```
+
+Then in this folder:
+
+```powershell
+python scripts/nhs_site_data.py ../nhs-antibiotic-prescribing
+```
+
+Commit and push `data/nhs-practices.json`. The lookup appears on the NHS page once the file is live.
