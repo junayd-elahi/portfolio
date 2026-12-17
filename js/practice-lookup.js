@@ -46,7 +46,7 @@
     if (!matches.length && input.value.trim().length >= 2) results.append(el('li', 'lookup__none', 'No practice matches that name or code.'));
   };
 
-  const chart = (ratios, threshold) => {
+  const chart = (ratios, high, threshold) => {
     const top = Math.max(2, Math.ceil(Math.max(...ratios.filter(r => r !== null)) * 2) / 2);
     const box = el('div', 'lookup__chart');
     const known = ratios.filter(r => r !== null);
@@ -58,7 +58,7 @@
       box.append(line);
     }
     ratios.forEach((r, i) => {
-      const bar = el('i', r === null ? 'is-missing' : r > threshold ? 'is-high' : '');
+      const bar = el('i', r === null ? 'is-missing' : high[i] === '1' ? 'is-high' : '');
       bar.style.height = r === null ? '100%' : `${(Math.min(r, top) / top) * 100}%`;
       bar.title = `${month(data.months[i])}: ${r === null ? 'no data' : times(r)}`;
       box.append(bar);
@@ -66,9 +66,9 @@
     return box;
   };
 
-  const showPractice = ([code, name, icb, ratios, rank]) => {
+  const showPractice = ([code, name, icb, ratios, rank, flags]) => {
     const known = ratios.filter(r => r !== null);
-    const high = known.filter(r => r > data.threshold).length;
+    const high = [...flags].filter(f => f === '1').length; // exact, from the unrounded ratios
     const mean = known.reduce((a, b) => a + b, 0) / known.length;
     const head = el('div', 'lookup__head');
     head.append(el('h3', '', name), el('p', 'lookup__where', `${code}, ${icb}`));
@@ -87,7 +87,7 @@
     const verdict = high === data.months.length
       ? `This practice is one of ${data.outliers} above ${data.threshold}× the national rate in every month.`
       : `This practice was above ${data.threshold}× the national rate in ${high} of the ${known.length} months it has data for.`;
-    card.replaceChildren(head, stats, chart(ratios, data.threshold), axis, el('p', 'lookup__verdict', verdict));
+    card.replaceChildren(head, stats, chart(ratios, flags, data.threshold), axis, el('p', 'lookup__verdict', verdict));
     card.hidden = false;
   };
 
