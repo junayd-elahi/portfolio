@@ -118,8 +118,8 @@
           <section id="findings">
             <h2>Key findings</h2>
             <ul>
-              <li>Otsu's thresholding estimated cell coverage in 12 fluorescence microscopy images of human HT29 colon-cancer cells (BBBC008v1) with a <strong>mean absolute error of 19.69 percentage points</strong> against manually corrected reference masks.</li>
-              <li>The worst image was off by <strong>40.49 percentage points</strong>: Otsu predicted 1.28% coverage where the reference mask shows 41.77%.</li>
+              <li>Otsu's thresholding estimated cell coverage in 12 fluorescence microscopy images of human HT29 colon-cancer cells (BBBC008v1) with a mean absolute error of 19.69 percentage points against manually corrected reference masks.</li>
+              <li>The worst image was off by 40.49 percentage points: Otsu predicted 1.28% coverage where the reference mask shows 41.77%.</li>
               <li>Otsu's method thresholds on brightness alone, so it picks up bright regions and misses dimmer cell bodies.</li>
               <li>Coverage error compares total area only, so a low error doesn't guarantee that the right pixels were labelled as cells.</li>
             </ul>
@@ -135,7 +135,7 @@
               <li>Compute the absolute error per image and the mean absolute error across all 12.</li>
               <li>Visualise the image with the largest error.</li>
             </ol>
-            <p><strong>Coverage (%) = cell pixels &divide; total pixels &times; 100</strong></p>
+            <p>Coverage (%) = cell pixels &divide; total pixels &times; 100</p>
           </section>
           <section id="results">
             <h2>How accurate is Otsu thresholding?</h2>

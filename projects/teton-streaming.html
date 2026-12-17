@@ -108,8 +108,8 @@
           <section id="findings">
             <h2>Key findings</h2>
             <ul>
-              <li>In a 5-minute load test, the service <strong>acknowledged and stored all 4.2 million events</strong> it was sent: 5,000 events/s, with two 30-second bursts at 50,000 events/s.</li>
-              <li>All <strong>55,361 fall events produced exactly one alarm each</strong>: none missing and none duplicated, even though the server was killed and restarted three minutes into the run.</li>
+              <li>In a 5-minute load test, the service acknowledged and stored all 4.2 million events it was sent: 5,000 events/s, with two 30-second bursts at 50,000 events/s.</li>
+              <li>All 55,361 fall events produced exactly one alarm each: none missing and none duplicated, even though the server was killed and restarted three minutes into the run.</li>
               <li>A fall reached the alarm feed in 15.9 ms at the 95th percentile. Event requests took 39 ms at the 95th percentile.</li>
               <li>20% of sensors went offline for a minute and replayed 60,000 buffered events when they reconnected. None were dropped.</li>
               <li>That was one run on a 9-CPU host shared by the service, PostgreSQL and the load tool. In two later runs the load tool itself couldn't send the full schedule, so repeatable capacity at 50,000 events/s is unverified.</li>
@@ -173,7 +173,7 @@
                 <tr><td>Event request, p95</td><td>39 ms</td></tr>
               </tbody>
             </table></div>
-            <p>The <a class="inline-link" href="https://github.com/junayd-elahi/teton-streaming/blob/main/docs/benchmarks/full-scenario.json" target="_blank" rel="noopener">raw results</a> are in the repository. In that run, on a 9-CPU host shared by the service, PostgreSQL and the load tool, every event scheduled across two 30-second bursts at 50,000 events/s was acknowledged. In two further runs the load tool itself only managed to send 90% and 96% of the schedule, but every event it sent was acknowledged and persisted. <strong>Repeatable capacity at that rate remains unverified.</strong></p>
+            <p>The <a class="inline-link" href="https://github.com/junayd-elahi/teton-streaming/blob/main/docs/benchmarks/full-scenario.json" target="_blank" rel="noopener">raw results</a> are in the repository. In that run, on a 9-CPU host shared by the service, PostgreSQL and the load tool, every event scheduled across two 30-second bursts at 50,000 events/s was acknowledged. In two further runs the load tool itself only managed to send 90% and 96% of the schedule, but every event it sent was acknowledged and persisted. Repeatable capacity at that rate remains unverified.</p>
           </section>
 
         </article>

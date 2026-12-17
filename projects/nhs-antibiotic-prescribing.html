@@ -129,7 +129,7 @@
           <section id="findings">
             <h2>Key findings</h2>
             <ul>
-              <li>Between September 2024 and August 2026, <strong>40 GP practices in England</strong> prescribed antibiotics at more than 1.5 times the average practice rate, measured in items per 1,000 registered patients, in every one of the 24 months.</li>
+              <li>Between September 2024 and August 2026, 40 GP practices in England prescribed antibiotics at more than 1.5 times the average practice rate, measured in items per 1,000 registered patients, in every one of the 24 months.</li>
               <li>In each year, 64 practices exceeded the threshold in all 12 months. <a class="inline-link" href="#persistence">Comparing the two lists</a> shows how much changed despite the identical totals.</li>
               <li>At 1.25 times the average, 283 practices stayed above the threshold in all 24 months. At twice the average, only two did.</li>
               <li>The 40 practices are spread across 12 integrated care boards, and 8 of them are in NHS Lincolnshire ICB.</li>
@@ -155,23 +155,23 @@
           <section id="question">
             <h2>How do you compare GP practices fairly?</h2>
             <p>Large practices tend to issue more prescriptions. The average number of antibiotic items per 1,000 patients also varies by season, from about 30 in August to 44 in December.</p>
-            <p>So I wasn't after the practices that had one bad month. I wanted the ones that were <strong>persistently</strong> high once size and season were taken out.</p>
+            <p>So I wasn't after the practices that had one bad month. I wanted the ones that were persistently high once size and season were taken out.</p>
           </section>
           <section id="pipeline">
             <h2>Where the data comes from</h2>
             <div class="pipeline"><span>NHSBSA monthly files</span> <i>&rarr;</i> <span>Python loader</span> <i>&rarr;</i> <span>DuckDB</span> <i>&rarr;</i> <span>SQL rates</span> <i>&rarr;</i> <span>Outlier query</span></div>
             <ul>
-              <li><strong>Prescribing:</strong> the NHSBSA English Prescribing Dataset (EPD), queried month by month through the NHSBSA Open Data Portal API. Antibiotics are BNF section 5.1, antibacterial drugs (codes starting <code>0501</code>).</li>
-              <li><strong>List sizes:</strong> NHS England's monthly Patients Registered at a GP Practice publication.</li>
-              <li><strong>DuckDB</strong> as a local analytical database: free, embedded, no server.</li>
-              <li><strong>Idempotent loads.</strong> Each month is deleted and reinserted, so re-running a backfill never duplicates rows.</li>
+              <li>Prescribing: the NHSBSA English Prescribing Dataset (EPD), queried month by month through the NHSBSA Open Data Portal API. Antibiotics are BNF section 5.1, antibacterial drugs (codes starting <code>0501</code>).</li>
+              <li>List sizes: NHS England's monthly Patients Registered at a GP Practice publication.</li>
+              <li>DuckDB as a local analytical database: free, embedded, no server.</li>
+              <li>Idempotent loads. Each month is deleted and reinserted, so re-running a backfill never duplicates rows.</li>
             </ul>
           </section>
           <section id="method">
             <h2>How are outlier practices identified?</h2>
             <ol>
               <li>Join prescribing to list size on practice code and month, giving items per 1,000 patients.</li>
-              <li>Calculate the mean of the eligible practice rates <strong>for the same month</strong>. Each practice has equal weight regardless of its patient count. Divide each practice’s rate by that mean.</li>
+              <li>Calculate the mean of the eligible practice rates for the same month. Each practice has equal weight regardless of its patient count. Divide each practice’s rate by that mean.</li>
               <li>Flag a practice-month as high when its ratio is above 1.5.</li>
               <li>Call a practice an outlier only when it is high in all 24 months. That filters out one-off spikes.</li>
             </ol>
@@ -267,7 +267,7 @@ ORDER BY avg_ratio DESC</code></pre>
               <div class="stat"><strong>24/24</strong><span>months above the threshold, for every one of them</span></div>
               <div class="stat"><strong>1.5&times;</strong><span>threshold, applied month by month</span></div>
             </div>
-            <p><strong>How sensitive is the count to the threshold?</strong> I varied both the rate threshold and the number of months a practice had to exceed it.</p>
+            <p>How sensitive is the count to the threshold? I varied both the rate threshold and the number of months a practice had to exceed it.</p>
             <table>
               <thead><tr><th>Threshold</th><th>Above it in all 24 months</th><th>Above it in at least 20 of 24</th></tr></thead>
               <tbody>
@@ -278,7 +278,7 @@ ORDER BY avg_ratio DESC</code></pre>
               </tbody>
             </table>
             <p>At 1.5&times; the average, requiring 20 months instead of 24 increases the count from 40 to 101. That adds 61 practices even though the rate threshold stays the same.</p>
-            <p><strong>Where are they?</strong> The 40 practices sit in 12 integrated care boards (ICBs), using each practice's ICB as of August 2026. Lincolnshire alone has 8:</p>
+            <p>Where are they? The 40 practices sit in 12 integrated care boards (ICBs), using each practice's ICB as of August 2026. Lincolnshire alone has 8:</p>
             <table>
               <thead><tr><th>Integrated care board</th><th>Practices</th></tr></thead>
               <tbody>
@@ -300,7 +300,7 @@ ORDER BY avg_ratio DESC</code></pre>
           </section>
           <section id="persistence">
             <h2>Did the same practices stay above the threshold a year later?</h2>
-            <p><strong>40 of 64 practices (62.5%)</strong> met the rule again. Each year the list had 64 practices, but 24 dropped off and 24 joined. Looking only at the totals would have hidden that change.</p>
+            <p>40 of 64 practices (62.5%) met the rule again. Each year the list had 64 practices, but 24 dropped off and 24 joined. Looking only at the totals would have hidden that change.</p>
             <p>I split the data into September 2024 to August 2025 and September 2025 to August 2026. A practice qualified in a year if its antibiotic items per 1,000 patients exceeded 1.5 times the average practice rate in England in all 12 months. Each eligible practice contributed equally to that month’s average.</p>
             <table>
               <caption>Practices with data for all 24 months</caption>
@@ -353,13 +353,13 @@ for first in (True, False):
               <li><a class="inline-link" href="https://www.bennett.ox.ac.uk/openprescribing/" target="_blank" rel="noopener">OpenPrescribing</a>, from the Bennett Institute at the University of Oxford, lets anyone explore NHS GP prescribing data, including antibiotic measures for each practice.</li>
               <li>A <a class="inline-link" href="https://pubmed.ncbi.nlm.nih.gov/30031949/" target="_blank" rel="noopener">2018 UKHSA study</a> (Mölter et al.) mapped antibiotic prescribing across English practices and found hot spots mainly in the North of England.</li>
             </ul>
-            <p>This project asks a narrower question: which practices stayed above a fixed threshold in <strong>every</strong> month of a recent two-year window, comparing each month only with the same month nationally. It is also built as an open, rerunnable pipeline, with every exclusion and source-data problem written down.</p>
+            <p>This project asks a narrower question: which practices stayed above a fixed threshold in every month of a recent two-year window, comparing each month only with the same month nationally. It is also built as an open, rerunnable pipeline, with every exclusion and source-data problem written down.</p>
           </section>
           <section id="limitations">
             <h2>Does a high rate mean overprescribing?</h2>
             <p>Not on its own. A persistently high rate says a practice is worth a closer look, not that its prescribing is wrong:</p>
             <ul>
-              <li><strong>No adjustment for population.</strong> Age, deprivation and rurality all affect infection rates. The geographic clustering suggests some outliers reflect their patients rather than their prescribing behaviour.</li>
+              <li>No adjustment for population. Age, deprivation and rurality all affect infection rates. The geographic clustering suggests some outliers reflect their patients rather than their prescribing behaviour.</li>
               <li>Items are a count of prescriptions, not doses or courses.</li>
               <li>The 1.5&times; threshold is a judgement call, not a clinical standard. The table in the results shows how the count changes with it.</li>
             </ul>

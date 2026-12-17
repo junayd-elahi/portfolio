@@ -114,8 +114,8 @@
           <section id="findings">
             <h2>Key findings</h2>
             <ul>
-              <li>A three-block convolutional neural network trained for 5 epochs correctly flagged <strong>382 of 390 pneumonia X-rays</strong> in the Kaggle test set: a recall of 0.979.</li>
-              <li>The cost was false positives: <strong>156 of 234 normal X-rays</strong> were also classified as pneumonia, so the model correctly cleared only a third of healthy patients.</li>
+              <li>A three-block convolutional neural network trained for 5 epochs correctly flagged 382 of 390 pneumonia X-rays in the Kaggle test set: a recall of 0.979.</li>
+              <li>The cost was false positives: 156 of 234 normal X-rays were also classified as pneumonia, so the model correctly cleared only a third of healthy patients.</li>
               <li>On the 624-image test set it scored 0.737 accuracy, 0.710 precision and 0.823 F1.</li>
               <li>The CNN achieved higher recall and F1 than a logistic-regression baseline on raw pixels, which cannot learn shapes or textures.</li>
               <li>Training accuracy kept rising while validation accuracy swung from epoch to epoch, a sign of overfitting. The validation split has only 16 images, so the test split is the meaningful evaluation.</li>
@@ -155,10 +155,10 @@
           <section id="limitations">
             <h2>What would make it better?</h2>
             <ul>
-              <li><strong>False positives</strong> are the main target for improvement.</li>
-              <li><strong>Overfitting:</strong> a small dataset and light augmentation leave a widening train/validation gap. Stronger augmentation or more data would help.</li>
+              <li>False positives are the main target for improvement.</li>
+              <li>Overfitting: a small dataset and light augmentation leave a widening train/validation gap. Stronger augmentation or more data would help.</li>
               <li>The dataset's validation split has only 16 images, so validation accuracy is noisy. The test split is the meaningful evaluation.</li>
-              <li><strong>Architecture:</strong> ResNet or DenseNet are the natural next step beyond this simplified CNN.</li>
+              <li>Architecture: ResNet or DenseNet are the natural next step beyond this simplified CNN.</li>
             </ul>
           </section>
 
