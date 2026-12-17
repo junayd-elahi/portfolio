@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Keystroke Dynamics to Detect Parkinson's | Junayd Elahi</title>
-  <meta name="description" content="Can typing rhythm detect Parkinson's? Tested on 131 people with subject-wise cross-validation, neither Random Forest nor XGBoost beat a majority-class baseline." />
-  <meta property="og:title" content="Keystroke Dynamics to Detect Parkinson's | Junayd Elahi" />
-  <meta property="og:description" content="Can typing rhythm detect Parkinson's? Tested on 131 people with subject-wise cross-validation, neither Random Forest nor XGBoost beat a majority-class baseline." />
+  <title>Parkinson's Detection from Tappy Keystrokes | Junayd Elahi</title>
+  <meta name="description" content="Nested cross-validation on Tappy keystrokes from 131 people. Neither Random Forest nor XGBoost beat the majority baseline on accuracy or F1." />
+  <meta property="og:title" content="Parkinson's Detection from Tappy Keystrokes | Junayd Elahi" />
+  <meta property="og:description" content="Nested cross-validation on Tappy keystrokes from 131 people. Neither Random Forest nor XGBoost beat the majority baseline on accuracy or F1." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/parkinsons-keystroke.html" />
   <meta name="theme-color" content="#e2ecd9" />
   <meta property="og:url" content="https://junaydelahi.dev/projects/parkinsons-keystroke.html" />
@@ -26,12 +26,12 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Keystroke Dynamics to Detect Parkinson's",
-    "description": "Can typing rhythm detect Parkinson's? Tested on 131 people with subject-wise cross-validation, neither Random Forest nor XGBoost beat a majority-class baseline.",
+    "description": "Nested cross-validation on Tappy keystrokes from 131 people. Neither Random Forest nor XGBoost beat the majority baseline on accuracy or F1.",
     "url": "https://junaydelahi.dev/projects/parkinsons-keystroke.html",
     "mainEntityOfPage": "https://junaydelahi.dev/projects/parkinsons-keystroke.html",
     "image": "https://junaydelahi.dev/assets/og/og-parkinsons.png",
     "datePublished": "2026-11-18T00:00:00+00:00",
-    "dateModified": "2026-12-08T00:00:00+00:00",
+    "dateModified": "2026-12-17T00:00:00+00:00",
     "author": {
       "@type": "Person",
       "@id": "https://junaydelahi.dev/#person",
@@ -85,9 +85,9 @@
       <div class="container">
         <div class="p-band" style="--c:#E6AE2E" aria-hidden="true"></div>
         <a href="../#work" class="back-link">All projects</a>
-        <p class="eyebrow">Machine learning, by Junayd Elahi. Updated <time datetime="2026-12-08">Dec 2026</time></p>
+        <p class="eyebrow">Machine learning, by Junayd Elahi. Updated <time datetime="2026-12-17">17 Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Keystroke Dynamics to Detect Parkinson's</h1>
-        <p class="p-hero__lede">Can the rhythm of someone's typing separate people with Parkinson's from controls? My final-year project tested that claim with evaluation that stops a model from recognising individuals instead of the disease.</p>
+        <p class="p-hero__lede">Can typing rhythm distinguish people with Parkinson's from controls? I tested two models on Tappy keystrokes from 131 people, using nested cross-validation to keep each participant's data separate during tuning and testing.</p>
         <div class="p-actions">
           <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
@@ -174,7 +174,8 @@
             <p><strong>Hold time</strong> is how long a key stays down. <strong>Flight time</strong> is the gap between releasing one key and pressing the next. <strong>Latency</strong> is press to press. Pauses over 2 seconds are ignored, much like the cleaning step filtered out implausible timings.</p>
           </section>
           <section id="evaluation">
-            <h2>How do you stop a model recognising individuals?</h2>
+            <h2>How did I use nested cross-validation on Tappy?</h2>
+            <p>Each person contributed many keystrokes. Splitting those keystrokes at random could let a model recognise a participant it had already seen. I grouped the <a class="inline-link" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker/blob/main/src/03_train.py">training and evaluation splits</a> by participant so each test fold contained only unseen people.</p>
             <ul>
               <li><strong>Nested GroupKFold</strong>: 5 outer folds and 3 inner folds, grouped by <code>user_id</code>, so tuning and testing never share a participant.</li>
               <li><strong>Random Forest</strong> and <strong>XGBoost</strong>, each tuned with <code>GridSearchCV</code> on the inner folds, optimising F1. Accuracy would be a poor target here: predicting Parkinson's for everyone already scores about 75%.</li>

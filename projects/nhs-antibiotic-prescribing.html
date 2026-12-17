@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Antibiotic Prescribing by GP Practice (NHS Data) | Junayd Elahi</title>
+  <title>NHS Antibiotic Prescribing Outliers by GP Practice | Junayd Elahi</title>
   <meta name="description" content="40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data." />
-  <meta property="og:title" content="Antibiotic Prescribing by GP Practice (NHS Data) | Junayd Elahi" />
+  <meta property="og:title" content="NHS Antibiotic Prescribing Outliers by GP Practice | Junayd Elahi" />
   <meta property="og:description" content="40 GP practices in England prescribed antibiotics at over 1.5× the national rate in all 24 months to Aug 2026. A Python and DuckDB analysis of NHSBSA data." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html" />
   <meta name="theme-color" content="#e2ecd9" />
@@ -31,7 +31,7 @@
     "mainEntityOfPage": "https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html",
     "image": "https://junaydelahi.dev/assets/og/og-nhs.png",
     "datePublished": "2026-11-18T00:00:00+00:00",
-    "dateModified": "2026-12-06T00:00:00+00:00",
+    "dateModified": "2026-12-17T00:00:00+00:00",
     "author": {
       "@type": "Person",
       "@id": "https://junaydelahi.dev/#person",
@@ -96,9 +96,9 @@
       <div class="container">
         <div class="p-band" style="--c:#1E4B38" aria-hidden="true"></div>
         <a href="../#work" class="back-link">All projects</a>
-        <p class="eyebrow">Healthcare analytics, by Junayd Elahi. Updated <time datetime="2026-12-06">Dec 2026</time></p>
+        <p class="eyebrow">Healthcare analytics, by Junayd Elahi. Updated <time datetime="2026-12-17">17 Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">NHS Antibiotic Prescribing Outlier Detection</h1>
-        <p class="p-hero__lede">Which GP practices in England prescribe antibiotics well above the national rate, every month, for two years? A pipeline over 24 months of public NHSBSA prescribing data that tries to answer that fairly.</p>
+        <p class="p-hero__lede">I built a Python and DuckDB pipeline to find GP practices in England with consistently high antibiotic prescribing rates. Comparing each month separately helped me distinguish a winter peak from a pattern that lasted two years.</p>
         <div class="p-actions">
           <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
@@ -141,14 +141,14 @@
           <section id="lookup">
             <h2>How does your GP practice compare?</h2>
             <p>Search for any GP practice in England to see its antibiotic prescribing rate against the national rate for the same month, across the 24 months of this analysis.</p>
-            <p id="lookupPending">The lookup appears here once its data is published.</p>
+            <p id="lookupPending">The full lookup is awaiting data. See the <a class="inline-link" href="#sutterton">Sutterton Surgery comparison</a> for a worked example.</p>
             <form class="lookup" role="search" hidden>
               <label for="practiceSearch">Practice name or code</label>
-              <input id="practiceSearch" type="search" autocomplete="off" spellcheck="false" placeholder="For example, Sutterton or C83055">
+              <input id="practiceSearch" type="search" autocomplete="off" spellcheck="false" placeholder="For example, Sutterton or C83614">
               <ul id="practiceResults" class="lookup__results"></ul>
               <div id="practiceCard" class="lookup__card" aria-live="polite" hidden></div>
             </form>
-            <noscript><p>The lookup needs JavaScript. The data behind it is in <a href="../data/nhs-practices.json">nhs-practices.json</a>.</p></noscript>
+            <noscript><p>The interactive lookup requires JavaScript. The chart and methodology below are available without it.</p></noscript>
             <p class="note">A high rate is a reason to look closer, not proof of overprescribing. Rates are items per 1,000 registered patients and are not adjusted for age, deprivation or rurality, which all affect infection rates. Practices under 1,000 patients and services without a registered list are left out.</p>
           </section>
           <section id="question">
@@ -174,9 +174,14 @@
               <li>Flag a practice-month as high when its ratio is above 1.5.</li>
               <li>Call a practice an outlier only when it is high in all 24 months. That filters out one-off spikes.</li>
             </ol>
+          </section>
+          <section id="sutterton">
+            <h2>How did Sutterton Surgery compare with the national average?</h2>
+            <p>From September 2024 to August 2026, Sutterton Surgery (C83614) prescribed more than 1.5 times the average number of antibiotic items per 1,000 registered patients in every month. It was one of 40 GP practices in England that met this threshold throughout the two years.</p>
+            <p>For each month I calculated the <a class="inline-link" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing/blob/main/transform/scores.sql">mean of the eligible practices' rates</a>, giving each practice equal weight. The comparison accounts for list size and seasonality. Differences in age, deprivation and rurality can still affect the results, so the chart alone cannot establish inappropriate prescribing.</p>
             <figure class="figure figure--pad">
               <img src="../assets/nhs-sutterton-vs-national.webp" width="1275" height="674" alt="Line chart of antibiotic items per 1,000 patients at Sutterton Surgery against the national average, September 2024 to August 2026. The practice sits well above the national line every month." loading="lazy" />
-              <figcaption>Fig. 1: One of the 40 outliers against the national average, Sep 2024 to Aug 2026. Both lines follow the same seasonal shape, but the practice stays far above.</figcaption>
+              <figcaption>Figure 1. Monthly antibiotic items per 1,000 patients at Sutterton Surgery and the average across eligible English GP practices. <a class="inline-link" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing/blob/main/analysis/chart.py">Reproduce the chart in Python</a>.</figcaption>
             </figure>
           </section>
           <section id="sql">

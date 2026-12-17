@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Healthcare ELT: Snowflake, dbt and Airflow | Junayd Elahi</title>
-  <meta name="description" content="A Snowflake, dbt and Airflow pipeline on synthetic patient data with 39 dbt tests, including how a unique test caught a join that inflated a fact table by 9%." />
+  <meta name="description" content="A healthcare ELT pipeline using Snowflake, dbt and Airflow. See how a join added 7,328 duplicate medication rows and which dbt test now guards against it." />
   <meta property="og:title" content="Healthcare ELT: Snowflake, dbt and Airflow | Junayd Elahi" />
-  <meta property="og:description" content="A Snowflake, dbt and Airflow pipeline on synthetic patient data with 39 dbt tests, including how a unique test caught a join that inflated a fact table by 9%." />
+  <meta property="og:description" content="A healthcare ELT pipeline using Snowflake, dbt and Airflow. See how a join added 7,328 duplicate medication rows and which dbt test now guards against it." />
   <link rel="canonical" href="https://junaydelahi.dev/projects/healthcare-elt.html" />
   <meta name="theme-color" content="#e2ecd9" />
   <meta property="og:url" content="https://junaydelahi.dev/projects/healthcare-elt.html" />
@@ -26,12 +26,12 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Healthcare ELT Pipeline",
-    "description": "A Snowflake, dbt and Airflow pipeline on synthetic patient data with 39 dbt tests, including how a unique test caught a join that inflated a fact table by 9%.",
+    "description": "A healthcare ELT pipeline using Snowflake, dbt and Airflow. See how a join added 7,328 duplicate medication rows and which dbt test now guards against it.",
     "url": "https://junaydelahi.dev/projects/healthcare-elt.html",
     "mainEntityOfPage": "https://junaydelahi.dev/projects/healthcare-elt.html",
     "image": "https://junaydelahi.dev/assets/og/og-elt.png",
     "datePublished": "2026-11-18T00:00:00+00:00",
-    "dateModified": "2026-12-06T00:00:00+00:00",
+    "dateModified": "2026-12-17T00:00:00+00:00",
     "author": {
       "@type": "Person",
       "@id": "https://junaydelahi.dev/#person",
@@ -68,9 +68,9 @@
       <div class="container">
         <div class="p-band" style="--c:#2338B5" aria-hidden="true"></div>
         <a href="../#work" class="back-link">All projects</a>
-        <p class="eyebrow">Data engineering, by Junayd Elahi. Updated <time datetime="2026-12-06">Dec 2026</time></p>
+        <p class="eyebrow">Data engineering, by Junayd Elahi. Updated <time datetime="2026-12-17">17 Dec 2026</time></p>
         <h1 class="p-hero__title hero-rise" style="--d:.1s">Healthcare ELT Pipeline</h1>
-        <p class="p-hero__lede">An end-to-end ELT pipeline on Synthea synthetic patient data: Python ingestion, dbt models in Snowflake, Airflow in Docker, and tests that fail the build instead of letting bad data through.</p>
+        <p class="p-hero__lede">I built a healthcare ELT pipeline using synthetic patient records from Synthea. Python loads the data into Snowflake, dbt builds and tests the models, and Airflow schedules the pipeline in Docker.</p>
         <div class="p-actions">
           <a class="btn btn--primary btn--small" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
@@ -88,7 +88,7 @@
         <div class="tldr__head"><strong>The short version</strong></div>
         <div><span class="label">Problem</span><p>Source healthcare data is shaped for storage, not analysis, and a single bad join can quietly add or drop rows while the build still reports success.</p></div>
         <div><span class="label">What I did</span><p>Built a RAW &rarr; STAGING &rarr; MARTS warehouse with a star schema (2 facts, 6 dimensions), 39 tests, CI on every pull request and a daily Airflow DAG.</p></div>
-        <div><span class="label">Result</span><p>A fact table can't gain or lose rows without the build going red. The tests caught a real fan-out bug that had inflated a table by 9%.</p></div>
+        <div><span class="label">Result</span><p>I traced 7,328 extra rows to a join on medication codes. I fixed the join and added a uniqueness test to guard against a repeat.</p></div>
       </div>
 
       <div class="p-layout">
@@ -166,7 +166,7 @@
             </details>
           </section>
           <section id="bug">
-            <h2>How did a dbt test catch a join that inflated rows by 9%?</h2>
+            <h2>Why did a join add 7,328 medication rows?</h2>
             <p><code>fct_medications</code> first built at <strong>85,337 rows</strong> against a staging count of 78,009, and the build reported success because the model had no tests yet.</p>
             <p><strong>Cause:</strong> the medication dimension was built with <code>SELECT DISTINCT code, description</code>. RxNorm is inconsistent about capitalisation, so 13 codes appeared with two descriptions each. Every medication with one of those codes matched two dimension rows, and the join duplicated it.</p>
             <p><strong>Fix:</strong> deduplicate on the key, not the pair. The <code>order by</code> isn't cosmetic. Without it, Snowflake picks a row arbitrarily and tomorrow's build could differ.</p>
@@ -174,7 +174,7 @@
     partition by code
     order by description
 ) = 1</code></pre>
-            <p><strong>Prevention:</strong> a <code>unique</code> test on the surrogate key now fails the build if the dimension ever gains a duplicate. Without it, a fact table that is 9% wrong ships.</p>
+            <p>I added a <a class="inline-link" href="https://github.com/junayd-elahi/Healthcare-ELT/blob/main/healthcare_dbt/models/marts/core/_core__models.yml">dbt uniqueness test on the medication key</a>. A duplicate key now fails the build before the affected fact table can be rebuilt.</p>
           </section>
           <section id="quality">
             <h2>Which dbt tests protect the pipeline?</h2>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Junayd Elahi — Data Engineering &amp; Machine Learning</title>
-  <meta name="description" content="Junayd Elahi is a London data analyst building data pipelines and machine learning projects with NHS and healthcare data. Open to data engineering and ML roles." />
-  <meta property="og:title" content="Junayd Elahi — Data Engineering &amp; Machine Learning" />
-  <meta property="og:description" content="Data analyst in London building data pipelines and machine learning projects, mostly with NHS and healthcare data. Open to data engineering, data science and ML roles." />
+  <title>Junayd Elahi | Healthcare Data Engineering &amp; Machine Learning</title>
+  <meta name="description" content="Junayd Elahi is a London data analyst building healthcare data pipelines with Python and SQL. Explore NHS prescribing analysis, Snowflake and dbt projects." />
+  <meta property="og:title" content="Junayd Elahi | Healthcare Data Engineering &amp; Machine Learning" />
+  <meta property="og:description" content="Junayd Elahi is a London data analyst building healthcare data pipelines with Python and SQL. Explore NHS prescribing analysis, Snowflake and dbt projects." />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://junaydelahi.dev/" />
   <meta name="theme-color" content="#e2ecd9" />
@@ -30,14 +30,14 @@
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://junaydelahi.dev/",
-    "dateModified": "2026-12-10T00:00:00+00:00",
+    "dateModified": "2026-12-17T00:00:00+00:00",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://junaydelahi.dev/#person",
       "name": "Junayd Elahi",
       "url": "https://junaydelahi.dev/",
       "jobTitle": "Data Analyst",
-      "description": "Data analyst in London building data pipelines and machine learning projects, mostly with NHS and healthcare data.",
+      "description": "Junayd Elahi is a London data analyst building healthcare data pipelines with Python and SQL. Explore NHS prescribing analysis, Snowflake and dbt projects.",
       "worksFor": {
         "@type": "Organization",
         "name": "Coldwell Banker Southbank"
@@ -111,8 +111,7 @@
         <h1 class="hero__title hero-rise" style="--d:.1s" data-build>Junayd Elahi</h1>
 
         <p class="hero__lede hero-rise" style="--d:.25s">
-          I build data pipelines and machine learning projects, mostly with healthcare data.
-          I care about clean data, work other people can rerun, and being honest about what a model can and can't do.
+          I'm a data analyst in London. My healthcare data engineering projects range from comparing NHS prescribing rates in Python and SQL to building a patient data warehouse in Snowflake.
         </p>
 
         <div class="hero__cta hero-rise" style="--d:.35s">
@@ -176,7 +175,7 @@
             <div class="entry__body">
               <p class="entry__meta">2026, Personal project, Healthcare analytics</p>
               <h3 class="entry__title"><a href="projects/nhs-antibiotic-prescribing.html" class="entry__link">NHS Antibiotic Prescribing Outlier Detection</a></h3>
-              <p class="entry__summary">A Python and DuckDB pipeline over two years of public NHS prescribing data, finding GP practices that prescribe antibiotics far above the national rate. The rate is adjusted for seasonality, and the pipeline copes with the source changing format between releases.</p>
+              <p class="entry__summary">I used Python and DuckDB to compare each GP practice with the national average for the same month. Sutterton Surgery was one of 40 practices above 1.5 times that average for 24 consecutive months.</p>
               <ul class="tags"><li>Python</li><li>DuckDB</li><li>SQL</li><li>Matplotlib</li></ul>
             </div>
             <a class="entry__code" href="https://github.com/junayd-elahi/nhs-antibiotic-prescribing" target="_blank" rel="noopener">Code</a>
@@ -187,7 +186,7 @@
             <div class="entry__body">
               <p class="entry__meta">2026, Data engineering</p>
               <h3 class="entry__title"><a href="projects/healthcare-elt.html" class="entry__link">Healthcare ELT Pipeline</a></h3>
-              <p class="entry__summary">~160K rows of synthetic patient data loaded into Snowflake and modelled with dbt into a star schema. Orchestrated with Airflow in Docker, with CI on every pull request.</p>
+              <p class="entry__summary">Airflow schedules my Python loader and dbt models for synthetic patient records in Snowflake. One join added 7,328 extra medication rows. I traced the cause and added a test to prevent it happening again.</p>
               <ul class="tags"><li>dbt</li><li>Snowflake</li><li>Airflow</li><li>Docker</li></ul>
             </div>
             <a class="entry__code" href="https://github.com/junayd-elahi/Healthcare-ELT" target="_blank" rel="noopener">Code</a>
@@ -198,7 +197,7 @@
             <div class="entry__body">
               <p class="entry__meta">2026, Dissertation</p>
               <h3 class="entry__title"><a href="projects/parkinsons-keystroke.html" class="entry__link">Keystroke Dynamics to Detect Parkinson's</a></h3>
-              <p class="entry__summary">Tests whether typing rhythm can separate Parkinson's patients from controls once data leakage is removed with subject-wise cross-validation.</p>
+              <p class="entry__summary">I tested whether typing rhythm could distinguish people with Parkinson's from controls. With nested cross-validation across 131 Tappy participants, neither model beat the majority baseline on accuracy or F1.</p>
               <ul class="tags"><li>XGBoost</li><li>Random Forest</li><li>scikit-learn</li></ul>
             </div>
             <a class="entry__code" href="https://github.com/junayd-elahi/parkinsons-typing-biomarker" target="_blank" rel="noopener">Code</a>
@@ -442,7 +441,7 @@
     <section class="section contact" id="contact">
       <div class="container">
         <h2 class="contact__title">Email me</h2>
-        <p class="muted contact__sub">I'm looking for Data Engineering, Data Science and Machine Learning roles in London. Healthcare is a bonus.</p>
+        <p class="muted contact__sub">I'm looking for an early-career role in healthcare data engineering. I'm also open to data science and machine learning roles.</p>
 
         <div class="contact__row">
           <button class="email-btn" id="copyEmail" data-email="Junaydelahi@outlook.com">
