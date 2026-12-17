@@ -1,6 +1,6 @@
 # Junayd Elahi
 
-> Junayd Elahi is a London-based Computer Science (Artificial Intelligence) graduate from the University of Greenwich, UK (2026, 2:1). His healthcare data engineering, data science and AI portfolio covers NHS open data, data quality in synthetic patient records, medical imaging and machine learning evaluation. He is looking for an early-career role in these fields.
+> Junayd Elahi focuses on healthcare data science. He is a London-based Computer Science (Artificial Intelligence) graduate from the University of Greenwich, UK (2026, 2:1). His projects cover NHS prescribing patterns, medical imaging and model evaluation. He uses data engineering to prepare and test the datasets behind his analyses.
 
 - Website: https://junaydelahi.dev/
 - GitHub: https://github.com/junayd-elahi
