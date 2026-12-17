@@ -47,7 +47,8 @@ def count_outliers(con: duckdb.DuckDBPyConnection, pipeline: Path) -> int:
 
 def readable(name: str) -> str:
     # NHSBSA names are upper case: "ST JOHN'S (BURTON) SURGERY" -> "St John's (Burton) Surgery"
-    return re.sub(r"[a-z]+(?:'[a-z]+)?", lambda m: m.group(0).capitalize(), name.strip().lower())
+    words = re.sub(r"[a-z]+(?:'[a-z]+)?", lambda m: m.group(0).capitalize(), name.strip().lower())
+    return re.sub(r"\bNhs\b", "NHS", words)
 
 
 def practice_rows(scores: pd.DataFrame, names: pd.DataFrame) -> list[list]:
@@ -56,9 +57,11 @@ def practice_rows(scores: pd.DataFrame, names: pd.DataFrame) -> list[list]:
     rows = [[
         code,
         readable(names.at[code, "name"]),
-        names.at[code, "icb"].strip(),
+        readable(names.at[code, "icb"]),
         [None if pd.isna(v) else round(float(v), 2) for v in values],
         int(rank[code]) if code in rank.index else None,
+        # Above the threshold, judged on the unrounded ratio: a rounded 1.50 can be either side of it.
+        "".join("1" if v > THRESHOLD else "0" for v in values.fillna(0)),
     ] for code, values in ratios.iterrows()]
     return sorted(rows, key=lambda r: r[1])
 
